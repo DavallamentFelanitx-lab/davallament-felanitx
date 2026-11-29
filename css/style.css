@@ -1810,10 +1810,82 @@ h1, h2, h3, h4 {
   color: var(--primary);
 }
 
+.gallery-view-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gallery-view-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.gallery-view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.gallery-view-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.gallery-view-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.gallery-view-btn--mobile {
+  display: none;
+}
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+}
+
+.gallery-grid.gallery-grid--cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.gallery-grid.gallery-grid--cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gallery-grid.gallery-grid--cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.gallery-grid.gallery-grid--cols-4 .gallery-info {
+  padding: 10px 12px 11px;
+}
+
+.gallery-grid.gallery-grid--cols-4 .gallery-meta-line {
+  font-size: 0.72rem;
+  gap: 5px;
+}
+
+.gallery-grid.gallery-grid--cols-4 .gallery-info h3 {
+  font-size: 1.02rem;
 }
 
 .gallery-card {
@@ -2925,6 +2997,13 @@ h1, h2, h3, h4 {
   .cards-grid, .cards-grid--2, .gallery-grid, .visual-portals, .video-grid, .visitor-guide, .article-gallery, .form-row-2, .metrics-grid, .meeting-meta-grid {
     grid-template-columns: 1fr;
   }
+  .gallery-view-btn--desktop { display: none; }
+  .gallery-view-btn--mobile { display: inline-flex; }
+  .gallery-grid.gallery-grid--mobile-1 { grid-template-columns: 1fr; gap: 18px; }
+  .gallery-grid.gallery-grid--mobile-2 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .gallery-grid.gallery-grid--mobile-2 .gallery-info { padding: 9px 10px 10px; }
+  .gallery-grid.gallery-grid--mobile-2 .gallery-meta-line { font-size: 0.68rem; gap: 4px; }
+  .gallery-grid.gallery-grid--mobile-2 .gallery-info h3 { font-size: 0.96rem; }
   .info-card--row, .info-card--rules { padding: 22px; }
   .visual-portal { min-height: 320px; }
   .photo-mosaic { grid-template-columns: 1fr; grid-template-rows: auto; }

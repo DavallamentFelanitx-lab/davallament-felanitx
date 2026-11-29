@@ -1647,11 +1647,79 @@
   function initGaleriaPage() {
     const albumDd = document.getElementById("gallery-album-dd");
     const yearDd = document.getElementById("gallery-year-dd");
+    const viewSwitcher = document.getElementById("gallery-view-switcher");
     const gridHost = document.getElementById("gallery-grid");
     const countHost = document.getElementById("gallery-count");
     const paginationHost = document.getElementById("gallery-pagination");
 
     const ui = dict().ui;
+    const STORAGE_KEY_GALLERY_COLS = "davallament_gallery_cols_v1";
+    const STORAGE_KEY_GALLERY_MOBILE_COLS = "davallament_gallery_mcols_v1";
+    let desktopCols = 3;
+    let mobileCols = 1;
+    try {
+      const savedD = Number(localStorage.getItem(STORAGE_KEY_GALLERY_COLS));
+      if ([2, 3, 4].includes(savedD)) desktopCols = savedD;
+      const savedM = Number(localStorage.getItem(STORAGE_KEY_GALLERY_MOBILE_COLS));
+      if ([1, 2].includes(savedM)) mobileCols = savedM;
+    } catch (_) {}
+
+    function gridIconSvg(cols) {
+      const gap = 2;
+      const totalW = 20;
+      const barW = (totalW - gap * (cols - 1)) / cols;
+      const rects = Array.from({ length: cols }, (_, i) => {
+        const x = +(i * (barW + gap)).toFixed(2);
+        return `<rect x="${x}" y="2" width="${+barW.toFixed(2)}" height="12" rx="1.4" fill="currentColor"></rect>`;
+      }).join("");
+      return `<svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true">${rects}</svg>`;
+    }
+
+    function applyGridCols() {
+      if (!gridHost) return;
+      gridHost.classList.remove("gallery-grid--cols-2", "gallery-grid--cols-3", "gallery-grid--cols-4", "gallery-grid--mobile-1", "gallery-grid--mobile-2");
+      gridHost.classList.add(`gallery-grid--cols-${desktopCols}`, `gallery-grid--mobile-${mobileCols}`);
+    }
+
+    function renderViewSwitcher() {
+      if (!viewSwitcher) return;
+      const colLabel = ui.galleryColsLabel || "Vista";
+      const colText = (n) => (ui.galleryColsOption ? ui.galleryColsOption(n) : `${n} columnes`);
+      const desktopBtns = [2, 3, 4]
+        .map(
+          (n) =>
+            `<button type="button" class="gallery-view-btn gallery-view-btn--desktop ${desktopCols === n ? "active" : ""}" data-desktop-cols="${n}" title="${escapeHtml(colText(n))}" aria-label="${escapeHtml(colText(n))}" aria-pressed="${desktopCols === n ? "true" : "false"}">${gridIconSvg(n)}</button>`
+        )
+        .join("");
+      const mobileBtns = [1, 2]
+        .map(
+          (n) =>
+            `<button type="button" class="gallery-view-btn gallery-view-btn--mobile ${mobileCols === n ? "active" : ""}" data-mobile-cols="${n}" title="${escapeHtml(colText(n))}" aria-label="${escapeHtml(colText(n))}" aria-pressed="${mobileCols === n ? "true" : "false"}">${gridIconSvg(n)}</button>`
+        )
+        .join("");
+
+      viewSwitcher.innerHTML = `<span class="gallery-view-label">${escapeHtml(colLabel)}</span>${desktopBtns}${mobileBtns}`;
+
+      viewSwitcher.querySelectorAll("[data-desktop-cols]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          desktopCols = Number(btn.dataset.desktopCols);
+          try { localStorage.setItem(STORAGE_KEY_GALLERY_COLS, String(desktopCols)); } catch (_) {}
+          applyGridCols();
+          renderViewSwitcher();
+        });
+      });
+      viewSwitcher.querySelectorAll("[data-mobile-cols]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mobileCols = Number(btn.dataset.mobileCols);
+          try { localStorage.setItem(STORAGE_KEY_GALLERY_MOBILE_COLS, String(mobileCols)); } catch (_) {}
+          applyGridCols();
+          renderViewSwitcher();
+        });
+      });
+    }
+
+    applyGridCols();
+    renderViewSwitcher();
     function extractPhotoYearNum(y) {
       const m = String(y || "").match(/\b(19\d{2}|20\d{2})\b/);
       return m ? Number(m[1]) : 0;
