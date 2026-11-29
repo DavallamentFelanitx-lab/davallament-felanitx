@@ -46,6 +46,7 @@ window.I18N = {
       noticies: "Notícies | El Davallament de Felanitx",
       entitat: "L'entitat | El Davallament de Felanitx",
       galeria: "Galeria d'Imatges | El Davallament de Felanitx",
+      multimedia: "Multimèdia | El Davallament de Felanitx",
       contacte: "Contacte | El Davallament de Felanitx"
     },
     ui: {
@@ -293,6 +294,7 @@ window.I18N = {
       noticies: "Noticias | El Davallament de Felanitx",
       entitat: "La entidad | El Davallament de Felanitx",
       galeria: "Galería de Imágenes | El Davallament de Felanitx",
+      multimedia: "Multimedia | El Davallament de Felanitx",
       contacte: "Contacto | El Davallament de Felanitx"
     },
     ui: {
@@ -657,6 +659,7 @@ window.I18N = {
       noticies: "News | El Davallament de Felanitx",
       entitat: "The Association | El Davallament de Felanitx",
       galeria: "Photo Gallery | El Davallament de Felanitx",
+      multimedia: "Multimedia | El Davallament de Felanitx",
       contacte: "Contact | El Davallament de Felanitx"
     },
     ui: {

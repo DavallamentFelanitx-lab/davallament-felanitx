@@ -193,8 +193,8 @@
       href: "galeria.html",
       key: "galeria",
       children: [
-        { href: "galeria.html#fotografies", key: "galFotos" },
-        { href: "galeria.html#multimedia", key: "galMultimedia" }
+        { href: "galeria.html", key: "galFotos" },
+        { href: "multimedia.html", key: "galMultimedia" }
       ]
     }
   ];
@@ -582,7 +582,7 @@
 
             <nav class="main-nav" id="main-nav" aria-label="Main navigation">
               ${NAV_LINKS.filter((item) => !item.footerOnly).map((item) => {
-                const isActive = item.key === currentPage;
+                const isActive = item.key === currentPage || (item.key === "galeria" && currentPage === "multimedia");
                 const hasChildren = Array.isArray(item.children) && item.children.length > 0;
                 const chevron = hasChildren
                   ? `<svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`
@@ -1997,46 +1997,49 @@
     renderAlbumDropdown();
     renderYearDropdown();
     renderGrid();
+    initMultimediaPage();
+  }
 
+  function initMultimediaPage() {
     const videosHost = document.getElementById("gallery-videos");
-    if (videosHost) {
-      const videos = getLocalizedVideos();
-      videosHost.classList.toggle("video-grid--single", videos.length === 1);
-      if (!videos.length) {
-        videosHost.innerHTML = `<div class="empty-state"><p>${escapeHtml(ui.noVideos || "Properament publicarem nous vídeos.")}</p></div>`;
-      } else {
-        videosHost.innerHTML = videos
-          .map((v) => {
-            const ytId = extractYouTubeId(v.youtubeId || v.youtubeUrl);
-            const watchUrl = ytId ? `https://www.youtube.com/watch?v=${ytId}` : (v.youtubeUrl || "#");
-            const embedHtml = ytId
-              ? `<iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?rel=0" title="${escapeHtml(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`
-              : `<div class="video-placeholder"><p>${escapeHtml(ui.videoUnavailable || "Vídeo pendent d'enllaçar.")}</p></div>`;
-            return `
-              <article class="video-card">
-                <div class="video-frame">
-                  ${embedHtml}
-                </div>
-                <div class="video-info">
-                  <div class="card-meta">
-                    ${v.year ? `<span class="badge badge--sand">${escapeHtml(v.year)}</span>` : ""}
-                    ${v.source ? `<span>${escapeHtml(v.source)}</span>` : ""}
-                  </div>
-                  <h3>${escapeHtml(v.title)}</h3>
-                  ${v.description ? `<p>${escapeHtml(v.description)}</p>` : ""}
-                  ${
-                    ytId
-                      ? `<div class="video-footer">
-                          <a href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" class="link-arrow">${escapeHtml(ui.watchOnYouTube || "Veure a YouTube ↗")}</a>
-                        </div>`
-                      : ""
-                  }
-                </div>
-              </article>`;
-          })
-          .join("");
-      }
+    if (!videosHost) return;
+    const ui = dict().ui;
+    const videos = getLocalizedVideos();
+    videosHost.classList.toggle("video-grid--single", videos.length === 1);
+    if (!videos.length) {
+      videosHost.innerHTML = `<div class="empty-state"><p>${escapeHtml(ui.noVideos || "Properament publicarem nous vídeos.")}</p></div>`;
+      return;
     }
+    videosHost.innerHTML = videos
+      .map((v) => {
+        const ytId = extractYouTubeId(v.youtubeId || v.youtubeUrl);
+        const watchUrl = ytId ? `https://www.youtube.com/watch?v=${ytId}` : (v.youtubeUrl || "#");
+        const embedHtml = ytId
+          ? `<iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?rel=0" title="${escapeHtml(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`
+          : `<div class="video-placeholder"><p>${escapeHtml(ui.videoUnavailable || "Vídeo pendent d'enllaçar.")}</p></div>`;
+        return `
+          <article class="video-card">
+            <div class="video-frame">
+              ${embedHtml}
+            </div>
+            <div class="video-info">
+              <div class="card-meta">
+                ${v.year ? `<span class="badge badge--sand">${escapeHtml(v.year)}</span>` : ""}
+                ${v.source ? `<span>${escapeHtml(v.source)}</span>` : ""}
+              </div>
+              <h3>${escapeHtml(v.title)}</h3>
+              ${v.description ? `<p>${escapeHtml(v.description)}</p>` : ""}
+              ${
+                ytId
+                  ? `<div class="video-footer">
+                      <a href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" class="link-arrow">${escapeHtml(ui.watchOnYouTube || "Veure a YouTube ↗")}</a>
+                    </div>`
+                  : ""
+              }
+            </div>
+          </article>`;
+      })
+      .join("");
   }
 
   /* ------------------------------------------------------------------------
@@ -2320,6 +2323,9 @@
           })
           .catch(() => {})
       );
+    }
+
+    if (page === "multimedia") {
       tasks.push(
         window.SimpleYAML.fetchYamlList("data/multimedia.yaml")
           .then((items) => {
@@ -2339,6 +2345,7 @@
     else if (currentPage === "noticies") initNoticiesPage(Boolean(isInitial));
     else if (currentPage === "entitat") initEntitatPage();
     else if (currentPage === "galeria") initGaleriaPage();
+    else if (currentPage === "multimedia") initMultimediaPage();
     else if (currentPage === "contacte") initContactePage();
   }
 
