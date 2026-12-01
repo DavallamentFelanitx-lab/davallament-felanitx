@@ -9,25 +9,36 @@
 items:
   - id: davallament-2025-ib3
     titol: El Davallament de Felanitx 2025 — 50è Aniversari
+    etiqueta: Retransmissió
     any: '2025'
     font: IB3 Televisió
     youtubeUrl: https://www.youtube.com/watch?v=paEAKhoOjV4
     descripcio: ''
   - id: assajos2024
     titol: Assaig del Davallament. Parlam amb els que han fet de Jesús
+    etiqueta: Entre bambolines
     any: '2024'
     font: FelanitxTV
     youtubeUrl: https://www.youtube.com/watch?v=c0k5xqtk5UQ
     descripcio: ''
   - id: assajos2023
     titol: Torna el Davallament. Assistim a un assaig
+    etiqueta: Entre bambolines
     any: '2023'
     font: FelanitxTV
     youtubeUrl: https://www.youtube.com/watch?v=9NKn-s2xJ8E
     descripcio: ''
   - id: bambolines
     titol: El Davallament de Felanitx entre bambolines
+    etiqueta: Entre bambolines
     any: '2025'
     font: FelanitxTV
     youtubeUrl: https://www.youtube.com/watch?v=nDQjWWLNa8M
+    descripcio: ''
+  - id: davallament19752019
+    titol: El Davallament a Felanitx (1975-2019)
+    etiqueta: Retransmissió
+    any: '2021'
+    font: FelanitxTV
+    youtubeUrl: https://www.youtube.com/watch?v=cMpYrSs99ws
     descripcio: ''
