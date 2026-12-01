@@ -2004,6 +2004,7 @@
   function initMultimediaPage() {
     const videosHost = document.getElementById("gallery-videos");
     if (!videosHost) return;
+    const tagDd = document.getElementById("media-tag-dd");
     const yearDd = document.getElementById("media-year-dd");
     const viewSwitcher = document.getElementById("media-view-switcher");
     const countHost = document.getElementById("media-count");
@@ -2023,13 +2024,25 @@
     }
 
     const videos = getLocalizedVideos().slice().sort((a, b) => extractYearNum(b.year) - extractYearNum(a.year));
+    const allTagsLabel = ui.allTags || "Totes les etiquetes";
     const allYearsLabel = ui.allYears || "Tots els anys";
+    const tags = Array.from(new Set(videos.map((v) => String(v.tag || "").trim()).filter(Boolean))).sort((a, b) =>
+      a.localeCompare(b, "ca")
+    );
     const years = Array.from(new Set(videos.map((v) => String(v.year || "").trim()).filter(Boolean))).sort((a, b) =>
       b.localeCompare(a, undefined, { numeric: true })
     );
 
+    let activeTag = "";
     let activeYear = "";
     let pageNum = 1;
+
+    const requestedTag = getQueryParam("etiqueta") || getQueryParam("tag");
+    if (requestedTag) {
+      const targetNorm = normalizeSearchText(requestedTag).trim();
+      const match = tags.find((t) => normalizeSearchText(t).trim() === targetNorm);
+      if (match) activeTag = match;
+    }
 
     const requestedYear = getQueryParam("any") || getQueryParam("year");
     if (requestedYear && years.includes(String(requestedYear).trim())) {
@@ -2078,12 +2091,22 @@
       });
     }
 
-    function renderYearDropdown() {
-      if (!yearDd) return;
-      const currentLabel = activeYear || allYearsLabel;
-      const allOptions = [{ value: "", label: allYearsLabel }, ...years.map((y) => ({ value: y, label: y }))];
-      yearDd.innerHTML = `
-        <button type="button" class="custom-select-btn ${activeYear ? "active" : ""}" aria-haspopup="listbox" aria-expanded="false" aria-label="${escapeHtml(allYearsLabel)}">
+    function closeMediaDropdowns(exceptEl) {
+      [tagDd, yearDd].forEach((dd) => {
+        if (dd && dd !== exceptEl) {
+          dd.classList.remove("open");
+          const btn = dd.querySelector(".custom-select-btn");
+          if (btn) btn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    function renderMediaDropdown(host, { defaultLabel, options, value, onChange }) {
+      if (!host) return;
+      const currentLabel = value || defaultLabel;
+      const allOptions = [{ value: "", label: defaultLabel }, ...options.map((opt) => ({ value: opt, label: opt }))];
+      host.innerHTML = `
+        <button type="button" class="custom-select-btn ${value ? "active" : ""}" aria-haspopup="listbox" aria-expanded="false" aria-label="${escapeHtml(defaultLabel)}">
           <span>${escapeHtml(currentLabel)}</span>
           <svg class="custom-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
@@ -2093,33 +2116,59 @@
           ${allOptions
             .map(
               (opt) => `
-              <button type="button" class="custom-select-option ${opt.value === activeYear ? "selected" : ""}" role="option" aria-selected="${opt.value === activeYear ? "true" : "false"}" data-value="${escapeHtml(opt.value)}">
+              <button type="button" class="custom-select-option ${opt.value === value ? "selected" : ""}" role="option" aria-selected="${opt.value === value ? "true" : "false"}" data-value="${escapeHtml(opt.value)}">
                 <span>${escapeHtml(opt.label)}</span>
-                ${opt.value === activeYear ? '<span class="custom-select-check" aria-hidden="true">✓</span>' : ""}
+                ${opt.value === value ? '<span class="custom-select-check" aria-hidden="true">✓</span>' : ""}
               </button>`
             )
             .join("")}
         </div>
       `;
 
-      const trigger = yearDd.querySelector(".custom-select-btn");
+      const trigger = host.querySelector(".custom-select-btn");
       trigger.addEventListener("click", (e) => {
         e.stopPropagation();
-        const willOpen = !yearDd.classList.contains("open");
-        yearDd.classList.toggle("open", willOpen);
+        const willOpen = !host.classList.contains("open");
+        closeMediaDropdowns(host);
+        host.classList.toggle("open", willOpen);
         trigger.setAttribute("aria-expanded", String(willOpen));
       });
 
-      yearDd.querySelectorAll(".custom-select-option").forEach((optBtn) => {
+      host.querySelectorAll(".custom-select-option").forEach((optBtn) => {
         optBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          activeYear = optBtn.dataset.value;
-          pageNum = 1;
-          yearDd.classList.remove("open");
+          host.classList.remove("open");
           trigger.setAttribute("aria-expanded", "false");
+          onChange(optBtn.dataset.value);
+        });
+      });
+    }
+
+    function renderTagDropdown() {
+      renderMediaDropdown(tagDd, {
+        defaultLabel: allTagsLabel,
+        options: tags,
+        value: activeTag,
+        onChange: (val) => {
+          activeTag = val;
+          pageNum = 1;
+          renderTagDropdown();
+          renderGrid();
+        }
+      });
+    }
+
+    function renderYearDropdown() {
+      renderMediaDropdown(yearDd, {
+        defaultLabel: allYearsLabel,
+        options: years,
+        value: activeYear,
+        onChange: (val) => {
+          activeYear = val;
+          pageNum = 1;
           renderYearDropdown();
           renderGrid();
-        });
+        }
       });
     }
 
@@ -2174,7 +2223,11 @@
     }
 
     function renderGrid() {
-      const filtered = videos.filter((v) => !activeYear || String(v.year || "").trim() === activeYear);
+      const filtered = videos.filter((v) => {
+        const tagMatch = !activeTag || String(v.tag || "").trim() === activeTag;
+        const yearMatch = !activeYear || String(v.year || "").trim() === activeYear;
+        return tagMatch && yearMatch;
+      });
       const totalPages = Math.max(1, Math.ceil(filtered.length / VIDEOS_PER_PAGE));
       if (pageNum > totalPages) pageNum = totalPages;
 
@@ -2190,7 +2243,7 @@
           <div class="empty-state" style="grid-column:1/-1">
             <p>${escapeHtml(videos.length ? (ui.noVideosFound || "No s'han trobat vídeos amb els filtres actuals.") : (ui.noVideos || "Properament publicarem nous vídeos."))}</p>
             ${
-              activeYear
+              activeTag || activeYear
                 ? `<button type="button" class="btn btn--outline btn--sm" id="media-reset-filters" style="margin-top:12px">${escapeHtml(ui.showAll || "Mostrar totes")}</button>`
                 : ""
             }
@@ -2199,8 +2252,10 @@
         const resetBtn = document.getElementById("media-reset-filters");
         if (resetBtn) {
           resetBtn.addEventListener("click", () => {
+            activeTag = "";
             activeYear = "";
             pageNum = 1;
+            renderTagDropdown();
             renderYearDropdown();
             renderGrid();
           });
@@ -2219,7 +2274,7 @@
           const embedHtml = ytId
             ? `<iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?rel=0" title="${escapeHtml(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`
             : `<div class="video-placeholder"><p>${escapeHtml(ui.videoUnavailable || "Vídeo pendent d'enllaçar.")}</p></div>`;
-          const hasMeta = Boolean(v.year || v.source);
+          const metaParts = [v.tag, v.year, v.source].map((s) => String(s || "").trim()).filter(Boolean);
           return `
             <article class="video-card">
               <div class="video-frame">
@@ -2227,11 +2282,11 @@
               </div>
               <div class="video-info">
                 ${
-                  hasMeta
+                  metaParts.length
                     ? `<div class="gallery-meta-line" style="margin-bottom:8px">
-                        ${v.year ? `<span class="gallery-meta-item">${escapeHtml(v.year)}</span>` : ""}
-                        ${v.year && v.source ? `<span class="gallery-meta-sep" aria-hidden="true">·</span>` : ""}
-                        ${v.source ? `<span class="gallery-meta-item">${escapeHtml(v.source)}</span>` : ""}
+                        ${metaParts
+                          .map((part) => `<span class="gallery-meta-item">${escapeHtml(part)}</span>`)
+                          .join('<span class="gallery-meta-sep" aria-hidden="true">·</span>')}
                       </div>`
                     : ""
                 }
@@ -2253,6 +2308,7 @@
     }
 
     renderViewSwitcher();
+    renderTagDropdown();
     renderYearDropdown();
     renderGrid();
   }
@@ -2391,6 +2447,7 @@
     return {
       id: raw.id || "video-" + (idx + 1),
       title: raw.titol || raw.title || "",
+      tag: String(raw.etiqueta || raw.tag || raw.categoria || "").trim(),
       year: String(raw.any !== undefined ? raw.any : raw.year || ""),
       source: raw.font || raw.source || "",
       youtubeUrl: raw.youtubeUrl || raw.url || "",

@@ -121,16 +121,17 @@ collections:
       - name: "multimedia"
         label: "Multimèdia (Vídeos YouTube)"
         file: "data/multimedia.yaml"
-        description: "Vídeos de YouTube incrustats a l'apartat Multimèdia de Galeria."
+        description: "Vídeos de YouTube incrustats a la pàgina Multimèdia amb filtres per etiqueta i per any."
         fields:
           - name: "items"
             label: "Vídeos"
             label_singular: "Vídeo"
             widget: "list"
-            summary: "{{fields.any}} · {{fields.titol}}"
+            summary: "{{fields.any}} · {{fields.etiqueta}} · {{fields.titol}}"
             fields:
-              - { name: "id", label: "Identificador (sense espais)", widget: "string" }
+              - { name: "id", label: "Identificador (opcional, sense espais)", widget: "string", required: false }
               - { name: "titol", label: "Títol del vídeo", widget: "string" }
+              - { name: "etiqueta", label: "Etiqueta (opcional)", widget: "string", required: false, hint: "Exemple: Retransmissió completa, Tràiler, Entrevista, Banda sonora" }
               - { name: "any", label: "Any", widget: "string", required: false }
               - { name: "font", label: "Canal o font", widget: "string", required: false }
               - { name: "youtubeUrl", label: "Enllaç de YouTube", widget: "string", hint: "Enganxa qualsevol URL de YouTube (ex: https://www.youtube.com/watch?v=...)" }
