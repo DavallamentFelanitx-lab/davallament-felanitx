@@ -56,3 +56,10 @@ items:
     font: FelanitxTV
     youtubeUrl: https://www.youtube.com/watch?v=tIhgz4FKmGM&t
     descripcio: ''
+  - id: davallament2023
+    titol: El Davallament de Felanitx 2023
+    etiqueta: Retransmissió
+    any: '2023'
+    font: FelanitxTV
+    youtubeUrl: https://www.youtube.com/watch?v=1reXSN1F8xY
+    descripcio: ''
