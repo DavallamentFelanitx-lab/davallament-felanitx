@@ -13,7 +13,7 @@
     facebook: "https://www.facebook.com/profile.php?id=61572617290224"
   };
   const STORAGE_KEY_LANG = "davallament_felanitx_lang_v1";
-  const STORAGE_KEY_AUTOTRANS = "davallament_autotrans_news_v1";
+  const STORAGE_KEY_AUTOTRANS = "davallament_autotrans_news_v2";
   const NEWS_PER_PAGE = 6;
   const GALLERY_PER_PAGE = 12;
   const VIDEOS_PER_PAGE = 6;
@@ -82,23 +82,45 @@
   async function translateTextChunk(text, targetLang) {
     const clean = String(text || "").trim();
     if (!clean) return "";
+
+    // Protegim el nom propi "El Davallament" perquè els traductors automàtics mai no el tradueixin
+    // com "El Descendimiento", "The Descent" o "The Fall".
+    const protectedTerms = [];
+    const prepared = clean.replace(/\b(?:El\s+|el\s+|del\s+|al\s+)?Davallament(?:\s+de\s+Felanitx)?\b/g, (match) => {
+      const idx = protectedTerms.length;
+      const lower = match.toLowerCase();
+      let canonical = match;
+      if (lower.startsWith("del ")) {
+        canonical = targetLang === "en" ? "of " + match.slice(4).replace(/^d/i, "El D") : "de El " + match.slice(4);
+      } else if (lower.startsWith("al ")) {
+        canonical = targetLang === "en" ? "to " + match.slice(3).replace(/^d/i, "El D") : "a El " + match.slice(3);
+      } else if (/^el\s+davallament/i.test(match)) {
+        canonical = "El " + match.slice(3);
+      }
+      protectedTerms.push(canonical);
+      return `DAVALLAMENTTOKEN${idx}X`;
+    });
+
+    const restore = (str) =>
+      String(str || "").replace(/DAVALLAMENTTOKEN(\d+)X/gi, (_, i) => protectedTerms[Number(i)] || "El Davallament");
+
     try {
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ca&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(clean)}`;
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ca&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(prepared)}`;
       const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && Array.isArray(data[0])) {
-          return data[0].map((seg) => (Array.isArray(seg) ? seg[0] : "")).join("");
+          return restore(data[0].map((seg) => (Array.isArray(seg) ? seg[0] : "")).join(""));
         }
       }
     } catch (_) {}
     try {
-      const url2 = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean.slice(0, 480))}&langpair=ca|${encodeURIComponent(targetLang)}`;
+      const url2 = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(prepared.slice(0, 480))}&langpair=ca|${encodeURIComponent(targetLang)}`;
       const res2 = await fetch(url2);
       if (res2.ok) {
         const data2 = await res2.json();
         if (data2 && data2.responseData && data2.responseData.translatedText) {
-          return data2.responseData.translatedText;
+          return restore(data2.responseData.translatedText);
         }
       }
     } catch (_) {}
