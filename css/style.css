@@ -1509,25 +1509,23 @@ h1, h2, h3, h4 {
 }
 
 .timeline-year {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-sans);
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  background: var(--primary);
-  color: var(--cream);
-  padding: 5px 14px;
-  border-radius: 4px;
-  margin-bottom: 12px;
-  box-shadow: 0 2px 6px rgba(111, 64, 36, 0.16);
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--secondary);
 }
 
 .timeline-item h3 {
-  font-size: 1.62rem;
-  line-height: 1.22;
+  font-size: 1.48rem;
+  line-height: 1.25;
+  color: var(--text);
   margin-bottom: 8px;
 }
 
