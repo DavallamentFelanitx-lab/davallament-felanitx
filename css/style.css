@@ -1511,19 +1511,19 @@ h1, h2, h3, h4 {
 .timeline-year {
   display: inline-block;
   font-family: var(--font-serif);
-  font-size: 2rem;
+  font-size: 1.65rem;
   font-weight: 600;
   font-variant-numeric: lining-nums;
-  line-height: 1.05;
+  line-height: 1.1;
   letter-spacing: 0.02em;
   color: var(--primary);
-  padding-bottom: 6px;
-  margin-bottom: 14px;
+  padding-bottom: 5px;
+  margin-bottom: 12px;
   border-bottom: 2px solid var(--secondary);
 }
 
 .timeline-item h3 {
-  font-size: 1.48rem;
+  font-size: 1.38rem;
   line-height: 1.25;
   color: var(--text);
   margin-bottom: 8px;
