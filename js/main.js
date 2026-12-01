@@ -13,7 +13,7 @@
     facebook: "https://www.facebook.com/profile.php?id=61572617290224"
   };
   const STORAGE_KEY_LANG = "davallament_felanitx_lang_v1";
-  const STORAGE_KEY_AUTOTRANS = "davallament_autotrans_news_v2";
+  const STORAGE_KEY_AUTOTRANS = "davallament_autotrans_news_v3";
   const NEWS_PER_PAGE = 6;
   const GALLERY_PER_PAGE = 12;
   const VIDEOS_PER_PAGE = 6;
@@ -83,26 +83,33 @@
     const clean = String(text || "").trim();
     if (!clean) return "";
 
-    // Protegim el nom propi "El Davallament" perquè els traductors automàtics mai no el tradueixin
-    // com "El Descendimiento", "The Descent" o "The Fall".
+    // Si el text sencer és només el nom propi "El Davallament (de Felanitx)", el retornam directament
+    if (/^(?:El\s+)?Davallament(?:\s+de\s+Felanitx)?$/i.test(clean)) {
+      return clean;
+    }
+
+    // Protegim el nom propi amb marcadors purament numèrics [99001] que cap traductor modifica
     const protectedTerms = [];
     const prepared = clean.replace(/\b(?:El\s+|el\s+|del\s+|al\s+)?Davallament(?:\s+de\s+Felanitx)?\b/g, (match) => {
       const idx = protectedTerms.length;
       const lower = match.toLowerCase();
       let canonical = match;
       if (lower.startsWith("del ")) {
-        canonical = targetLang === "en" ? "of " + match.slice(4).replace(/^d/i, "El D") : "de El " + match.slice(4);
+        canonical = targetLang === "en" ? "of El " + match.slice(4) : "de El " + match.slice(4);
       } else if (lower.startsWith("al ")) {
-        canonical = targetLang === "en" ? "to " + match.slice(3).replace(/^d/i, "El D") : "a El " + match.slice(3);
+        canonical = targetLang === "en" ? "to El " + match.slice(3) : "a El " + match.slice(3);
       } else if (/^el\s+davallament/i.test(match)) {
         canonical = "El " + match.slice(3);
       }
       protectedTerms.push(canonical);
-      return `DAVALLAMENTTOKEN${idx}X`;
+      return `[${99000 + idx}]`;
     });
 
     const restore = (str) =>
-      String(str || "").replace(/DAVALLAMENTTOKEN(\d+)X/gi, (_, i) => protectedTerms[Number(i)] || "El Davallament");
+      String(str || "").replace(/\[\s*(99\d{3})\s*\]/g, (_, num) => {
+        const i = Number(num) - 99000;
+        return protectedTerms[i] !== undefined ? protectedTerms[i] : "El Davallament";
+      });
 
     try {
       const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ca&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(prepared)}`;
