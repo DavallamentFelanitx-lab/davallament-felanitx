@@ -42,3 +42,10 @@ items:
     font: FelanitxTV
     youtubeUrl: https://www.youtube.com/watch?v=cMpYrSs99ws
     descripcio: ''
+  - id: davallament2016
+    titol: El Davallament de Felanitx 2016
+    etiqueta: Retransmissió
+    any: '2016'
+    font: FelanitxTV
+    youtubeUrl: https://www.youtube.com/watch?v=PNqxzCn-Zgg
+    descripcio: ''
