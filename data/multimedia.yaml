@@ -49,3 +49,10 @@ items:
     font: FelanitxTV
     youtubeUrl: https://www.youtube.com/watch?v=PNqxzCn-Zgg
     descripcio: ''
+  - id: davallament2024
+    titol: El Davallament de Felanitx 2024
+    etiqueta: Retransmissió
+    any: '2024'
+    font: FelanitxTV
+    youtubeUrl: https://www.youtube.com/watch?v=tIhgz4FKmGM&t
+    descripcio: ''
