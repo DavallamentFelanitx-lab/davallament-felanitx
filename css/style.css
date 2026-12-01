@@ -546,7 +546,7 @@ div[id] {
   position: relative;
   background: #231811;
   color: #ffffff;
-  padding: 68px 0 60px;
+  padding: 44px 0 40px;
   overflow: hidden;
   border-bottom: 3px solid var(--secondary);
 }
