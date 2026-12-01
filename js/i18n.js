@@ -37,7 +37,7 @@ window.I18N = {
     },
     footer: {
       title: "Associació El Davallament de Felanitx",
-      copy: "© Associació El Davallament de Felanitx 2026"
+      copy: "© 2026 Tots els drets reservats | Associació El Davallament de Felanitx"
     },
     pageTitles: {
       inici: "El Davallament de Felanitx — Associació El Davallament",
@@ -287,7 +287,7 @@ window.I18N = {
     },
     footer: {
       title: "Associació El Davallament de Felanitx",
-      copy: "© Associació El Davallament de Felanitx 2026"
+      copy: "© 2026 Todos los derechos reservados | Associació El Davallament de Felanitx"
     },
     pageTitles: {
       inici: "El Davallament de Felanitx — Associació El Davallament",
@@ -654,7 +654,7 @@ window.I18N = {
     },
     footer: {
       title: "Associació El Davallament de Felanitx",
-      copy: "© Associació El Davallament de Felanitx 2026"
+      copy: "© 2026 All rights reserved | Associació El Davallament de Felanitx"
     },
     pageTitles: {
       inici: "El Davallament de Felanitx — Official Heritage Portal",
