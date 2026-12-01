@@ -452,7 +452,10 @@
 
   function getLocalizedBoard() {
     const map = dict().data && dict().data.board;
-    return (DATA.board || []).map((m) => (map && map[m.id] ? { ...m, ...map[m.id] } : m));
+    return (DATA.board || []).map((m) => {
+      if (m._fromYaml) return m;
+      return map && map[m.id] ? { ...m, ...map[m.id] } : m;
+    });
   }
 
   function getLocalizedMeetings() {
@@ -1754,11 +1757,13 @@
       boardHost.innerHTML = getLocalizedBoard()
         .map(
           (m) => `
-          <article class="info-card">
-            <span class="board-role">${escapeHtml(m.role)}</span>
-            <h3>${escapeHtml(m.name)}</h3>
-            <p>${escapeHtml(m.area)}</p>
-          </article>`
+          <li class="board-list-row">
+            <span class="board-list-role">${escapeHtml(m.role)}</span>
+            <div class="board-list-person">
+              <span class="board-list-name">${escapeHtml(m.name)}</span>
+              ${m.area ? `<span class="board-list-area">${escapeHtml(m.area)}</span>` : ""}
+            </div>
+          </li>`
         )
         .join("");
     }
@@ -2534,7 +2539,8 @@
       id: raw.id || "membre-" + (idx + 1),
       role: raw.carrec || raw.role || "",
       name: raw.nom || raw.name || "",
-      area: raw.area || raw.tasca || ""
+      area: raw.area || raw.tasca || "",
+      _fromYaml: true
     };
   }
 
