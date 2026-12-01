@@ -3,20 +3,20 @@
 # SVELTIA CMS — Associació El Davallament de Felanitx
 # ============================================================================
 # Accés al gestor:
-#   - En local:        http://127.0.0.1:8096/admin/  ("Treballa amb el repositori local" a Chrome/Edge)
-#   - A GitHub Pages:  https://davallamentfelanitx-lab.github.io/davallament-felanitx/admin/
-#                      (Inicia sessió amb un Personal Access Token de GitHub o via OAuth Worker)
+#   - A GitHub Pages: https://davallamentfelanitx-lab.github.io/davallament-felanitx/admin/
 
 backend:
   name: github
   repo: DavallamentFelanitx-lab/davallament-felanitx
   branch: main
-  # Opcional: si en un futur desplegues un Cloudflare Worker (sveltia-cms-auth) per a OAuth amb 1 clic:
-  # base_url: https://el-teu-worker.workers.dev
 
 site_url: https://davallamentfelanitx-lab.github.io/davallament-felanitx/
 logo_url: ../img/logo/logo.png
 locale: ca
+
+# Elimina el panell dret de previsualització crua per donar tota l'amplada als formularis
+editor:
+  preview: false
 
 media_folder: "img/uploads"
 public_folder: "img/uploads"
@@ -33,41 +33,163 @@ media_libraries:
           height: 1920
 
 collections:
-  - name: "contingut"
-    label: "Contingut del web"
-    label_singular: "Secció"
+  # --------------------------------------------------------------------------
+  # 1. INICI
+  # --------------------------------------------------------------------------
+  - name: "inici"
+    label: "Inici"
+    icon: "home"
     files:
-      # ----------------------------------------------------------------------
-      # 0. INICI — CARRUSEL PRINCIPAL / HERO (data/hero.yaml)
-      # ----------------------------------------------------------------------
       - name: "hero"
-        label: "Inici · Carrusel principal (Hero)"
+        label: "Carrusel principal (Hero)"
         file: "data/hero.yaml"
-        description: "Fotografies i textos del carrusel gran de la pàgina d'inici. Pots reordenar-les, canviar les fotos o afegir-ne de noves."
+        description: "Fotografies i textos del carrusel gran de la pàgina d'inici. Arrossega per reordenar."
         fields:
           - name: "items"
-            label: "Diapositives del carrusel"
+            label: "Diapositives"
             label_singular: "Diapositiva"
             widget: "list"
-            summary: "{{fields.titol}}"
+            collapsed: true
+            minimize_collapsed: true
+            summary: "{{fields.titol}} — {{fields.etiqueta}}"
             fields:
               - { name: "imatge", label: "Fotografia", widget: "image", media_folder: "/img/hero", public_folder: "img/hero" }
               - { name: "etiqueta", label: "Etiqueta superior (opcional)", widget: "string", required: false }
               - { name: "titol", label: "Títol gran", widget: "string", required: false }
               - { name: "subtitol", label: "Subtítol descriptiu (opcional)", widget: "text", required: false }
 
-      # ----------------------------------------------------------------------
-      # 1. NOTÍCIES (data/noticies.yaml)
-      # ----------------------------------------------------------------------
-      - name: "noticies"
-        label: "Notícies"
-        file: "data/noticies.yaml"
-        description: "Afegeix, edita o elimina notícies. S'ordenen automàticament per data i la més recent surt destacada."
+  # --------------------------------------------------------------------------
+  # 2. HISTÒRIA
+  # --------------------------------------------------------------------------
+  - name: "historia"
+    label: "Història"
+    icon: "history_edu"
+    files:
+      - name: "cronologia"
+        label: "Línia temporal (1975–2026)"
+        file: "data/cronologia.yaml"
+        description: "Fites històriques mostrades a la línia temporal de la pàgina Història."
         fields:
           - name: "items"
-            label: "Llistat de notícies"
+            label: "Fites històriques"
+            label_singular: "Fita"
+            widget: "list"
+            collapsed: true
+            minimize_collapsed: true
+            summary: "{{fields.any}} · {{fields.titol}}"
+            fields:
+              - { name: "any", label: "Any o període", widget: "string" }
+              - { name: "titol", label: "Títol de la fita", widget: "string" }
+              - { name: "text", label: "Descripció", widget: "text" }
+
+  # --------------------------------------------------------------------------
+  # 3. REPRESENTACIÓ
+  # --------------------------------------------------------------------------
+  - name: "representacio"
+    label: "Representació"
+    icon: "theater_comedy"
+    files:
+      - name: "representacio_seccions"
+        label: "El text i La banda sonora"
+        file: "data/representacio.yaml"
+        description: "Edita les subseccions principals de la pàgina Representació."
+        fields:
+          - name: "items"
+            label: "Subseccions"
+            label_singular: "Subsecció"
+            widget: "list"
+            collapsed: true
+            minimize_collapsed: true
+            summary: "{{fields.titol}}"
+            fields:
+              - { name: "id", label: "Identificador / àncora (no canviar)", widget: "string", hint: "text | banda-sonora" }
+              - { name: "etiqueta", label: "Subtítol superior (opcional)", widget: "string", required: false }
+              - { name: "titol", label: "Títol de la subsecció", widget: "string" }
+              - { name: "imatge", label: "Fotografia (opcional)", widget: "image", media_folder: "/img/representacio", public_folder: "img/representacio", required: false }
+              - name: "paragrefs"
+                label: "Paràgrafs"
+                label_singular: "Paràgraf"
+                widget: "list"
+                field: { name: "paragraf", label: "Paràgraf", widget: "text" }
+              - { name: "cita", label: "Cita destacada (opcional)", widget: "text", required: false }
+              - { name: "autorCita", label: "Autor o referència de la cita (opcional)", widget: "string", required: false }
+              - { name: "spotifyUrl", label: "Enllaç a Spotify (botó, opcional)", widget: "string", required: false, hint: "Exemple: https://open.spotify.com/album/..." }
+              - { name: "youtubeUrl", label: "Enllaç a YouTube (botó, opcional)", widget: "string", required: false, hint: "Exemple: https://www.youtube.com/playlist?list=..." }
+
+      - name: "escenes"
+        label: "Les escenes"
+        file: "data/escenes.yaml"
+        description: "Edita, reordena o afegeix escenes. L'ordre d'aquí també ordena les etiquetes de la Galeria."
+        fields:
+          - name: "items"
+            label: "Escenes"
+            label_singular: "Escena"
+            widget: "list"
+            collapsed: true
+            minimize_collapsed: true
+            summary: "{{fields.numero}} · {{fields.titol}}"
+            fields:
+              - { name: "id", label: "Identificador (opcional)", widget: "string", required: false }
+              - { name: "numero", label: "Número o ordre (ex: I, II, III...)", widget: "string", required: false }
+              - { name: "titol", label: "Títol de l'escena", widget: "string", required: false }
+              - { name: "lloc", label: "Ubicació a l'escalinata", widget: "string", required: false }
+              - { name: "imatge", label: "Fotografia principal (Foto 1)", widget: "image", media_folder: "/img/representacio", public_folder: "img/representacio", required: false }
+              - { name: "imatge2", label: "Segona fotografia (Foto 2, opcional)", widget: "image", media_folder: "/img/representacio", public_folder: "img/representacio", required: false }
+              - { name: "imatge3", label: "Tercera fotografia (Foto 3, opcional)", widget: "image", media_folder: "/img/representacio", public_folder: "img/representacio", required: false }
+              - { name: "descripcio", label: "Descripció de l'escena", widget: "text", required: false }
+              - { name: "atmosfera", label: "Atmosfera / Il·luminació", widget: "string", required: false }
+              - { name: "audioUrl", label: "Música de l'escena (Spotify, YouTube o MP3)", widget: "string", required: false, hint: "Enganxa l'enllaç de Spotify (track), YouTube o .mp3" }
+              - { name: "albumGaleria", label: "Etiqueta de la Galeria (opcional)", widget: "string", required: false, hint: "Si es deixa buit, filtrarà la Galeria pel títol de l'escena" }
+              - name: "personatges"
+                label: "Personatges"
+                label_singular: "Personatge"
+                widget: "list"
+                required: false
+                field: { name: "personatge", label: "Personatge", widget: "string", required: false }
+
+  # --------------------------------------------------------------------------
+  # 4. ENTITAT
+  # --------------------------------------------------------------------------
+  - name: "entitat"
+    label: "Entitat"
+    icon: "groups"
+    files:
+      - name: "junta"
+        label: "Junta Directiva"
+        file: "data/junta.yaml"
+        description: "Membres de la Junta Directiva que es mostren en format llista a la pàgina Entitat."
+        fields:
+          - name: "items"
+            label: "Membres de la Junta"
+            label_singular: "Membre"
+            widget: "list"
+            collapsed: true
+            minimize_collapsed: true
+            summary: "{{fields.carrec}} — {{fields.nom}}"
+            fields:
+              - { name: "id", label: "Identificador (opcional, sense espais)", widget: "string", required: false }
+              - { name: "carrec", label: "Càrrec", widget: "string" }
+              - { name: "nom", label: "Nom i llinatges", widget: "string" }
+              - { name: "area", label: "Àrea o tasca (opcional)", widget: "text", required: false }
+
+  # --------------------------------------------------------------------------
+  # 5. NOTÍCIES
+  # --------------------------------------------------------------------------
+  - name: "noticies"
+    label: "Notícies"
+    icon: "newspaper"
+    files:
+      - name: "noticies_llistat"
+        label: "Llistat de notícies"
+        file: "data/noticies.yaml"
+        description: "S'ordenen automàticament per data i la més recent surt destacada a dalt."
+        fields:
+          - name: "items"
+            label: "Notícies"
             label_singular: "Notícia"
             widget: "list"
+            collapsed: true
+            minimize_collapsed: true
             summary: "{{fields.dataIso}} · {{fields.titol}}"
             fields:
               - { name: "id", label: "Identificador (sense espais)", widget: "string", hint: "Exemple: edicio-2027-cronica" }
@@ -84,179 +206,62 @@ collections:
               - { name: "resum", label: "Resum breu (targeta)", widget: "text" }
               - name: "etiquetes"
                 label: "Etiquetes (opcional)"
+                label_singular: "Etiqueta"
                 widget: "list"
                 required: false
                 field: { name: "etiqueta", label: "Etiqueta", widget: "string", required: false }
               - name: "cos"
                 label: "Paràgrafs de la notícia"
+                label_singular: "Paràgraf"
                 widget: "list"
                 field: { name: "paragraf", label: "Paràgraf", widget: "text" }
 
-      # ----------------------------------------------------------------------
-      # 2. GALERIA DE FOTOGRAFIES (data/galeria.yaml)
-      # ----------------------------------------------------------------------
-      - name: "galeria"
-        label: "Galeria de fotografies"
+  # --------------------------------------------------------------------------
+  # 6. GALERIA (FOTOGRAFIES I MULTIMÈDIA)
+  # --------------------------------------------------------------------------
+  - name: "galeria"
+    label: "Galeria"
+    icon: "photo_library"
+    files:
+      - name: "fotografies"
+        label: "Fotografies"
         file: "data/galeria.yaml"
-        description: "Fotografies que apareixen a la pàgina Galeria amb filtres per etiqueta i per any, i visor a pantalla completa."
+        description: "Les fotos s'optimitzen automàticament a WebP i s'ordenen per any més recent."
         fields:
           - name: "items"
             label: "Fotografies"
             label_singular: "Fotografia"
             widget: "list"
-            summary: "{{fields.album}} · {{fields.any}} · {{fields.titol}}"
+            collapsed: true
+            minimize_collapsed: true
+            summary: "{{fields.any}} · {{fields.album}} · {{fields.titol}}"
             fields:
-              - { name: "id", label: "Identificador (opcional, sense espais)", widget: "string", required: false }
-              - { name: "titol", label: "Títol de la fotografia (opcional)", widget: "string", required: false }
-              - { name: "album", label: "Etiqueta / Àlbum", widget: "string", required: false, hint: "Exemple: Entrada a Jerusalem, Davallament, Verònica, Jesús davant Pilat" }
-              - { name: "any", label: "Any o edició (opcional)", widget: "string", required: false, hint: "Exemple: 2026, 2025, 2023" }
-              - { name: "lloc", label: "Lloc (opcional)", widget: "string", required: false }
-              - { name: "credit", label: "Autoria / Crèdit (opcional)", widget: "string", required: false }
               - { name: "imatge", label: "Imatge", widget: "image", media_folder: "/img/galeria", public_folder: "img/galeria" }
+              - { name: "album", label: "Etiqueta / Escena (opcional)", widget: "string", required: false, hint: "Exemple: Entrada a Jerusalem, Davallament, Verònica, Jesús davant Pilat" }
+              - { name: "any", label: "Any (opcional)", widget: "string", required: false, hint: "Exemple: 2026, 2025, 2023" }
+              - { name: "titol", label: "Títol de la fotografia (opcional)", widget: "string", required: false }
               - { name: "descripcio", label: "Peu de foto (opcional)", widget: "text", required: false }
+              - { name: "credit", label: "Autoria / Crèdit (opcional)", widget: "string", required: false }
+              - { name: "lloc", label: "Lloc (opcional)", widget: "string", required: false }
+              - { name: "id", label: "Identificador (opcional, sense espais)", widget: "string", required: false }
 
-      # ----------------------------------------------------------------------
-      # 3. MULTIMÈDIA — VÍDEOS DE YOUTUBE (data/multimedia.yaml)
-      # ----------------------------------------------------------------------
       - name: "multimedia"
         label: "Multimèdia (Vídeos YouTube)"
         file: "data/multimedia.yaml"
-        description: "Vídeos de YouTube incrustats a la pàgina Multimèdia amb filtres per etiqueta i per any."
+        description: "Vídeos de YouTube de la pàgina Multimèdia amb filtres per etiqueta i per any."
         fields:
           - name: "items"
             label: "Vídeos"
             label_singular: "Vídeo"
             widget: "list"
+            collapsed: true
+            minimize_collapsed: true
             summary: "{{fields.any}} · {{fields.etiqueta}} · {{fields.titol}}"
             fields:
-              - { name: "id", label: "Identificador (opcional, sense espais)", widget: "string", required: false }
               - { name: "titol", label: "Títol del vídeo", widget: "string" }
-              - { name: "etiqueta", label: "Etiqueta (opcional)", widget: "string", required: false, hint: "Exemple: Retransmissió completa, Tràiler, Entrevista, Banda sonora" }
-              - { name: "any", label: "Any", widget: "string", required: false }
-              - { name: "font", label: "Canal o font", widget: "string", required: false }
               - { name: "youtubeUrl", label: "Enllaç de YouTube", widget: "string", hint: "Enganxa qualsevol URL de YouTube (ex: https://www.youtube.com/watch?v=...)" }
-              - { name: "descripcio", label: "Descripció", widget: "text", required: false }
-
-      # ----------------------------------------------------------------------
-      # 4. JUNTA DIRECTIVA (data/junta.yaml)
-      # ----------------------------------------------------------------------
-      - name: "junta"
-        label: "Junta Directiva"
-        file: "data/junta.yaml"
-        description: "Membres de la Junta Directiva que es mostren a la pàgina L'entitat."
-        fields:
-          - name: "items"
-            label: "Membres de la Junta"
-            label_singular: "Membre"
-            widget: "list"
-            summary: "{{fields.carrec}} — {{fields.nom}}"
-            fields:
-              - { name: "id", label: "Identificador (sense espais)", widget: "string" }
-              - { name: "carrec", label: "Càrrec", widget: "string" }
-              - { name: "nom", label: "Nom i llinatges", widget: "string" }
-              - { name: "area", label: "Àrea o tasca principal", widget: "text", required: false }
-
-      # ----------------------------------------------------------------------
-      # 5. CONVOCATÒRIES I ASSEMBLEES (data/convocatories.yaml)
-      # ----------------------------------------------------------------------
-      - name: "convocatories"
-        label: "Convocatòries i assemblees"
-        file: "data/convocatories.yaml"
-        description: "Reunions i assemblees de l'Associació (secció actualment comentada a entitat.html)."
-        fields:
-          - name: "items"
-            label: "Convocatòries"
-            label_singular: "Convocatòria"
-            widget: "list"
-            summary: "{{fields.estat}} · {{fields.titol}}"
-            fields:
-              - { name: "id", label: "Identificador (sense espais)", widget: "string" }
-              - { name: "titol", label: "Títol de la convocatòria", widget: "string" }
-              - { name: "estat", label: "Estat", widget: "select", options: ["proxima", "realitzada"], default: "proxima" }
-              - { name: "data", label: "Data visible", widget: "string" }
-              - { name: "dataIso", label: "Data per ordenar (AAAA-MM-DD)", widget: "string" }
-              - { name: "hora", label: "Hora", widget: "string", required: false }
-              - { name: "lloc", label: "Lloc", widget: "string", required: false }
-              - { name: "adrecatA", label: "Adreçat a", widget: "string", required: false }
-              - { name: "resum", label: "Resum", widget: "text", required: false }
-              - name: "ordreDelDia"
-                label: "Ordre del dia"
-                widget: "list"
-                required: false
-                field: { name: "punt", label: "Punt", widget: "string" }
-
-      # ----------------------------------------------------------------------
-      # 6. LA REPRESENTACIÓ — TEXT, BANDA SONORA I POSADA EN ESCENA
-      # ----------------------------------------------------------------------
-      - name: "representacio"
-        label: "La representació (Text, Banda sonora i Posada en escena)"
-        file: "data/representacio.yaml"
-        description: "Edita les subseccions El text, La banda sonora i La posada en escena de la pàgina Representació."
-        fields:
-          - name: "items"
-            label: "Subseccions de La representació"
-            label_singular: "Subsecció"
-            widget: "list"
-            summary: "{{fields.titol}}"
-            fields:
-              - { name: "id", label: "Identificador / àncora (no canviar)", widget: "string", hint: "text | banda-sonora | posada-en-escena" }
-              - { name: "etiqueta", label: "Subtítol superior (etiqueta)", widget: "string", required: false }
-              - { name: "titol", label: "Títol de la subsecció", widget: "string" }
-              - { name: "imatge", label: "Fotografia (opcional)", widget: "image", media_folder: "/img/representacio", public_folder: "img/representacio", required: false }
-              - name: "paragrefs"
-                label: "Paràgrafs"
-                widget: "list"
-                field: { name: "paragraf", label: "Paràgraf", widget: "text" }
-              - { name: "cita", label: "Cita destacada (opcional)", widget: "text", required: false }
-              - { name: "autorCita", label: "Autor o referència de la cita (opcional)", widget: "string", required: false }
-              - { name: "spotifyUrl", label: "Enllaç a Spotify (botó, opcional)", widget: "string", required: false, hint: "Exemple: https://open.spotify.com/album/..." }
-              - { name: "youtubeUrl", label: "Enllaç a YouTube (botó, opcional)", widget: "string", required: false, hint: "Exemple: https://www.youtube.com/playlist?list=..." }
-
-      # ----------------------------------------------------------------------
-      # 7. LA REPRESENTACIÓ — ESCENA PER ESCENA (data/escenes.yaml)
-      # ----------------------------------------------------------------------
-      - name: "escenes"
-        label: "La representació · Escena per escena"
-        file: "data/escenes.yaml"
-        description: "Edita, afegeix o elimina les escenes del recorregut. Tots els camps són opcionals."
-        fields:
-          - name: "items"
-            label: "Escenes de la representació"
-            label_singular: "Escena"
-            widget: "list"
-            summary: "{{fields.numero}} · {{fields.titol}}"
-            fields:
-              - { name: "id", label: "Identificador (opcional)", widget: "string", required: false }
-              - { name: "numero", label: "Número o ordre (ex: I, II, III...)", widget: "string", required: false }
-              - { name: "titol", label: "Títol de l'escena", widget: "string", required: false }
-              - { name: "lloc", label: "Ubicació a l'escalinata", widget: "string", required: false }
-              - { name: "imatge", label: "Fotografia principal (Foto 1)", widget: "image", media_folder: "/img/representacio", public_folder: "img/representacio", required: false }
-              - { name: "imatge2", label: "Segona fotografia (Foto 2, opcional)", widget: "image", media_folder: "/img/representacio", public_folder: "img/representacio", required: false }
-              - { name: "imatge3", label: "Tercera fotografia (Foto 3, opcional)", widget: "image", media_folder: "/img/representacio", public_folder: "img/representacio", required: false }
-              - { name: "descripcio", label: "Descripció de l'escena", widget: "text", required: false }
-              - { name: "atmosfera", label: "Atmosfera / Il·luminació", widget: "string", required: false }
-              - { name: "audioUrl", label: "Música de l'escena (Spotify, YouTube o MP3, opcional)", widget: "string", required: false, hint: "Enganxa l'enllaç de la cançó de Spotify (ex: https://open.spotify.com/track/...), YouTube o .mp3" }
-              - { name: "albumGaleria", label: "Àlbum de la Galeria (opcional)", widget: "string", required: false, hint: "Si es deixa buit, filtrarà la Galeria pel títol de l'escena (ex: Entrada a Jerusalem)" }
-              - name: "personatges"
-                label: "Personatges"
-                widget: "list"
-                required: false
-                field: { name: "personatge", label: "Personatge", widget: "string", required: false }
-
-      # ----------------------------------------------------------------------
-      # 7. HISTÒRIA — LÍNIA TEMPORAL (data/cronologia.yaml)
-      # ----------------------------------------------------------------------
-      - name: "cronologia"
-        label: "Història · Línia temporal (1975–2026)"
-        file: "data/cronologia.yaml"
-        description: "Fites històriques mostrades a la línia temporal de la pàgina Història."
-        fields:
-          - name: "items"
-            label: "Fites històriques"
-            label_singular: "Fita"
-            widget: "list"
-            summary: "{{fields.any}} · {{fields.titol}}"
-            fields:
-              - { name: "any", label: "Any o període", widget: "string" }
-              - { name: "titol", label: "Títol de la fita", widget: "string" }
-              - { name: "text", label: "Descripció", widget: "text" }
+              - { name: "etiqueta", label: "Etiqueta (opcional)", widget: "string", required: false, hint: "Exemple: Retransmissió completa, Tràiler, Entrevista, Banda sonora" }
+              - { name: "any", label: "Any (opcional)", widget: "string", required: false }
+              - { name: "font", label: "Canal o font (opcional)", widget: "string", required: false }
+              - { name: "descripcio", label: "Descripció (opcional)", widget: "text", required: false }
+              - { name: "id", label: "Identificador (opcional, sense espais)", widget: "string", required: false }
