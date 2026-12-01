@@ -77,3 +77,10 @@ items:
     font: FelanitxTV
     youtubeUrl: Presentat el cartell del Davallament 2026
     descripcio: ''
+  - id: bandaSonoraMakingOf
+    titol: https://www.youtube.com/watch?v=j9S7G4x4mvg&list=RDj9S7G4x4mvg&start_radio=1
+    etiqueta: Entre bambolines
+    any: '2025'
+    font: Joan Martorell
+    youtubeUrl: https://www.youtube.com/watch?v=j9S7G4x4mvg&list=RDj9S7G4x4mvg&start_radio=1
+    descripcio: ''
