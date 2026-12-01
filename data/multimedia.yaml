@@ -12,7 +12,7 @@ items:
     any: '2025'
     font: IB3 Televisió
     youtubeUrl: https://www.youtube.com/watch?v=paEAKhoOjV4
-    descripcio: Retransmissió televisiva del cinquantenari del Davallament de Felanitx, celebrat el Divendres Sant de 2025 a la Plaça de sa Font de Santa Margalida.
+    descripcio: ''
   - id: assajos2024
     titol: Assaig del Davallament. Parlam amb els que han fet de Jesús
     any: '2024'
@@ -24,4 +24,10 @@ items:
     any: '2023'
     font: FelanitxTV
     youtubeUrl: https://www.youtube.com/watch?v=9NKn-s2xJ8E
+    descripcio: ''
+  - id: bambolines
+    titol: El Davallament de Felanitx entre bambolines
+    any: '2025'
+    font: FelanitxTV
+    youtubeUrl: https://www.youtube.com/watch?v=nDQjWWLNa8M
     descripcio: ''
