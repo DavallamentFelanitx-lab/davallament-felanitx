@@ -16,6 +16,7 @@
   const STORAGE_KEY_AUTOTRANS = "davallament_autotrans_news_v1";
   const NEWS_PER_PAGE = 6;
   const GALLERY_PER_PAGE = 12;
+  const VIDEOS_PER_PAGE = 6;
   const USE_CLEAN_URLS =
     window.location.protocol.startsWith("http") &&
     !["127.0.0.1", "localhost"].includes(window.location.hostname);
@@ -2003,43 +2004,257 @@
   function initMultimediaPage() {
     const videosHost = document.getElementById("gallery-videos");
     if (!videosHost) return;
+    const yearDd = document.getElementById("media-year-dd");
+    const viewSwitcher = document.getElementById("media-view-switcher");
+    const countHost = document.getElementById("media-count");
+    const paginationHost = document.getElementById("media-pagination");
+
     const ui = dict().ui;
-    const videos = getLocalizedVideos();
-    videosHost.classList.toggle("video-grid--single", videos.length === 1);
-    if (!videos.length) {
-      videosHost.innerHTML = `<div class="empty-state"><p>${escapeHtml(ui.noVideos || "Properament publicarem nous vídeos.")}</p></div>`;
-      return;
+    const STORAGE_KEY_MEDIA_COLS = "davallament_media_cols_v1";
+    let desktopCols = 2;
+    try {
+      const saved = Number(localStorage.getItem(STORAGE_KEY_MEDIA_COLS));
+      if ([1, 2, 3].includes(saved)) desktopCols = saved;
+    } catch (_) {}
+
+    function extractYearNum(y) {
+      const m = String(y || "").match(/\b(19\d{2}|20\d{2})\b/);
+      return m ? Number(m[1]) : 0;
     }
-    videosHost.innerHTML = videos
-      .map((v) => {
-        const ytId = extractYouTubeId(v.youtubeId || v.youtubeUrl);
-        const watchUrl = ytId ? `https://www.youtube.com/watch?v=${ytId}` : (v.youtubeUrl || "#");
-        const embedHtml = ytId
-          ? `<iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?rel=0" title="${escapeHtml(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`
-          : `<div class="video-placeholder"><p>${escapeHtml(ui.videoUnavailable || "Vídeo pendent d'enllaçar.")}</p></div>`;
-        return `
-          <article class="video-card">
-            <div class="video-frame">
-              ${embedHtml}
-            </div>
-            <div class="video-info">
-              <div class="card-meta">
-                ${v.year ? `<span class="badge badge--sand">${escapeHtml(v.year)}</span>` : ""}
-                ${v.source ? `<span>${escapeHtml(v.source)}</span>` : ""}
+
+    const videos = getLocalizedVideos().slice().sort((a, b) => extractYearNum(b.year) - extractYearNum(a.year));
+    const allYearsLabel = ui.allYears || "Tots els anys";
+    const years = Array.from(new Set(videos.map((v) => String(v.year || "").trim()).filter(Boolean))).sort((a, b) =>
+      b.localeCompare(a, undefined, { numeric: true })
+    );
+
+    let activeYear = "";
+    let pageNum = 1;
+
+    const requestedYear = getQueryParam("any") || getQueryParam("year");
+    if (requestedYear && years.includes(String(requestedYear).trim())) {
+      activeYear = String(requestedYear).trim();
+    }
+
+    function gridIconSvg(cols) {
+      const gap = 2;
+      const totalW = 20;
+      const barW = (totalW - gap * (cols - 1)) / cols;
+      const rects = Array.from({ length: cols }, (_, i) => {
+        const x = +(i * (barW + gap)).toFixed(2);
+        return `<rect x="${x}" y="2" width="${+barW.toFixed(2)}" height="12" rx="1.4" fill="currentColor"></rect>`;
+      }).join("");
+      return `<svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true">${rects}</svg>`;
+    }
+
+    function applyVideoCols(count) {
+      videosHost.classList.remove("video-grid--cols-1", "video-grid--cols-2", "video-grid--cols-3", "video-grid--single");
+      if (count === 1 && desktopCols === 2) {
+        videosHost.classList.add("video-grid--cols-1");
+      } else {
+        videosHost.classList.add(`video-grid--cols-${desktopCols}`);
+      }
+    }
+
+    function renderViewSwitcher() {
+      if (!viewSwitcher) return;
+      const colLabel = ui.galleryColsLabel || "Vista";
+      const colText = (n) => (ui.galleryColsOption ? ui.galleryColsOption(n) : `${n} columnes`);
+      viewSwitcher.innerHTML =
+        `<span class="gallery-view-label">${escapeHtml(colLabel)}</span>` +
+        [1, 2, 3]
+          .map(
+            (n) =>
+              `<button type="button" class="gallery-view-btn gallery-view-btn--desktop ${desktopCols === n ? "active" : ""}" data-media-cols="${n}" title="${escapeHtml(colText(n))}" aria-label="${escapeHtml(colText(n))}" aria-pressed="${desktopCols === n ? "true" : "false"}">${gridIconSvg(n)}</button>`
+          )
+          .join("");
+      viewSwitcher.querySelectorAll("[data-media-cols]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          desktopCols = Number(btn.dataset.mediaCols);
+          try { localStorage.setItem(STORAGE_KEY_MEDIA_COLS, String(desktopCols)); } catch (_) {}
+          renderViewSwitcher();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderYearDropdown() {
+      if (!yearDd) return;
+      const currentLabel = activeYear || allYearsLabel;
+      const allOptions = [{ value: "", label: allYearsLabel }, ...years.map((y) => ({ value: y, label: y }))];
+      yearDd.innerHTML = `
+        <button type="button" class="custom-select-btn ${activeYear ? "active" : ""}" aria-haspopup="listbox" aria-expanded="false" aria-label="${escapeHtml(allYearsLabel)}">
+          <span>${escapeHtml(currentLabel)}</span>
+          <svg class="custom-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="custom-select-menu" role="listbox">
+          ${allOptions
+            .map(
+              (opt) => `
+              <button type="button" class="custom-select-option ${opt.value === activeYear ? "selected" : ""}" role="option" aria-selected="${opt.value === activeYear ? "true" : "false"}" data-value="${escapeHtml(opt.value)}">
+                <span>${escapeHtml(opt.label)}</span>
+                ${opt.value === activeYear ? '<span class="custom-select-check" aria-hidden="true">✓</span>' : ""}
+              </button>`
+            )
+            .join("")}
+        </div>
+      `;
+
+      const trigger = yearDd.querySelector(".custom-select-btn");
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !yearDd.classList.contains("open");
+        yearDd.classList.toggle("open", willOpen);
+        trigger.setAttribute("aria-expanded", String(willOpen));
+      });
+
+      yearDd.querySelectorAll(".custom-select-option").forEach((optBtn) => {
+        optBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          activeYear = optBtn.dataset.value;
+          pageNum = 1;
+          yearDd.classList.remove("open");
+          trigger.setAttribute("aria-expanded", "false");
+          renderYearDropdown();
+          renderGrid();
+        });
+      });
+    }
+
+    if (!window._galleryDdBound) {
+      window._galleryDdBound = true;
+      document.addEventListener("click", () => {
+        document.querySelectorAll(".custom-select.open").forEach((dd) => {
+          dd.classList.remove("open");
+          const btn = dd.querySelector(".custom-select-btn");
+          if (btn) btn.setAttribute("aria-expanded", "false");
+        });
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".custom-select.open").forEach((dd) => {
+            dd.classList.remove("open");
+            const btn = dd.querySelector(".custom-select-btn");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          });
+        }
+      });
+    }
+
+    function renderPagination(totalItems) {
+      if (!paginationHost) return;
+      const totalPages = Math.ceil(totalItems / VIDEOS_PER_PAGE);
+      if (totalPages <= 1) {
+        paginationHost.innerHTML = "";
+        return;
+      }
+      const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+      paginationHost.innerHTML = `
+        <button type="button" class="page-btn" data-page="${pageNum - 1}" ${pageNum <= 1 ? "disabled" : ""}>${escapeHtml(ui.prevPage || "← Anterior")}</button>
+        ${pages
+          .map(
+            (p) =>
+              `<button type="button" class="page-btn ${p === pageNum ? "active" : ""}" data-page="${p}" ${p === pageNum ? 'aria-current="page"' : ""}>${p}</button>`
+          )
+          .join("")}
+        <button type="button" class="page-btn" data-page="${pageNum + 1}" ${pageNum >= totalPages ? "disabled" : ""}>${escapeHtml(ui.nextPage || "Següent →")}</button>
+      `;
+      paginationHost.querySelectorAll("[data-page]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = Number(btn.dataset.page);
+          if (target < 1 || target > totalPages || target === pageNum) return;
+          pageNum = target;
+          renderGrid();
+          const topEl = document.getElementById("multimedia");
+          if (topEl) topEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    function renderGrid() {
+      const filtered = videos.filter((v) => !activeYear || String(v.year || "").trim() === activeYear);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / VIDEOS_PER_PAGE));
+      if (pageNum > totalPages) pageNum = totalPages;
+
+      if (countHost) {
+        countHost.textContent = ui.videosCount
+          ? ui.videosCount(filtered.length)
+          : `${filtered.length} vídeos`;
+      }
+
+      if (!filtered.length) {
+        videosHost.classList.remove("video-grid--cols-1", "video-grid--cols-2", "video-grid--cols-3", "video-grid--single");
+        videosHost.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1">
+            <p>${escapeHtml(videos.length ? (ui.noVideosFound || "No s'han trobat vídeos amb els filtres actuals.") : (ui.noVideos || "Properament publicarem nous vídeos."))}</p>
+            ${
+              activeYear
+                ? `<button type="button" class="btn btn--outline btn--sm" id="media-reset-filters" style="margin-top:12px">${escapeHtml(ui.showAll || "Mostrar totes")}</button>`
+                : ""
+            }
+          </div>`;
+        if (paginationHost) paginationHost.innerHTML = "";
+        const resetBtn = document.getElementById("media-reset-filters");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            activeYear = "";
+            pageNum = 1;
+            renderYearDropdown();
+            renderGrid();
+          });
+        }
+        return;
+      }
+
+      const startIdx = (pageNum - 1) * VIDEOS_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + VIDEOS_PER_PAGE);
+      applyVideoCols(pageItems.length);
+
+      videosHost.innerHTML = pageItems
+        .map((v) => {
+          const ytId = extractYouTubeId(v.youtubeId || v.youtubeUrl);
+          const watchUrl = ytId ? `https://www.youtube.com/watch?v=${ytId}` : (v.youtubeUrl || "#");
+          const embedHtml = ytId
+            ? `<iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?rel=0" title="${escapeHtml(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`
+            : `<div class="video-placeholder"><p>${escapeHtml(ui.videoUnavailable || "Vídeo pendent d'enllaçar.")}</p></div>`;
+          const hasMeta = Boolean(v.year || v.source);
+          return `
+            <article class="video-card">
+              <div class="video-frame">
+                ${embedHtml}
               </div>
-              <h3>${escapeHtml(v.title)}</h3>
-              ${v.description ? `<p>${escapeHtml(v.description)}</p>` : ""}
-              ${
-                ytId
-                  ? `<div class="video-footer">
-                      <a href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" class="link-arrow">${escapeHtml(ui.watchOnYouTube || "Veure a YouTube ↗")}</a>
-                    </div>`
-                  : ""
-              }
-            </div>
-          </article>`;
-      })
-      .join("");
+              <div class="video-info">
+                ${
+                  hasMeta
+                    ? `<div class="gallery-meta-line" style="margin-bottom:8px">
+                        ${v.year ? `<span class="gallery-meta-item">${escapeHtml(v.year)}</span>` : ""}
+                        ${v.year && v.source ? `<span class="gallery-meta-sep" aria-hidden="true">·</span>` : ""}
+                        ${v.source ? `<span class="gallery-meta-item">${escapeHtml(v.source)}</span>` : ""}
+                      </div>`
+                    : ""
+                }
+                <h3>${escapeHtml(v.title)}</h3>
+                ${v.description ? `<p>${escapeHtml(v.description)}</p>` : ""}
+                ${
+                  ytId
+                    ? `<div class="video-footer">
+                        <a href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" class="link-arrow">${escapeHtml(ui.watchOnYouTube || "Veure a YouTube ↗")}</a>
+                      </div>`
+                    : ""
+                }
+              </div>
+            </article>`;
+        })
+        .join("");
+
+      renderPagination(filtered.length);
+    }
+
+    renderViewSwitcher();
+    renderYearDropdown();
+    renderGrid();
   }
 
   /* ------------------------------------------------------------------------
