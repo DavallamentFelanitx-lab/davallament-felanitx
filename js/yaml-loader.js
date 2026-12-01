@@ -282,6 +282,21 @@ window.SimpleYAML = (function () {
     return result;
   }
 
+  function parseObject(yamlText) {
+    const obj = {};
+    const lines = yamlText.replace(/\r\n/g, "\n").split("\n");
+    for (let i = 0; i < lines.length; i++) {
+      const cleaned = stripInlineComment(lines[i]);
+      const trimmed = cleaned.trim();
+      if (!trimmed) continue;
+      const kv = splitKeyValue(trimmed);
+      if (kv) {
+        obj[kv[0]] = parseScalar(kv[1]);
+      }
+    }
+    return obj;
+  }
+
   async function fetchYamlList(url) {
     const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
@@ -289,8 +304,17 @@ window.SimpleYAML = (function () {
     return parseList(text);
   }
 
+  async function fetchYamlObject(url) {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
+    const text = await res.text();
+    return parseObject(text);
+  }
+
   return {
     parseList,
-    fetchYamlList
+    parseObject,
+    fetchYamlList,
+    fetchYamlObject
   };
 })();

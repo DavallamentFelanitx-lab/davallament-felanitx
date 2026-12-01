@@ -2762,6 +2762,64 @@
     else if (currentPage === "contacte") initContactePage();
   }
 
+  function applyThemeConfig(cfg) {
+    if (!cfg || typeof cfg !== "object") return;
+    const root = document.documentElement;
+    if (cfg.colorPrimari) root.style.setProperty("--primary", String(cfg.colorPrimari));
+    if (cfg.colorPrimariFosc) root.style.setProperty("--primary-dark", String(cfg.colorPrimariFosc));
+    if (cfg.colorSecundari) root.style.setProperty("--secondary", String(cfg.colorSecundari));
+    if (cfg.colorCrema) root.style.setProperty("--cream", String(cfg.colorCrema));
+    if (cfg.colorText) root.style.setProperty("--text", String(cfg.colorText));
+
+    const extraFonts = {
+      "Playfair Display": "Playfair+Display:ital,wght@0,500;0,600;0,700;1,500",
+      "Lora": "Lora:ital,wght@0,400;0,500;0,600;0,700;1,500",
+      "Inter": "Inter:wght@300;400;500;600;700"
+    };
+    const toLoad = new Set();
+    if (cfg.fontTitols) {
+      const f = String(cfg.fontTitols).trim();
+      const fallback = f === "Source Sans 3" || f === "Inter" ? "sans-serif" : "Georgia, serif";
+      root.style.setProperty("--font-serif", `'${f}', ${fallback}`);
+      if (extraFonts[f]) toLoad.add(extraFonts[f]);
+    }
+    if (cfg.fontText) {
+      const f = String(cfg.fontText).trim();
+      const fallback = f === "Lora" ? "Georgia, serif" : "system-ui, -apple-system, sans-serif";
+      root.style.setProperty("--font-sans", `'${f}', ${fallback}`);
+      if (extraFonts[f]) toLoad.add(extraFonts[f]);
+    }
+    if (cfg.midaBase && /^(14|15|16|17|18)px$/.test(String(cfg.midaBase).trim())) {
+      root.style.fontSize = String(cfg.midaBase).trim();
+    }
+
+    if (toLoad.size && !document.getElementById("dynamic-theme-fonts")) {
+      const link = document.createElement("link");
+      link.id = "dynamic-theme-fonts";
+      link.rel = "stylesheet";
+      link.href = `https://fonts.googleapis.com/css2?${Array.from(toLoad).map((q) => `family=${q}`).join("&")}&display=swap`;
+      document.head.appendChild(link);
+    }
+  }
+
+  function loadThemeConfig() {
+    const STORAGE_KEY_THEME = "davallament_theme_v1";
+    try {
+      const cached = JSON.parse(localStorage.getItem(STORAGE_KEY_THEME) || "null");
+      if (cached) applyThemeConfig(cached);
+    } catch (_) {}
+
+    if (!window.SimpleYAML || !window.SimpleYAML.fetchYamlObject || window.location.protocol === "file:") return;
+    window.SimpleYAML.fetchYamlObject("data/estil.yaml")
+      .then((cfg) => {
+        if (cfg && Object.keys(cfg).length) {
+          applyThemeConfig(cfg);
+          try { localStorage.setItem(STORAGE_KEY_THEME, JSON.stringify(cfg)); } catch (_) {}
+        }
+      })
+      .catch(() => {});
+  }
+
   /* ------------------------------------------------------------------------
      Bootstrap
      ------------------------------------------------------------------------ */
@@ -2769,6 +2827,7 @@
     currentPage = document.body.dataset.page || "inici";
     currentLang = getStoredLang();
 
+    loadThemeConfig();
     cleanCurrentAddressBar();
     renderLayout();
     applyStaticTranslations();

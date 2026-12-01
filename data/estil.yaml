@@ -1,0 +1,11 @@
+# ============================================================================
+# APARENÇA I ESTIL — Associació El Davallament de Felanitx
+# ============================================================================
+colorPrimari: "#6F4024"
+colorPrimariFosc: "#532F19"
+colorSecundari: "#D9C099"
+colorCrema: "#F3EBDD"
+colorText: "#2A1F18"
+fontTitols: "Cormorant Garamond"
+fontText: "Source Sans 3"
+midaBase: "16px"

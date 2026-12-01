@@ -265,3 +265,24 @@ collections:
               - { name: "font", label: "Canal o font (opcional)", widget: "string", required: false }
               - { name: "descripcio", label: "Descripció (opcional)", widget: "text", required: false }
               - { name: "id", label: "Identificador (opcional, sense espais)", widget: "string", required: false }
+
+  # --------------------------------------------------------------------------
+  # 7. APARENÇA I ESTIL
+  # --------------------------------------------------------------------------
+  - name: "aparenca"
+    label: "Aparença"
+    icon: "palette"
+    files:
+      - name: "estil"
+        label: "Colors i tipografies"
+        file: "data/estil.yaml"
+        description: "Personalitza la paleta de colors i les tipografies globals del web."
+        fields:
+          - { name: "colorPrimari", label: "Color principal (marró)", widget: "color", default: "#6F4024", allowInput: true }
+          - { name: "colorPrimariFosc", label: "Color principal fosc (hover)", widget: "color", default: "#532F19", allowInput: true }
+          - { name: "colorSecundari", label: "Color secundari (daurat / arena)", widget: "color", default: "#D9C099", allowInput: true }
+          - { name: "colorCrema", label: "Color de fons crema", widget: "color", default: "#F3EBDD", allowInput: true }
+          - { name: "colorText", label: "Color del text principal", widget: "color", default: "#2A1F18", allowInput: true }
+          - { name: "fontTitols", label: "Tipografia dels títols", widget: "select", options: ["Cormorant Garamond", "Playfair Display", "Lora", "Source Sans 3"], default: "Cormorant Garamond" }
+          - { name: "fontText", label: "Tipografia del cos de text", widget: "select", options: ["Source Sans 3", "Inter", "Lora"], default: "Source Sans 3" }
+          - { name: "midaBase", label: "Mida base del text", widget: "select", options: ["15px", "16px", "17px"], default: "16px" }
