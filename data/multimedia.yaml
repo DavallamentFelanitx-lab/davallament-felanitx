@@ -7,80 +7,87 @@
 # en graella de dues columnes.
 
 items:
-  - id: davallament-2025-ib3
-    titol: El Davallament de Felanitx 2025 — 50è Aniversari
+  - titol: El Davallament de Felanitx 2025 — 50è Aniversari
+    youtubeUrl: https://www.youtube.com/watch?v=paEAKhoOjV4
     etiqueta: Retransmissió
     any: '2025'
     font: IB3 Televisió
-    youtubeUrl: https://www.youtube.com/watch?v=paEAKhoOjV4
     descripcio: ''
-  - id: assajos2024
-    titol: Assaig del Davallament. Parlam amb els que han fet de Jesús
+    id: davallament-2025-ib3
+  - titol: Assaig del Davallament. Parlam amb els que han fet de Jesús
+    youtubeUrl: https://www.youtube.com/watch?v=c0k5xqtk5UQ
     etiqueta: Entre bambolines
     any: '2024'
     font: FelanitxTV
-    youtubeUrl: https://www.youtube.com/watch?v=c0k5xqtk5UQ
     descripcio: ''
-  - id: assajos2023
-    titol: Torna el Davallament. Assistim a un assaig
+    id: assajos2024
+  - titol: Torna el Davallament. Assistim a un assaig
+    youtubeUrl: https://www.youtube.com/watch?v=9NKn-s2xJ8E
     etiqueta: Entre bambolines
     any: '2023'
     font: FelanitxTV
-    youtubeUrl: https://www.youtube.com/watch?v=9NKn-s2xJ8E
     descripcio: ''
-  - id: bambolines
-    titol: El Davallament de Felanitx entre bambolines
+    id: assajos2023
+  - titol: El Davallament de Felanitx entre bambolines
+    youtubeUrl: https://www.youtube.com/watch?v=nDQjWWLNa8M
     etiqueta: Entre bambolines
     any: '2025'
     font: FelanitxTV
-    youtubeUrl: https://www.youtube.com/watch?v=nDQjWWLNa8M
     descripcio: ''
-  - id: davallament19752019
-    titol: El Davallament a Felanitx (1975-2019)
+    id: bambolines
+  - titol: El Davallament a Felanitx (1975-2019)
+    youtubeUrl: https://www.youtube.com/watch?v=cMpYrSs99ws
     etiqueta: Retransmissió
     any: '2021'
     font: FelanitxTV
-    youtubeUrl: https://www.youtube.com/watch?v=cMpYrSs99ws
     descripcio: ''
-  - id: davallament2016
-    titol: El Davallament de Felanitx 2016
+    id: davallament19752019
+  - titol: El Davallament de Felanitx 2016
+    youtubeUrl: https://www.youtube.com/watch?v=PNqxzCn-Zgg
     etiqueta: Retransmissió
     any: '2016'
     font: FelanitxTV
-    youtubeUrl: https://www.youtube.com/watch?v=PNqxzCn-Zgg
     descripcio: ''
-  - id: davallament2024
-    titol: El Davallament de Felanitx 2024
+    id: davallament2016
+  - titol: El Davallament de Felanitx 2024
+    youtubeUrl: https://www.youtube.com/watch?v=tIhgz4FKmGM&t
     etiqueta: Retransmissió
     any: '2024'
     font: FelanitxTV
-    youtubeUrl: https://www.youtube.com/watch?v=tIhgz4FKmGM&t
     descripcio: ''
-  - id: davallament2023
-    titol: El Davallament de Felanitx 2023
+    id: davallament2024
+  - titol: El Davallament de Felanitx 2023
+    youtubeUrl: https://www.youtube.com/watch?v=1reXSN1F8xY
     etiqueta: Retransmissió
     any: '2023'
     font: FelanitxTV
-    youtubeUrl: https://www.youtube.com/watch?v=1reXSN1F8xY
     descripcio: ''
-  - id: davallament2026
-    titol: El Davallament i l'Enterrament 2026
+    id: davallament2023
+  - titol: El Davallament i l'Enterrament 2026
+    youtubeUrl: https://www.youtube.com/watch?v=rTAfiCXTkx4
     etiqueta: Retransmissió
     any: '2026'
     font: FelanitxTV
-    youtubeUrl: https://www.youtube.com/watch?v=rTAfiCXTkx4
     descripcio: ''
-  - id: cartell2026
-    titol: Presentat el cartell del Davallament 2026
+    id: davallament2026
+  - titol: Presentat el cartell del Davallament 2026
+    youtubeUrl: https://www.youtube.com/watch?v=xKkgTkX1QIg
     etiqueta: Altres
     any: '2026'
     font: FelanitxTV
-    youtubeUrl: https://www.youtube.com/watch?v=xKkgTkX1QIg
     descripcio: ''
-  - id: bandaSonoraMakingOf
-    titol: Making of banda sonora original El Davallament de Felanitx
+    id: cartell2026
+  - titol: Making of banda sonora original El Davallament de Felanitx
+    youtubeUrl: https://www.youtube.com/watch?v=j9S7G4x4mvg&list=RDj9S7G4x4mvg
     etiqueta: Entre bambolines
     any: '2025'
     font: Joan Martorell
-    youtubeUrl: https://www.youtube.com/watch?v=j9S7G4x4mvg&list=RDj9S7G4x4mvg
     descripcio: ''
+    id: bandaSonoraMakingOf
+  - titol: El Davallament de Felanitx 2013
+    youtubeUrl: https://www.youtube.com/watch?v=l_72JrVdZgo&t
+    etiqueta: Retransmissió
+    any: '2013'
+    font: Bernat O. Ricart
+    descripcio: ''
+    id: davallament2013
