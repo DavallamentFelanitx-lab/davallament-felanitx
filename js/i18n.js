@@ -12,7 +12,7 @@ window.I18N = {
       historia: "Història",
       representacio: "Representació",
       noticies: "Notícies",
-      entitat: "L'entitat",
+      entitat: "Entitat",
       galeria: "Galeria",
       contacte: "Contacte"
     },
@@ -44,7 +44,7 @@ window.I18N = {
       historia: "Història | El Davallament de Felanitx",
       representacio: "La Representació | El Davallament de Felanitx",
       noticies: "Notícies | El Davallament de Felanitx",
-      entitat: "L'entitat | El Davallament de Felanitx",
+      entitat: "Entitat | El Davallament de Felanitx",
       galeria: "Galeria d'Imatges | El Davallament de Felanitx",
       multimedia: "Multimèdia | El Davallament de Felanitx",
       contacte: "Contacte | El Davallament de Felanitx"
@@ -136,7 +136,7 @@ window.I18N = {
       p1Short: "De l'interior del temple al replà de l'església parroquial",
       p2Short: "Els personatges, el text i la banda sonora del Davallament de Felanitx",
       p3Eyebrow: "Associació Cultural",
-      p3Title: "L'entitat",
+      p3Title: "Entitat",
       p3Short: "Coneix l'Associació que fa possible aquest esdeveniment",
       mosaicEyebrow: "Recorregut Visual",
       mosaicTitle: "El Davallament en imatges",
@@ -146,7 +146,7 @@ window.I18N = {
       videoCta: "Veure el vídeo a Galeria",
       newsEyebrow: "Actualitat",
       newsTitle: "Darreres notícies",
-      entitatEyebrow: "L'entitat",
+      entitatEyebrow: "Entitat",
       entitatTitle: "Convocatòries i vida associativa",
       guideEyebrow: "Indicacions per als visitants",
       guideTitle: "Com gaudir del Davallament de Felanitx",
@@ -195,7 +195,7 @@ window.I18N = {
       meetingsHint: "Cerques reunions o assemblees? Ves a L'entitat →"
     },
     entitat: {
-      bannerTitle: "L'entitat",
+      bannerTitle: "Entitat",
       bannerSub: "Coneix l'Associació El Davallament de Felanitx, la junta directiva que coordina la representació i les convocatòries a reunions i assemblees.",
       aboutEyebrow: "Qui som",
       aboutTitle: "Associació El Davallament de Felanitx",
@@ -260,7 +260,7 @@ window.I18N = {
       historia: "Historia",
       representacio: "Representación",
       noticies: "Noticias",
-      entitat: "La entidad",
+      entitat: "Entidad",
       galeria: "Galería",
       contacte: "Contacto"
     },
@@ -292,7 +292,7 @@ window.I18N = {
       historia: "Historia | El Davallament de Felanitx",
       representacio: "La Representación | El Davallament de Felanitx",
       noticies: "Noticias | El Davallament de Felanitx",
-      entitat: "La entidad | El Davallament de Felanitx",
+      entitat: "Entidad | El Davallament de Felanitx",
       galeria: "Galería de Imágenes | El Davallament de Felanitx",
       multimedia: "Multimedia | El Davallament de Felanitx",
       contacte: "Contacto | El Davallament de Felanitx"
@@ -384,7 +384,7 @@ window.I18N = {
       p1Short: "Del interior del templo al rellano de la iglesia parroquial",
       p2Short: "Los personajes, el texto y la banda sonora del Davallament de Felanitx",
       p3Eyebrow: "Asociación Cultural",
-      p3Title: "La entidad",
+      p3Title: "Entidad",
       p3Short: "Conoce la Asociación que hace posible este acontecimiento",
       mosaicEyebrow: "Recorrido Visual",
       mosaicTitle: "El Davallament en imágenes",
@@ -394,7 +394,7 @@ window.I18N = {
       videoCta: "Ver el vídeo en Galería",
       newsEyebrow: "Actualidad",
       newsTitle: "Últimas noticias",
-      entitatEyebrow: "La entidad",
+      entitatEyebrow: "Entidad",
       entitatTitle: "Convocatorias y vida asociativa",
       guideEyebrow: "Indicaciones para los visitantes",
       guideTitle: "Cómo disfrutar del Davallament de Felanitx",
@@ -443,7 +443,7 @@ window.I18N = {
       meetingsHint: "¿Buscas reuniones o asambleas? Ve a La entidad →"
     },
     entitat: {
-      bannerTitle: "La entidad",
+      bannerTitle: "Entidad",
       bannerSub: "Conoce la Associació El Davallament de Felanitx, la junta directiva que coordina la representación y las convocatorias a reuniones y asambleas.",
       aboutEyebrow: "Quiénes somos",
       aboutTitle: "Associació El Davallament de Felanitx",
@@ -625,7 +625,7 @@ window.I18N = {
       historia: "History",
       representacio: "The Play",
       noticies: "News",
-      entitat: "The Association",
+      entitat: "Association",
       galeria: "Gallery",
       contacte: "Contact"
     },
@@ -657,7 +657,7 @@ window.I18N = {
       historia: "History | El Davallament de Felanitx",
       representacio: "The Play | El Davallament de Felanitx",
       noticies: "News | El Davallament de Felanitx",
-      entitat: "The Association | El Davallament de Felanitx",
+      entitat: "Association | El Davallament de Felanitx",
       galeria: "Photo Gallery | El Davallament de Felanitx",
       multimedia: "Multimedia | El Davallament de Felanitx",
       contacte: "Contact | El Davallament de Felanitx"
@@ -749,7 +749,7 @@ window.I18N = {
       p1Short: "From inside the church to the parish church landing",
       p2Short: "The characters, the script, and the soundtrack of El Davallament de Felanitx",
       p3Eyebrow: "Cultural Association",
-      p3Title: "The Association",
+      p3Title: "Association",
       p3Short: "Meet the Association that makes this event possible",
       mosaicEyebrow: "Visual Journey",
       mosaicTitle: "El Davallament in Images",
@@ -759,7 +759,7 @@ window.I18N = {
       videoCta: "Watch the video in Gallery",
       newsEyebrow: "Latest Updates",
       newsTitle: "Recent News",
-      entitatEyebrow: "The Association",
+      entitatEyebrow: "Association",
       entitatTitle: "Meetings & Association Life",
       guideEyebrow: "Visitor Information",
       guideTitle: "How to Enjoy El Davallament de Felanitx",
@@ -808,7 +808,7 @@ window.I18N = {
       meetingsHint: "Looking for meetings or assemblies? Visit The Association →"
     },
     entitat: {
-      bannerTitle: "The Association",
+      bannerTitle: "Association",
       bannerSub: "Meet Associació El Davallament de Felanitx, the board coordinating the play, and upcoming meetings and general assemblies.",
       aboutEyebrow: "Who we are",
       aboutTitle: "Associació El Davallament de Felanitx",
