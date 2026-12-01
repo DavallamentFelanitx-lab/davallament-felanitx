@@ -969,13 +969,140 @@
     if (lb) {
       lb.classList.remove("open");
       const modal = document.getElementById("shared-modal-backdrop");
-      if (!modal || !modal.classList.contains("open")) {
+      const vlb = document.getElementById("shared-video-lightbox");
+      if ((!modal || !modal.classList.contains("open")) && (!vlb || !vlb.classList.contains("open"))) {
+        document.body.classList.remove("modal-open");
+      }
+    }
+  }
+
+  /* Video Lightbox (popup reproductor de vídeo) */
+  let vlbItems = [];
+  let vlbIndex = 0;
+
+  function ensureVideoLightbox() {
+    let vlb = document.getElementById("shared-video-lightbox");
+    if (vlb) {
+      const closeBtn = document.getElementById("vlb-close");
+      if (closeBtn) closeBtn.setAttribute("aria-label", dict().ui.closeLightbox || "Tancar");
+      return vlb;
+    }
+    vlb = document.createElement("div");
+    vlb.id = "shared-video-lightbox";
+    vlb.className = "lightbox-backdrop";
+    vlb.setAttribute("role", "dialog");
+    vlb.setAttribute("aria-modal", "true");
+    vlb.setAttribute("aria-label", "Video player");
+    vlb.innerHTML = `
+      <div class="lightbox-top">
+        <span class="lightbox-counter" id="vlb-counter"></span>
+        <button type="button" class="lightbox-close" id="vlb-close" aria-label="${escapeHtml(dict().ui.closeLightbox || "Tancar")}">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="vlb-prev" aria-label="Previous">❮</button>
+        <div class="video-lightbox-frame" id="vlb-frame"></div>
+        <button type="button" class="lightbox-nav lightbox-next" id="vlb-next" aria-label="Next">❯</button>
+      </div>
+      <div class="lightbox-caption">
+        <h3 id="vlb-title"></h3>
+        <p id="vlb-desc"></p>
+        <small id="vlb-meta"></small>
+        <div><a id="vlb-yt" class="video-lightbox-yt" href="#" target="_blank" rel="noopener noreferrer"></a></div>
+      </div>
+    `;
+    document.body.appendChild(vlb);
+    document.getElementById("vlb-close").addEventListener("click", closeVideoLightbox);
+    document.getElementById("vlb-prev").addEventListener("click", () => stepVideoLightbox(-1));
+    document.getElementById("vlb-next").addEventListener("click", () => stepVideoLightbox(1));
+    vlb.addEventListener("click", (e) => {
+      if (e.target === vlb || e.target.classList.contains("lightbox-stage")) closeVideoLightbox();
+    });
+    return vlb;
+  }
+
+  function renderVideoLightbox() {
+    const item = vlbItems[vlbIndex];
+    if (!item) return;
+    const ui = dict().ui;
+    const ytId = extractYouTubeId(item.youtubeId || item.youtubeUrl);
+    const watchUrl = ytId ? `https://www.youtube.com/watch?v=${ytId}` : (item.youtubeUrl || "");
+
+    const counterParts = [`${vlbIndex + 1} / ${vlbItems.length}`];
+    if (item.tag) counterParts.push(item.tag);
+    if (item.year) counterParts.push(item.year);
+    document.getElementById("vlb-counter").textContent = counterParts.join(" · ");
+
+    const prevBtn = document.getElementById("vlb-prev");
+    const nextBtn = document.getElementById("vlb-next");
+    const showNav = vlbItems.length > 1;
+    if (prevBtn) prevBtn.style.display = showNav ? "" : "none";
+    if (nextBtn) nextBtn.style.display = showNav ? "" : "none";
+
+    const frame = document.getElementById("vlb-frame");
+    frame.innerHTML = ytId
+      ? `<iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?rel=0&autoplay=1" title="${escapeHtml(item.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`
+      : `<div class="video-placeholder"><p>${escapeHtml(ui.videoUnavailable || "Vídeo pendent d'enllaçar.")}</p></div>`;
+
+    const titleEl = document.getElementById("vlb-title");
+    titleEl.textContent = item.title || "";
+    titleEl.style.display = item.title ? "" : "none";
+
+    const descEl = document.getElementById("vlb-desc");
+    descEl.textContent = item.description || "";
+    descEl.style.display = item.description ? "" : "none";
+
+    const metaText = [item.year, item.source].filter(Boolean).join(" · ");
+    const metaEl = document.getElementById("vlb-meta");
+    metaEl.textContent = metaText;
+    metaEl.style.display = metaText ? "" : "none";
+
+    const ytEl = document.getElementById("vlb-yt");
+    if (watchUrl) {
+      ytEl.href = watchUrl;
+      ytEl.textContent = ui.watchOnYouTube || "Veure a YouTube ↗";
+      ytEl.style.display = "";
+    } else {
+      ytEl.style.display = "none";
+    }
+  }
+
+  function openVideoLightbox(items, startIndex) {
+    vlbItems = items;
+    vlbIndex = startIndex;
+    const vlb = ensureVideoLightbox();
+    renderVideoLightbox();
+    document.body.classList.add("modal-open");
+    requestAnimationFrame(() => vlb.classList.add("open"));
+  }
+
+  function stepVideoLightbox(delta) {
+    if (!vlbItems.length) return;
+    vlbIndex = (vlbIndex + delta + vlbItems.length) % vlbItems.length;
+    renderVideoLightbox();
+  }
+
+  function closeVideoLightbox() {
+    const vlb = document.getElementById("shared-video-lightbox");
+    if (vlb) {
+      vlb.classList.remove("open");
+      const frame = document.getElementById("vlb-frame");
+      if (frame) frame.innerHTML = "";
+      const modal = document.getElementById("shared-modal-backdrop");
+      const lb = document.getElementById("shared-lightbox");
+      if ((!modal || !modal.classList.contains("open")) && (!lb || !lb.classList.contains("open"))) {
         document.body.classList.remove("modal-open");
       }
     }
   }
 
   document.addEventListener("keydown", (e) => {
+    const vlb = document.getElementById("shared-video-lightbox");
+    if (vlb && vlb.classList.contains("open")) {
+      if (e.key === "Escape") closeVideoLightbox();
+      if (e.key === "ArrowLeft") stepVideoLightbox(-1);
+      if (e.key === "ArrowRight") stepVideoLightbox(1);
+      return;
+    }
     const lb = document.getElementById("shared-lightbox");
     if (lb && lb.classList.contains("open")) {
       if (e.key === "Escape") closeLightbox();
@@ -2268,17 +2395,23 @@
       applyVideoCols(pageItems.length);
 
       videosHost.innerHTML = pageItems
-        .map((v) => {
+        .map((v, idx) => {
           const ytId = extractYouTubeId(v.youtubeId || v.youtubeUrl);
-          const watchUrl = ytId ? `https://www.youtube.com/watch?v=${ytId}` : (v.youtubeUrl || "#");
-          const embedHtml = ytId
-            ? `<iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?rel=0" title="${escapeHtml(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`
-            : `<div class="video-placeholder"><p>${escapeHtml(ui.videoUnavailable || "Vídeo pendent d'enllaçar.")}</p></div>`;
+          const thumbUrl = ytId ? `https://img.youtube.com/vi/${escapeHtml(ytId)}/hqdefault.jpg` : "";
           const metaParts = [v.tag, v.year, v.source].map((s) => String(s || "").trim()).filter(Boolean);
           return `
-            <article class="video-card">
-              <div class="video-frame">
-                ${embedHtml}
+            <button type="button" class="video-card video-card--clickable" data-video-idx="${startIdx + idx}">
+              <div class="video-thumb">
+                ${
+                  thumbUrl
+                    ? `<img src="${thumbUrl}" alt="${escapeHtml(v.title)}" loading="lazy">`
+                    : `<div class="video-placeholder"><p>${escapeHtml(ui.videoUnavailable || "Vídeo pendent d'enllaçar.")}</p></div>`
+                }
+                <span class="video-play-btn" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="6,4 20,12 6,20"></polygon>
+                  </svg>
+                </span>
               </div>
               <div class="video-info">
                 ${
@@ -2292,17 +2425,14 @@
                 }
                 <h3>${escapeHtml(v.title)}</h3>
                 ${v.description ? `<p>${escapeHtml(v.description)}</p>` : ""}
-                ${
-                  ytId
-                    ? `<div class="video-footer">
-                        <a href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" class="link-arrow">${escapeHtml(ui.watchOnYouTube || "Veure a YouTube ↗")}</a>
-                      </div>`
-                    : ""
-                }
               </div>
-            </article>`;
+            </button>`;
         })
         .join("");
+
+      videosHost.querySelectorAll("[data-video-idx]").forEach((card) => {
+        card.addEventListener("click", () => openVideoLightbox(filtered, Number(card.dataset.videoIdx)));
+      });
 
       renderPagination(filtered.length);
     }

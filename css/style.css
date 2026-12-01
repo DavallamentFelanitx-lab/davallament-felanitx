@@ -2385,9 +2385,101 @@ h1, h2, h3, h4 {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
+  text-align: left;
+  padding: 0;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.video-card--clickable {
+  cursor: pointer;
+}
+
+.video-card--clickable:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--secondary);
+}
+
+.video-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #14100d;
+}
+
+.video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease, opacity 0.3s ease;
+}
+
+.video-card--clickable:hover .video-thumb img {
+  transform: scale(1.04);
+}
+
+.video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: rgba(20, 14, 10, 0.62);
+  border: 2px solid rgba(237, 226, 201, 0.85);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.video-play-btn svg {
+  margin-left: 3px;
+}
+
+.video-card--clickable:hover .video-play-btn {
+  background: var(--primary);
+  border-color: var(--secondary);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.video-lightbox-frame {
+  width: min(980px, 88vw);
+  max-height: 70vh;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #000000;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+}
+
+.video-lightbox-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-lightbox-yt {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.video-lightbox-yt:hover {
+  color: #ffffff;
+  text-decoration: underline;
 }
 
 .video-frame {
