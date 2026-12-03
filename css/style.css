@@ -1457,6 +1457,55 @@ h1, h2, h3, h4 {
   }
 }
 
+.group-photo-card {
+  max-width: 820px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.group-photo-media {
+  position: relative;
+  width: 100%;
+  background: #14100d;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.group-photo-media img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.group-photo-media:hover img {
+  transform: scale(1.02);
+}
+
+.group-photo-body {
+  padding: 20px 26px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.group-photo-text h3 {
+  font-size: 1.45rem;
+  margin-top: 4px;
+}
+
+.group-photo-text p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
 /* ==========================================================================
    TIMELINE & SCENE EXPLORER (Història & Representació)
    ========================================================================== */

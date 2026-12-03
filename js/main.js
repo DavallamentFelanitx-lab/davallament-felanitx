@@ -1797,6 +1797,58 @@
         .join("");
     }
 
+    const groupSection = document.getElementById("foto-grup");
+    const groupHost = document.getElementById("group-photo-host");
+    if (groupSection && groupHost) {
+      const extractYearNum = (y) => {
+        const m = String(y || "").match(/\b(19\d{2}|20\d{2})\b/);
+        return m ? Number(m[1]) : 0;
+      };
+      const groupPhotos = getLocalizedGallery()
+        .filter((g) => {
+          const norm = normalizeSearchText(g.album || "").trim();
+          return norm === "fotos de grup" || norm === "foto de grup";
+        })
+        .sort((a, b) => extractYearNum(b.year) - extractYearNum(a.year));
+
+      if (!groupPhotos.length) {
+        groupSection.style.display = "none";
+      } else {
+        const latest = groupPhotos[0];
+        const dEnt = dict().entitat || {};
+        const galleryUrl = `${formatHref("galeria.html")}?album=${encodeURIComponent(latest.album)}#fotografies`;
+        groupSection.style.display = "";
+        groupHost.innerHTML = `
+          <article class="group-photo-card">
+            <div class="group-photo-media" id="group-photo-zoom" role="button" tabindex="0" aria-label="${escapeHtml(latest.title || latest.album)}">
+              <img src="${escapeHtml(latest.src)}" alt="${escapeHtml(latest.title || latest.album || "Foto de grup")}" loading="lazy">
+            </div>
+            <div class="group-photo-body">
+              <div class="group-photo-text">
+                <div class="gallery-meta-line">
+                  <span class="gallery-meta-item">${escapeHtml(latest.album)}</span>
+                  ${latest.year ? `<span class="gallery-meta-sep" aria-hidden="true">·</span><span class="gallery-meta-item">${escapeHtml(latest.year)}</span>` : ""}
+                </div>
+                ${latest.title ? `<h3>${escapeHtml(latest.title)}</h3>` : ""}
+                ${latest.caption ? `<p>${escapeHtml(latest.caption)}</p>` : ""}
+              </div>
+              <a href="${escapeHtml(galleryUrl)}" class="btn btn--sm">${escapeHtml(dEnt.viewAllGroupPhotos || "Veure totes les fotos de grup a la Galeria →")}</a>
+            </div>
+          </article>
+        `;
+        const zoomEl = document.getElementById("group-photo-zoom");
+        if (zoomEl) {
+          zoomEl.addEventListener("click", () => openLightbox(groupPhotos, 0));
+          zoomEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightbox(groupPhotos, 0);
+            }
+          });
+        }
+      }
+    }
+
     const meetingsHost = document.getElementById("meetings-list");
     if (meetingsHost) {
       const meetings = getLocalizedMeetings();
@@ -2750,7 +2802,7 @@
       );
     }
 
-    if (page === "galeria") {
+    if (page === "galeria" || page === "entitat") {
       tasks.push(
         window.SimpleYAML.fetchYamlList("data/galeria.yaml")
           .then((items) => {
@@ -2758,6 +2810,9 @@
           })
           .catch(() => {})
       );
+    }
+
+    if (page === "galeria") {
       tasks.push(
         window.SimpleYAML.fetchYamlList("data/escenes.yaml")
           .then((items) => {

@@ -237,7 +237,7 @@ collections:
             summary: "{{fields.any}} · {{fields.album}} · {{fields.titol}}"
             fields:
               - { name: "imatge", label: "Imatge", widget: "image", media_folder: "/img/galeria", public_folder: "img/galeria" }
-              - { name: "album", label: "Etiqueta / Escena (opcional)", widget: "string", required: false, hint: "Exemple: Entrada a Jerusalem, Davallament, Verònica, Jesús davant Pilat" }
+              - { name: "album", label: "Etiqueta / Escena (opcional)", widget: "string", required: false, hint: "Exemple: Entrada a Jerusalem, Davallament, Verònica, Fotos de grup" }
               - { name: "any", label: "Any (opcional)", widget: "string", required: false, hint: "Exemple: 2026, 2025, 2023" }
               - { name: "titol", label: "Títol de la fotografia (opcional)", widget: "string", required: false }
               - { name: "descripcio", label: "Peu de foto (opcional)", widget: "text", required: false }

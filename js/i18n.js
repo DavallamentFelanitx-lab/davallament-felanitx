@@ -207,6 +207,9 @@ window.I18N = {
       boardEyebrow: "Òrgan de govern",
       boardTitle: "Junta Directiva",
       boardLead: "L'equip encarregat de la gestió, coordinació i continuïtat de l'Associació El Davallament de Felanitx.",
+      groupPhotoTitle: "Foto de grup",
+      groupPhotoLead: "Cada any ens reunim tots els actors, actrius i voluntaris que feim possible El Davallament de Felanitx.",
+      viewAllGroupPhotos: "Veure totes les fotos de grup a la Galeria →",
       meetingsEyebrow: "Vida associativa",
       meetingsTitle: "Convocatòries a reunions i assemblees",
       meetingsLead: "Consulta les pròximes cites, assemblees generals i reunions organitzatives de l'Associació, així com el seu ordre del dia."
@@ -457,6 +460,9 @@ window.I18N = {
       boardEyebrow: "Órgano de gobierno",
       boardTitle: "Junta Directiva",
       boardLead: "El equipo encargado de la gestión, coordinación y continuidad de la Associació El Davallament de Felanitx.",
+      groupPhotoTitle: "Foto de grupo",
+      groupPhotoLead: "Cada año nos reunimos todos los actores, actrices y voluntarios que hacemos posible El Davallament de Felanitx.",
+      viewAllGroupPhotos: "Ver todas las fotos de grupo en la Galería →",
       meetingsEyebrow: "Vida asociativa",
       meetingsTitle: "Convocatorias a reuniones y asambleas",
       meetingsLead: "Consulta las próximas citas, asambleas generales y reuniones organizativas de la Asociación, así como su orden del día."
@@ -824,6 +830,9 @@ window.I18N = {
       boardEyebrow: "Governing body",
       boardTitle: "Board of Directors",
       boardLead: "The team responsible for the management, coordination, and continuity of Associació El Davallament de Felanitx.",
+      groupPhotoTitle: "Group Photo",
+      groupPhotoLead: "Every year we gather all the actors, actresses, and volunteers who make El Davallament de Felanitx possible.",
+      viewAllGroupPhotos: "View all group photos in the Gallery →",
       meetingsEyebrow: "Association life",
       meetingsTitle: "Meetings & Assemblies",
       meetingsLead: "Check upcoming dates, general assemblies, and organizational meetings along with their agendas."
