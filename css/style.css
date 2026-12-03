@@ -1461,7 +1461,7 @@ h1, h2, h3, h4 {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.8rem;
-  align-items: center;
+  align-items: stretch;
 }
 
 .entitat-about-grid .entitat-about-text {
@@ -1477,8 +1477,16 @@ h1, h2, h3, h4 {
   max-width: none;
 }
 
+.entitat-group-col,
+#group-photo-host {
+  width: 100%;
+  display: flex;
+}
+
 .group-photo-card {
   width: 100%;
+  display: flex;
+  flex-direction: column;
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1489,6 +1497,8 @@ h1, h2, h3, h4 {
 .group-photo-media {
   position: relative;
   width: 100%;
+  flex: 1;
+  min-height: 260px;
   background: #14100d;
   cursor: pointer;
   overflow: hidden;
@@ -1496,7 +1506,7 @@ h1, h2, h3, h4 {
 
 .group-photo-media img {
   width: 100%;
-  max-height: 440px;
+  height: 100%;
   object-fit: cover;
   display: block;
   transition: transform 0.55s ease;
