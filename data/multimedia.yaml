@@ -49,6 +49,13 @@ items:
     font: FelanitxTV
     descripcio: ''
     id: davallament2016
+  - titol: El Davallament de Felanitx 2019
+    youtubeUrl: https://www.youtube.com/watch?v=ZDjGmSXFDtU&t
+    etiqueta: Retransmissió
+    any: '2019'
+    font: FelanitxTV
+    descripcio: ''
+    id: davallament2019
   - titol: El Davallament de Felanitx 2024
     youtubeUrl: https://www.youtube.com/watch?v=tIhgz4FKmGM&t
     etiqueta: Retransmissió
