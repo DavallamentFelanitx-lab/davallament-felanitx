@@ -1797,6 +1797,7 @@
         .join("");
     }
 
+    const aboutGrid = document.getElementById("qui-som-grid");
     const groupSection = document.getElementById("foto-grup");
     const groupHost = document.getElementById("group-photo-host");
     if (groupSection && groupHost) {
@@ -1813,11 +1814,13 @@
 
       if (!groupPhotos.length) {
         groupSection.style.display = "none";
+        if (aboutGrid) aboutGrid.classList.remove("has-group-photo");
       } else {
         const latest = groupPhotos[0];
         const dEnt = dict().entitat || {};
         const galleryUrl = `${formatHref("galeria.html")}?album=${encodeURIComponent(latest.album)}#fotografies`;
         groupSection.style.display = "";
+        if (aboutGrid) aboutGrid.classList.add("has-group-photo");
         groupHost.innerHTML = `
           <article class="group-photo-card">
             <div class="group-photo-media" id="group-photo-zoom" role="button" tabindex="0" aria-label="${escapeHtml(latest.title || latest.album)}">

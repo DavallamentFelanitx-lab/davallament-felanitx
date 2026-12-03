@@ -1457,8 +1457,28 @@ h1, h2, h3, h4 {
   }
 }
 
+.entitat-about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.8rem;
+  align-items: center;
+}
+
+.entitat-about-grid .entitat-about-text {
+  max-width: 860px;
+}
+
+.entitat-about-grid.has-group-photo {
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 3.2rem;
+}
+
+.entitat-about-grid.has-group-photo .entitat-about-text {
+  max-width: none;
+}
+
 .group-photo-card {
-  max-width: 820px;
+  width: 100%;
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1476,7 +1496,7 @@ h1, h2, h3, h4 {
 
 .group-photo-media img {
   width: 100%;
-  max-height: 520px;
+  max-height: 440px;
   object-fit: cover;
   display: block;
   transition: transform 0.55s ease;
@@ -1487,23 +1507,30 @@ h1, h2, h3, h4 {
 }
 
 .group-photo-body {
-  padding: 20px 26px 24px;
+  padding: 16px 20px 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 
 .group-photo-text h3 {
-  font-size: 1.45rem;
+  font-size: 1.32rem;
   margin-top: 4px;
 }
 
 .group-photo-text p {
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
   margin-top: 4px;
+}
+
+@media (max-width: 1024px) {
+  .entitat-about-grid.has-group-photo {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
 }
 
 /* ==========================================================================
