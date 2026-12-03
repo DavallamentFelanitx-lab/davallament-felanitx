@@ -7,139 +7,147 @@
 # ============================================================================
 
 items:
-  - id: davallament-creu
-    titol: ''
+  - imatge: img/hero/hero1.jpg
     album: Davallament
     any: '2023'
-    lloc: ''
-    credit: ''
-    imatge: img/hero/hero1.jpg
-    descripcio: ''
-  - id: cami-calvari-veronica
     titol: ''
+    descripcio: ''
+    credit: ''
+    lloc: ''
+    id: davallament-creu
+  - imatge: img/hero/hero4.jpg
     album: Verònica
     any: '2023'
-    lloc: ''
-    credit: Associació El Davallament de Felanitx
-    imatge: img/hero/hero4.jpg
-    descripcio: ''
-  - id: palauPilat
     titol: ''
+    descripcio: ''
+    credit: Associació El Davallament de Felanitx
+    lloc: ''
+    id: cami-calvari-veronica
+  - imatge: /img/uploads/palauPilat.jpg
     album: Jesús davant Pilat
     any: '2023'
-    lloc: Escalinata de Sant Miquel
-    credit: Associació El Davallament de Felanitx
-    imatge: /img/uploads/palauPilat.jpg
-    descripcio: ''
-  - id: ''
     titol: ''
+    descripcio: ''
+    credit: Associació El Davallament de Felanitx
+    lloc: Escalinata de Sant Miquel
+    id: palauPilat
+  - imatge: /img/galeria/Entrada2025.jpg
     album: Entrada a Jerusalem
     any: '2025'
-    lloc: ''
+    titol: ''
+    descripcio: ''
     credit: ''
-    imatge: /img/galeria/Entrada2025.jpg
-    descripcio: ''
-  - id: sopar2024
-    titol: ''
+    lloc: ''
+    id: ''
+  - imatge: /img/galeria/pasted-image-1795863650931.webp
     album: Darrer Sopar
     any: '2024'
-    lloc: ''
+    titol: ''
+    descripcio: ''
     credit: Gabriel Aparicio
-    imatge: /img/galeria/pasted-image-1795863650931.webp
-    descripcio: ''
-  - id: ''
-    titol: ''
+    lloc: ''
+    id: sopar2024
+  - imatge: /img/galeria/pasted-image-1795863801291.webp
     album: Darrer Sopar
     any: '2024'
-    lloc: ''
+    titol: ''
+    descripcio: ''
     credit: Gabriel Aparicio
-    imatge: /img/galeria/pasted-image-1795863801291.webp
-    descripcio: ''
-  - id: ''
-    titol: ''
+    lloc: ''
+    id: ''
+  - imatge: /img/galeria/pasted-image-1795863845582.webp
     album: Darrer Sopar
     any: '2024'
-    lloc: ''
+    titol: ''
+    descripcio: ''
     credit: ''
-    imatge: /img/galeria/pasted-image-1795863845582.webp
-    descripcio: ''
-  - id: ''
-    titol: ''
+    lloc: ''
+    id: ''
+  - imatge: /img/galeria/pasted-image-1795863927657.webp
     album: Captura a l'hort de Getsemaní
     any: '2024'
-    lloc: ''
-    credit: ''
-    imatge: /img/galeria/pasted-image-1795863927657.webp
-    descripcio: ''
-  - id: ''
     titol: ''
+    descripcio: ''
+    credit: ''
+    lloc: ''
+    id: ''
+  - imatge: /img/galeria/Davallament 2024-5 (1).webp
     album: Jesús davant Caifàs
     any: '2024'
-    lloc: ''
-    credit: Gabriel Aparicio
-    imatge: /img/galeria/Davallament 2024-5 (1).webp
-    descripcio: ''
-  - id: ''
     titol: ''
+    descripcio: ''
+    credit: Gabriel Aparicio
+    lloc: ''
+    id: ''
+  - imatge: /img/galeria/pasted-image-1795865216321.webp
     album: Flagel·lació
     any: '2024'
-    lloc: ''
-    credit: Gabriel Aparicio
-    imatge: /img/galeria/pasted-image-1795865216321.webp
-    descripcio: ''
-  - id: ''
     titol: ''
+    descripcio: ''
+    credit: Gabriel Aparicio
+    lloc: ''
+    id: ''
+  - imatge: /img/galeria/pasted-image-1795865322482.webp
     album: Flagel·lació
     any: '2024'
-    lloc: ''
-    credit: Gabriel Aparicio
-    imatge: /img/galeria/pasted-image-1795865322482.webp
-    descripcio: ''
-  - id: ''
     titol: ''
+    descripcio: ''
+    credit: Gabriel Aparicio
+    lloc: ''
+    id: ''
+  - imatge: /img/galeria/pasted-image-1795865410022.webp
     album: Flagel·lació
     any: '2024'
-    lloc: ''
-    credit: Gabriel Aparicio
-    imatge: /img/galeria/pasted-image-1795865410022.webp
-    descripcio: ''
-  - id: ''
     titol: ''
+    descripcio: ''
+    credit: Gabriel Aparicio
+    lloc: ''
+    id: ''
+  - imatge: /img/galeria/pasted-image-1795865486296.webp
     album: Jesús davant Pilat
     any: '2024'
-    lloc: ''
-    credit: Gabriel Aparicio
-    imatge: /img/galeria/pasted-image-1795865486296.webp
-    descripcio: ''
-  - id: ''
     titol: ''
+    descripcio: ''
+    credit: Gabriel Aparicio
+    lloc: ''
+    id: ''
+  - imatge: /img/galeria/pasted-image-1795865531389.webp
     album: Trobada amb Maria
     any: '2024'
-    lloc: ''
-    credit: Gabriel Aparicio
-    imatge: /img/galeria/pasted-image-1795865531389.webp
-    descripcio: ''
-  - id: ''
     titol: ''
+    descripcio: ''
+    credit: Gabriel Aparicio
+    lloc: ''
+    id: ''
+  - imatge: /img/galeria/pasted-image-1795865581455.webp
     album: Crucifixió dels lladres
     any: '2024'
-    lloc: ''
-    credit: Gabriel Aparicio
-    imatge: /img/galeria/pasted-image-1795865581455.webp
-    descripcio: ''
-  - id: ''
     titol: ''
+    descripcio: ''
+    credit: Gabriel Aparicio
+    lloc: ''
+    id: ''
+  - imatge: /img/galeria/pasted-image-1795865646269.webp
     album: Via Crucis
     any: '2024'
-    lloc: ''
-    credit: Gabriel Aparicio
-    imatge: /img/galeria/pasted-image-1795865646269.webp
-    descripcio: ''
-  - id: ''
     titol: ''
+    descripcio: ''
+    credit: Gabriel Aparicio
+    lloc: ''
+    id: ''
+  - imatge: /img/galeria/pasted-image-1795865708088.webp
     album: Verònica
     any: '2024'
-    lloc: ''
-    credit: Gabriel Aparicio
-    imatge: /img/galeria/pasted-image-1795865708088.webp
+    titol: ''
     descripcio: ''
+    credit: Gabriel Aparicio
+    lloc: ''
+    id: ''
+  - imatge: /img/galeria/whatsapp-image-2026-12-03-at-14.23.27.webp
+    album: Foto de grup
+    any: '2026'
+    titol: ''
+    descripcio: ''
+    credit: Fotografia Sierra
+    lloc: ''
+    id: grup2026
