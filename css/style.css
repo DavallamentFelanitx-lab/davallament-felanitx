@@ -110,7 +110,7 @@ button, input, select, textarea {
    HEADER (Fidel a l'estil blanc net amb logo oficial i shrink-on-scroll sense vibració)
    ========================================================================== */
 #site-header-host {
-  height: 128px; /* Reserva fija en flujo para evitar saltos de scroll al encoger el header */
+  height: 114px; /* Reserva fija en flujo para evitar saltos de scroll al encoger el header */
 }
 
 .site-header {
@@ -183,7 +183,7 @@ button, input, select, textarea {
 }
 
 .brand img {
-  height: 86px;
+  height: 72px;
   width: auto;
   transition: height 0.3s ease;
 }
@@ -322,7 +322,7 @@ div[id] {
 }
 
 .site-header.scrolled .brand img {
-  height: 64px;
+  height: 54px;
 }
 
 .site-header.scrolled .main-nav {
@@ -3213,9 +3213,9 @@ h1, h2, h3, h4 {
 
 @media (max-width: 860px) {
   body.menu-open { overflow: hidden; }
-  #site-header-host { height: 112px; }
-  .brand img { height: 68px; }
-  .site-header.scrolled .brand img { height: 56px; }
+  #site-header-host { height: 102px; }
+  .brand img { height: 58px; }
+  .site-header.scrolled .brand img { height: 48px; }
   .menu-toggle { display: block; }
   .main-nav {
     display: none;
