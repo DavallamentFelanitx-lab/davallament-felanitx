@@ -199,7 +199,7 @@
       children: [
         { href: "representacio.html#text", key: "repText" },
         { href: "representacio.html#banda-sonora", key: "repBandaSonora" },
-        { href: "representacio.html#escenes", key: "repEscenes" }
+        { href: "escenes.html", key: "repEscenes" }
       ]
     },
     {
@@ -615,7 +615,10 @@
 
             <nav class="main-nav" id="main-nav" aria-label="Main navigation">
               ${NAV_LINKS.filter((item) => !item.footerOnly).map((item) => {
-                const isActive = item.key === currentPage || (item.key === "galeria" && currentPage === "multimedia");
+                const isActive =
+                  item.key === currentPage ||
+                  (item.key === "galeria" && currentPage === "multimedia") ||
+                  (item.key === "representacio" && currentPage === "escenes");
                 const hasChildren = Array.isArray(item.children) && item.children.length > 0;
                 const chevron = hasChildren
                   ? `<svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`
@@ -1309,7 +1312,10 @@
      ------------------------------------------------------------------------ */
   function initRepresentacioPage() {
     renderRepresentacioSections();
+    initEscenesPage();
+  }
 
+  function initEscenesPage() {
     const tabsEl = document.getElementById("scene-tabs");
     const panelEl = document.getElementById("scene-panel");
     if (!tabsEl || !panelEl) return;
@@ -2756,6 +2762,9 @@
           })
           .catch(() => {})
       );
+    }
+
+    if (page === "escenes") {
       tasks.push(
         window.SimpleYAML.fetchYamlList("data/escenes.yaml")
           .then((items) => {
@@ -2842,6 +2851,7 @@
     if (currentPage === "inici") initHomePage();
     else if (currentPage === "historia") initHistoriaPage();
     else if (currentPage === "representacio") initRepresentacioPage();
+    else if (currentPage === "escenes") initEscenesPage();
     else if (currentPage === "noticies") initNoticiesPage(Boolean(isInitial));
     else if (currentPage === "entitat") initEntitatPage();
     else if (currentPage === "galeria") initGaleriaPage();
