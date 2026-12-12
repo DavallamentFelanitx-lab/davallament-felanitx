@@ -543,9 +543,7 @@
     const d = dict();
     document.documentElement.lang = currentLang;
 
-    if (d.pageTitles && d.pageTitles[currentPage]) {
-      document.title = d.pageTitles[currentPage];
-    }
+    document.title = "El Davallament de Felanitx";
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       if (el.dataset.origText === undefined) el.dataset.origText = el.textContent;
