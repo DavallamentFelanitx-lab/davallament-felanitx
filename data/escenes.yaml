@@ -51,7 +51,21 @@ items:
       - Sanedrins
   - id: caifas-pilat
     numero: IV
-    titol: Captura a l'hort de Getsemaní i Jesús davant Caifàs
+    titol: Captura a l'hort de Getsemaní
+    lloc: ''
+    imatge: /img/representacio/CaifàsJesús2026.jpg
+    imatge2: ''
+    imatge3: ''
+    descripcio: ''
+    atmosfera: ''
+    audioUrl: https://open.spotify.com/track/0CHxSzmBIfKXRKH0judgXn
+    albumGaleria: ''
+    personatges:
+      - Jesús
+      - Caifàs
+  - id: caifas-pilat
+    numero: V
+    titol: Jesús davant Caifàs
     lloc: ''
     imatge: /img/representacio/CaifàsJesús2026.jpg
     imatge2: ''
@@ -64,7 +78,7 @@ items:
       - Jesús
       - Caifàs
   - id: flagelacio
-    numero: V
+    numero: VI
     titol: Flagel·lació
     lloc: ''
     imatge: /img/representacio/Flagel·lació.jpg
@@ -78,7 +92,7 @@ items:
       - Jesús
       - Flagel·ladors
   - id: ponçPilat
-    numero: VI
+    numero: VII
     titol: Jesús davant Ponç Pilat
     lloc: ''
     imatge: /img/representacio/JesúsPilat.jpg
@@ -93,7 +107,7 @@ items:
       - Ponç Pilat
       - Poble
   - id: crucifixioLladres
-    numero: VII
+    numero: VIII
     titol: Crucifixió dels lladres
     lloc: ''
     imatge: /img/representacio/Lladre1.jpg
@@ -107,7 +121,7 @@ items:
       - Lladres
       - Romans
   - id: trobadaMaria
-    numero: VIII
+    numero: IX
     titol: Trobada amb Maria
     lloc: ''
     imatge: /img/representacio/trobadaMaria.jpg
@@ -122,7 +136,7 @@ items:
       - Mare de Déu
       - Romans
   - id: veronica
-    numero: IX
+    numero: X
     titol: Verònica
     lloc: ''
     imatge: /img/representacio/veronicaMocador.jpg
@@ -137,7 +151,7 @@ items:
       - Verònica
       - Poble
   - id: crucifixio
-    numero: X
+    numero: XI
     titol: Crucifixió de Jesús
     lloc: ''
     imatge: /img/representacio/crucifixioJesus.jpg
@@ -152,7 +166,7 @@ items:
       - Enterradors
       - Romans
   - id: jesusCrucificat-HissatEntreCeliTerra
-    numero: XI
+    numero: XII
     titol: Mort de Jesús
     lloc: ''
     imatge: /img/representacio/jesusMort.jpg
@@ -166,7 +180,7 @@ items:
       - Jesús
       - Romans
   - id: davallament
-    numero: XII
+    numero: XIII
     titol: Davallament
     lloc: ''
     imatge: /img/representacio/Davallament.jpg
