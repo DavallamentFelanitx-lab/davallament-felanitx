@@ -481,13 +481,13 @@ window.DAVALLAMENT_DATA = {
       audioUrl: "https://open.spotify.com/album/3yO5HMCSckVIZf1rTO9Nlo"
     },
     {
-      id: "posada-en-escena",
-      eyebrow: "Escenografia, Llum i Interpretació",
-      title: "La posada en escena",
-      image: "img/representacio/representacio.jpg",
+      id: "vestuari",
+      eyebrow: "",
+      title: "Vestuari",
+      image: "",
       paragraphs: [
-        "L'escalinata de pedra de marès, la balconada lateral, el rosetó i la portalada barroca de la Parròquia de Sant Miquel conformen un retaule arquitectònic únic que permet desenvolupar l'acció en diversos nivells a cel obert.",
-        "Més de 160 actors i actrius voluntaris de totes les edats, juntament amb els equips de vestuari històric, escenografia, il·luminació teatral i efectes sonors, transformen cada Divendres Sant la plaça en un autèntic teatre sacre."
+        "El vestuari del Davallament de Felanitx reprodueix amb cura i sensibilitat històrica la indumentària dels personatges de la Passió, des de les túniques del poble i dels apòstols fins a les vestidures dels sacerdots, Pilat i els armats.",
+        "Elaborat i conservat de manera altruista per voluntaris i voluntàries del poble, cada peça contribueix a donar autenticitat, coherència visual i solemnitat a tota la representació."
       ],
       quote: "",
       quoteCite: ""

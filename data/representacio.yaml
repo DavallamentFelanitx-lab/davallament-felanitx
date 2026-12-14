@@ -1,5 +1,5 @@
 # ============================================================================
-# LA REPRESENTACIÓ (TEXT, BANDA SONORA I POSADA EN ESCENA)
+# LA REPRESENTACIÓ (TEXT, BANDA SONORA I VESTUARI)
 # ============================================================================
 # Editable fàcilment des de Sveltia CMS (/admin/) o directament aquí.
 
@@ -28,4 +28,16 @@ items:
     autorCita: ''
     spotifyUrl: https://open.spotify.com/album/3yO5HMCSckVIZf1rTO9Nlo
     youtubeUrl: https://www.youtube.com/playlist?list=OLAK5uy_k9lZe3m1sb0Z--rrACGVllag6XFrORrWs
+    audioUrl: ''
+  - id: vestuari
+    etiqueta: ''
+    titol: Vestuari
+    imatge: ''
+    paragrefs:
+      - El vestuari del Davallament de Felanitx reprodueix amb cura i sensibilitat històrica la indumentària dels personatges de la Passió, des de les túniques del poble i dels apòstols fins a les vestidures dels sacerdots, Pilat i els armats.
+      - Elaborat i conservat de manera altruista per voluntaris i voluntàries del poble, cada peça contribueix a donar autenticitat, coherència visual i solemnitat a tota la representació.
+    cita: ''
+    autorCita: ''
+    spotifyUrl: ''
+    youtubeUrl: ''
     audioUrl: ''

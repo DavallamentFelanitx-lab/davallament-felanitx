@@ -90,7 +90,7 @@ collections:
     icon: "theater_comedy"
     files:
       - name: "representacio_seccions"
-        label: "El text i La banda sonora"
+        label: "El text, La banda sonora i Vestuari"
         file: "data/representacio.yaml"
         description: "Edita les subseccions principals de la pàgina Representació."
         fields:
@@ -102,7 +102,7 @@ collections:
             minimize_collapsed: true
             summary: "{{fields.titol}}"
             fields:
-              - { name: "id", label: "Identificador / àncora (no canviar)", widget: "string", hint: "text | banda-sonora" }
+              - { name: "id", label: "Identificador / àncora (no canviar)", widget: "string", hint: "text | banda-sonora | vestuari" }
               - { name: "etiqueta", label: "Subtítol superior (opcional)", widget: "string", required: false }
               - { name: "titol", label: "Títol de la subsecció", widget: "string" }
               - { name: "imatge", label: "Fotografia (opcional)", widget: "image", media_folder: "/img/representacio", public_folder: "img/representacio", required: false }
