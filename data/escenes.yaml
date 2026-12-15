@@ -165,26 +165,12 @@ items:
       - Jesús
       - Enterradors
       - Romans
-  - id: jesusCrucificat-HissatEntreCeliTerra
-    numero: XII
-    titol: Mort de Jesús
-    lloc: ''
-    imatge: /img/representacio/jesusMort.jpg
-    imatge2: ''
-    imatge3: ''
-    descripcio: ''
-    atmosfera: ''
-    audioUrl: https://open.spotify.com/track/2U7VDatnZVkVh3OO71wg4I?si=d7457cabc2824956
-    albumGaleria: ''
-    personatges:
-      - Jesús
-      - Romans
   - id: davallament
-    numero: XIII
+    numero: XII
     titol: Davallament
     lloc: ''
     imatge: /img/representacio/Davallament.jpg
-    imatge2: ''
+    imatge2: /img/representacio/jesusMort.jpg
     imatge3: ''
     descripcio: ''
     atmosfera: ''
