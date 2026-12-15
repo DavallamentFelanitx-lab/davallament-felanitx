@@ -137,7 +137,10 @@ button, input, select, textarea {
   padding: 0 5%;
   border-bottom: 1px solid #ece6dd;
   background: #fcfaf6;
-  transition: height 0.3s ease;
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: height 0.3s ease, opacity 0.25s ease, border-bottom-color 0.3s ease, visibility 0s linear 0s;
 }
 
 .language-selector {
@@ -190,7 +193,7 @@ button, input, select, textarea {
 
 section[id],
 div[id] {
-  scroll-margin-top: 115px;
+  scroll-margin-top: 88px;
 }
 
 .main-nav {
@@ -312,9 +315,15 @@ div[id] {
   padding-left: 22px;
 }
 
-/* Scroll state (reducció suau quan es fa scroll) */
+/* Scroll state (reducció suau quan es fa scroll i ocultació de la barra d'idiomes) */
 .site-header.scrolled .top-bar {
-  height: 26px;
+  height: 0;
+  opacity: 0;
+  border-bottom-width: 0;
+  border-bottom-color: transparent;
+  pointer-events: none;
+  visibility: hidden;
+  transition: height 0.3s ease, opacity 0.2s ease, border-bottom-color 0.2s ease, visibility 0s linear 0.3s;
 }
 
 .site-header.scrolled .main-header {
@@ -3239,8 +3248,8 @@ h1, h2, h3, h4 {
     box-shadow: var(--shadow-md);
   }
   .site-header.scrolled .main-nav {
-    max-height: calc(100vh - 86px);
-    max-height: calc(100dvh - 86px);
+    max-height: calc(100vh - 60px);
+    max-height: calc(100dvh - 60px);
   }
   .main-nav.open {
     display: flex;
