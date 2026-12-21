@@ -174,7 +174,7 @@ window.I18N = {
       quoteText: "«El Davallament és una representació feta pel poble de Felanitx on tots els que en formam part ens sentim molt orgullosos.»",
       quoteCite: "— Llorenç Vadell, president de l'Associació El Davallament de Felanitx",
       tlEyebrow: "Línia Temporal",
-      tlTitle: "Fites principals (1975–2026)",
+      tlTitle: "Del 1975 a l'actualitat",
       prEyebrow: "Persones i Col·lectius",
       prTitle: "Protagonistes d'aquesta història"
     },
@@ -430,7 +430,7 @@ window.I18N = {
       quoteText: "«El Davallament es una representación hecha por el pueblo de Felanitx de la que todos los que formamos parte nos sentimos muy orgullosos.»",
       quoteCite: "— Llorenç Vadell, presidente de la Associació El Davallament de Felanitx",
       tlEyebrow: "Línea Temporal",
-      tlTitle: "Hitos principales (1975–2026)",
+      tlTitle: "De 1975 a la actualidad",
       prEyebrow: "Personas y Colectivos",
       prTitle: "Protagonistas de esta historia"
     },
@@ -803,7 +803,7 @@ window.I18N = {
       quoteText: "“El Davallament is a performance created by the people of Felanitx, and all of us who take part in it feel deeply proud.”",
       quoteCite: "— Llorenç Vadell, President of Associació El Davallament de Felanitx",
       tlEyebrow: "Timeline",
-      tlTitle: "Key Milestones (1975–2026)",
+      tlTitle: "From 1975 to the Present",
       prEyebrow: "People & Community",
       prTitle: "Key Figures Behind This Story"
     },
@@ -1161,7 +1161,7 @@ window.I18N = {
       quoteText: "„Was 1975 mit Begeisterung und nachbarschaftlichem Einsatz begann, ist zu einem Identitätsmerkmal geworden, das ganz Felanitx vereint.“",
       quoteCite: "— Associació El Davallament de Felanitx",
       tlEyebrow: "Zeitleiste",
-      tlTitle: "Meilensteine (1975–2026)",
+      tlTitle: "Von 1975 bis heute",
       prEyebrow: "Menschen & Gemeinschaft",
       prTitle: "Prägende Persönlichkeiten dieser Geschichte"
     },

@@ -185,14 +185,7 @@
 
   const NAV_LINKS = [
     { href: "index.html", key: "inici" },
-    {
-      href: "historia.html",
-      key: "historia",
-      children: [
-        { href: "historia.html#memoria", key: "historiaMemoria" },
-        { href: "historia.html#cronologia", key: "historiaCronologia" }
-      ]
-    },
+    { href: "historia.html", key: "historia" },
     {
       href: "representacio.html",
       key: "representacio",
@@ -737,14 +730,14 @@
                   return `
                     <div class="footer-col">
                       <a href="${formatHref(col.href)}" class="footer-col-title">${escapeHtml(d.nav[col.key])}</a>
-                      <ul class="footer-sublinks">
+                      ${children.length ? `<ul class="footer-sublinks">
                         ${children
                           .map(
                             (sub) =>
                               `<li><a href="${formatHref(sub.href)}">${escapeHtml(sub.label || (d.subnav && d.subnav[sub.key]) || sub.key)}</a></li>`
                           )
                           .join("")}
-                      </ul>
+                      </ul>` : ""}
                     </div>`;
                 })
                 .join("")}
