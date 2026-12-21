@@ -3,7 +3,7 @@
 # SVELTIA CMS — Associació El Davallament de Felanitx
 # ============================================================================
 # Accés al gestor:
-#   - A GitHub Pages: https://davallamentfelanitx-lab.github.io/davallament-felanitx/admin/
+#   https://davallamentfelanitx-lab.github.io/davallament-felanitx/admin/
 
 backend:
   name: github
@@ -11,15 +11,24 @@ backend:
   branch: main
 
 site_url: https://davallamentfelanitx-lab.github.io/davallament-felanitx/
+display_url: https://davallamentfelanitx-lab.github.io/davallament-felanitx/
 logo_url: ../img/logo/logo.png
 locale: ca
 
-# Elimina el panell dret de previsualització crua per donar tota l'amplada als formularis
+# Previsualització en directe al costat dret de l'editor (estilitzada amb admin/preview.css)
 editor:
-  preview: false
+  preview: true
+
+# Gestió multilingüe nativa (Català per defecte + pestanyes opcionals Espanyol i Anglès)
+i18n:
+  structure: multiple_files
+  locales: [ca, es, en]
+  default_locale: ca
+  initial_locales: [ca]
+  omit_default_locale_from_filename: true
 
 media_folder: "img/uploads"
-public_folder: "img/uploads"
+public_folder: "/img/uploads"
 
 media_libraries:
   default:
@@ -34,244 +43,289 @@ media_libraries:
 
 collections:
   # --------------------------------------------------------------------------
-  # 1. INICI
-  # --------------------------------------------------------------------------
-  - name: "inici"
-    label: "Inici"
-    icon: "home"
-    files:
-      - name: "hero"
-        label: "Carrusel principal (Hero)"
-        file: "data/hero.yaml"
-        description: "Fotografies i textos del carrusel gran de la pàgina d'inici. Arrossega per reordenar."
-        fields:
-          - name: "items"
-            label: "Diapositives"
-            label_singular: "Diapositiva"
-            widget: "list"
-            collapsed: true
-            minimize_collapsed: true
-            summary: "{{fields.titol}} — {{fields.etiqueta}}"
-            fields:
-              - { name: "imatge", label: "Fotografia", widget: "image", media_folder: "/img/hero", public_folder: "img/hero" }
-              - { name: "etiqueta", label: "Etiqueta superior (opcional)", widget: "string", required: false }
-              - { name: "titol", label: "Títol gran", widget: "string", required: false }
-              - { name: "subtitol", label: "Subtítol descriptiu (opcional)", widget: "text", required: false }
-
-  # --------------------------------------------------------------------------
-  # 2. HISTÒRIA
-  # --------------------------------------------------------------------------
-  - name: "historia"
-    label: "Història"
-    icon: "history_edu"
-    files:
-      - name: "cronologia"
-        label: "Línia temporal (1975–2026)"
-        file: "data/cronologia.yaml"
-        description: "Fites històriques mostrades a la línia temporal de la pàgina Història."
-        fields:
-          - name: "items"
-            label: "Fites històriques"
-            label_singular: "Fita"
-            widget: "list"
-            collapsed: true
-            minimize_collapsed: true
-            summary: "{{fields.any}} · {{fields.titol}}"
-            fields:
-              - { name: "any", label: "Any o període", widget: "string" }
-              - { name: "titol", label: "Títol de la fita", widget: "string" }
-              - { name: "text", label: "Descripció", widget: "text" }
-
-  # --------------------------------------------------------------------------
-  # 3. REPRESENTACIÓ
-  # --------------------------------------------------------------------------
-  - name: "representacio"
-    label: "Representació"
-    icon: "theater_comedy"
-    files:
-      - name: "representacio_seccions"
-        label: "El text, La banda sonora i Vestuari"
-        file: "data/representacio.yaml"
-        description: "Edita les subseccions principals de la pàgina Representació."
-        fields:
-          - name: "items"
-            label: "Subseccions"
-            label_singular: "Subsecció"
-            widget: "list"
-            collapsed: true
-            minimize_collapsed: true
-            summary: "{{fields.titol}}"
-            fields:
-              - { name: "id", label: "Identificador / àncora (no canviar)", widget: "string", hint: "text | banda-sonora | vestuari" }
-              - { name: "etiqueta", label: "Subtítol superior (opcional)", widget: "string", required: false }
-              - { name: "titol", label: "Títol de la subsecció", widget: "string" }
-              - { name: "imatge", label: "Fotografia (opcional)", widget: "image", media_folder: "/img/representacio", public_folder: "img/representacio", required: false }
-              - name: "paragrefs"
-                label: "Paràgrafs"
-                label_singular: "Paràgraf"
-                widget: "list"
-                field: { name: "paragraf", label: "Paràgraf", widget: "text" }
-              - { name: "cita", label: "Cita destacada (opcional)", widget: "text", required: false }
-              - { name: "autorCita", label: "Autor o referència de la cita (opcional)", widget: "string", required: false }
-              - { name: "spotifyUrl", label: "Enllaç a Spotify (botó, opcional)", widget: "string", required: false, hint: "Exemple: https://open.spotify.com/album/..." }
-              - { name: "youtubeUrl", label: "Enllaç a YouTube (botó, opcional)", widget: "string", required: false, hint: "Exemple: https://www.youtube.com/playlist?list=..." }
-
-      - name: "escenes"
-        label: "Les escenes"
-        file: "data/escenes.yaml"
-        description: "Edita, reordena o afegeix escenes. L'ordre d'aquí també ordena les etiquetes de la Galeria."
-        fields:
-          - name: "items"
-            label: "Escenes"
-            label_singular: "Escena"
-            widget: "list"
-            collapsed: true
-            minimize_collapsed: true
-            summary: "{{fields.numero}} · {{fields.titol}}"
-            fields:
-              - { name: "id", label: "Identificador (opcional)", widget: "string", required: false }
-              - { name: "numero", label: "Número o ordre (ex: I, II, III...)", widget: "string", required: false }
-              - { name: "titol", label: "Títol de l'escena", widget: "string", required: false }
-              - { name: "lloc", label: "Ubicació a l'escalinata", widget: "string", required: false }
-              - { name: "imatge", label: "Fotografia principal (Foto 1)", widget: "image", media_folder: "/img/representacio", public_folder: "img/representacio", required: false }
-              - { name: "imatge2", label: "Segona fotografia (Foto 2, opcional)", widget: "image", media_folder: "/img/representacio", public_folder: "img/representacio", required: false }
-              - { name: "imatge3", label: "Tercera fotografia (Foto 3, opcional)", widget: "image", media_folder: "/img/representacio", public_folder: "img/representacio", required: false }
-              - { name: "descripcio", label: "Descripció de l'escena", widget: "text", required: false }
-              - { name: "atmosfera", label: "Atmosfera / Il·luminació", widget: "string", required: false }
-              - { name: "audioUrl", label: "Música de l'escena (Spotify, YouTube o MP3)", widget: "string", required: false, hint: "Enganxa l'enllaç de Spotify (track), YouTube o .mp3" }
-              - { name: "albumGaleria", label: "Etiqueta de la Galeria (opcional)", widget: "string", required: false, hint: "Si es deixa buit, filtrarà la Galeria pel títol de l'escena" }
-              - name: "personatges"
-                label: "Personatges"
-                label_singular: "Personatge"
-                widget: "list"
-                required: false
-                field: { name: "personatge", label: "Personatge", widget: "string", required: false }
-
-  # --------------------------------------------------------------------------
-  # 4. ENTITAT
-  # --------------------------------------------------------------------------
-  - name: "entitat"
-    label: "Entitat"
-    icon: "groups"
-    files:
-      - name: "junta"
-        label: "Junta Directiva"
-        file: "data/junta.yaml"
-        description: "Membres de la Junta Directiva que es mostren en format llista a la pàgina Entitat."
-        fields:
-          - name: "items"
-            label: "Membres de la Junta"
-            label_singular: "Membre"
-            widget: "list"
-            collapsed: true
-            minimize_collapsed: true
-            summary: "{{fields.carrec}} — {{fields.nom}}"
-            fields:
-              - { name: "id", label: "Identificador (opcional, sense espais)", widget: "string", required: false }
-              - { name: "carrec", label: "Càrrec", widget: "string" }
-              - { name: "nom", label: "Nom i llinatges", widget: "string" }
-              - { name: "area", label: "Àrea o tasca (opcional)", widget: "text", required: false }
-
-  # --------------------------------------------------------------------------
-  # 5. NOTÍCIES
+  # 1. NOTÍCIES
   # --------------------------------------------------------------------------
   - name: "noticies"
     label: "Notícies"
+    label_singular: "Notícia"
     icon: "newspaper"
-    files:
-      - name: "noticies_llistat"
-        label: "Llistat de notícies"
-        file: "data/noticies.yaml"
-        description: "S'ordenen automàticament per data i la més recent surt destacada a dalt."
-        fields:
-          - name: "items"
-            label: "Notícies"
-            label_singular: "Notícia"
-            widget: "list"
-            collapsed: true
-            minimize_collapsed: true
-            summary: "{{fields.dataIso}} · {{fields.titol}}"
-            fields:
-              - { name: "id", label: "Identificador (sense espais)", widget: "string", hint: "Exemple: edicio-2027-cronica" }
-              - { name: "titol", label: "Titular", widget: "string" }
-              - { name: "categoria", label: "Categoria (opcional)", widget: "string", required: false }
-              - { name: "data", label: "Data visible", widget: "string", hint: "Exemple: 26 de març de 2027" }
-              - { name: "dataIso", label: "Data per ordenar (AAAA-MM-DD)", widget: "string", hint: "Exemple: 2027-03-26" }
-              - { name: "destacada", label: "Destacada", widget: "boolean", default: false, required: false }
-              - { name: "imatge", label: "Fotografia principal (Foto 1)", widget: "image", media_folder: "/img/noticies", public_folder: "img/noticies" }
-              - { name: "cartell", label: "Segona fotografia o cartell (Foto 2, opcional)", widget: "image", media_folder: "/img/noticies", public_folder: "img/noticies", required: false }
-              - { name: "imatge3", label: "Tercera fotografia (Foto 3, opcional)", widget: "image", media_folder: "/img/noticies", public_folder: "img/noticies", required: false }
-              - { name: "font", label: "Font / Mitjà (opcional)", widget: "string", required: false }
-              - { name: "fontUrl", label: "Enllaç a la font (opcional)", widget: "string", required: false }
-              - { name: "resum", label: "Resum breu (targeta)", widget: "text" }
-              - name: "etiquetes"
-                label: "Etiquetes (opcional)"
-                label_singular: "Etiqueta"
-                widget: "list"
-                required: false
-                field: { name: "etiqueta", label: "Etiqueta", widget: "string", required: false }
-              - name: "cos"
-                label: "Paràgrafs de la notícia"
-                label_singular: "Paràgraf"
-                widget: "list"
-                field: { name: "paragraf", label: "Paràgraf", widget: "text" }
+    description: "Notícies, cròniques i comunicats. Les tres més recents es mostren a la portada."
+    folder: "content/noticies"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{dataIso}}-{{slug}}"
+    i18n: true
+    thumbnail: "imatge"
+    summary: "{{dataIso}} · {{titol}}"
+    sortable_fields:
+      fields: ["dataIso", "titol", "categoria"]
+      default:
+        field: "dataIso"
+        direction: "descending"
+    view_filters:
+      - label: "Destacades"
+        field: "destacada"
+        pattern: true
+    fields:
+      - { name: "titol", label: "Titular", widget: "string", i18n: true }
+      - { name: "dataIso", label: "Data de publicació", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true, i18n: "duplicate", hint: "Ordena les notícies automàticament de més recent a més antiga." }
+      - { name: "data", label: "Data visible (opcional)", widget: "string", required: false, i18n: true, hint: "Ex: 3 d'abril de 2026. Si es deixa buit, es genera automàticament a partir de la data de publicació." }
+      - { name: "categoria", label: "Categoria (opcional)", widget: "string", required: false, i18n: true, hint: "Ex: Edició 2026, 50è aniversari, Cròniques, Patrimoni" }
+      - { name: "destacada", label: "Destacada", widget: "boolean", default: false, required: false, i18n: "duplicate" }
+      - { name: "imatge", label: "Fotografia principal (Foto 1)", widget: "image", media_folder: "/img/noticies", public_folder: "/img/noticies", required: false, i18n: "duplicate" }
+      - { name: "cartell", label: "Segona fotografia o cartell (Foto 2, opcional)", widget: "image", media_folder: "/img/noticies", public_folder: "/img/noticies", required: false, i18n: "duplicate" }
+      - { name: "imatge3", label: "Tercera fotografia (Foto 3, opcional)", widget: "image", media_folder: "/img/noticies", public_folder: "/img/noticies", required: false, i18n: "duplicate" }
+      - { name: "resum", label: "Resum breu (targeta)", widget: "text", required: false, i18n: true, hint: "Una o dues frases per a les targetes. Si es deixa buit, s'agafa automàticament l'inici del text." }
+      - { name: "body", label: "Text de la notícia", widget: "markdown", i18n: true, hint: "Pots usar negretes, cursives, enllaços, llistes, cites i imatges." }
+      - { name: "font", label: "Font / Mitjà (opcional)", widget: "string", required: false, i18n: "duplicate", hint: "Ex: Ultima Hora · Gori Vicens" }
+      - { name: "fontUrl", label: "Enllaç a la font (opcional)", widget: "string", required: false, i18n: "duplicate" }
+      - name: "etiquetes"
+        label: "Etiquetes (opcional)"
+        label_singular: "Etiqueta"
+        widget: "list"
+        required: false
+        i18n: true
+        field: { name: "etiqueta", label: "Etiqueta", widget: "string", required: false }
+      - { name: "id", label: "Identificador intern (opcional)", widget: "string", required: false, i18n: "duplicate", hint: "Només si vols un identificador concret per a enllaços permanents." }
 
   # --------------------------------------------------------------------------
-  # 6. GALERIA (FOTOGRAFIES I MULTIMÈDIA)
+  # 2. ESCENES
+  # --------------------------------------------------------------------------
+  - name: "escenes"
+    label: "Escenes"
+    label_singular: "Escena"
+    icon: "theaters"
+    description: "Les escenes de la representació. L'ordre d'aquí també ordena les etiquetes de la Galeria."
+    folder: "content/escenes"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{ordre}}-{{slug}}"
+    i18n: true
+    thumbnail: "imatge"
+    summary: "{{ordre}} · {{numero}} — {{titol}}"
+    sortable_fields:
+      fields: ["ordre", "titol"]
+      default:
+        field: "ordre"
+        direction: "ascending"
+    fields:
+      - { name: "ordre", label: "Ordre", widget: "number", value_type: "int", min: 1, default: 1, i18n: "duplicate", hint: "Número d'ordre (1, 2, 3...) per ordenar les escenes i la Galeria." }
+      - { name: "numero", label: "Número romà (opcional)", widget: "string", required: false, i18n: "duplicate", hint: "Ex: I, II, III, IV..." }
+      - { name: "titol", label: "Títol de l'escena", widget: "string", i18n: true }
+      - { name: "lloc", label: "Ubicació a l'escalinata (opcional)", widget: "string", required: false, i18n: true }
+      - { name: "imatge", label: "Fotografia principal (Foto 1)", widget: "image", media_folder: "/img/representacio", public_folder: "/img/representacio", required: false, i18n: "duplicate" }
+      - { name: "imatge2", label: "Segona fotografia (Foto 2, opcional)", widget: "image", media_folder: "/img/representacio", public_folder: "/img/representacio", required: false, i18n: "duplicate" }
+      - { name: "imatge3", label: "Tercera fotografia (Foto 3, opcional)", widget: "image", media_folder: "/img/representacio", public_folder: "/img/representacio", required: false, i18n: "duplicate" }
+      - { name: "body", label: "Descripció de l'escena (opcional)", widget: "markdown", required: false, i18n: true }
+      - { name: "atmosfera", label: "Atmosfera / Il·luminació (opcional)", widget: "string", required: false, i18n: true }
+      - { name: "audioUrl", label: "Música de l'escena (Spotify, YouTube o MP3)", widget: "string", required: false, i18n: "duplicate", hint: "Enganxa l'enllaç de Spotify (track), YouTube o .mp3" }
+      - { name: "albumGaleria", label: "Etiqueta de la Galeria (opcional)", widget: "string", required: false, i18n: "duplicate", hint: "Si es deixa buit, filtrarà la Galeria pel títol de l'escena." }
+      - name: "personatges"
+        label: "Personatges"
+        label_singular: "Personatge"
+        widget: "list"
+        required: false
+        i18n: true
+        field: { name: "personatge", label: "Personatge", widget: "string", required: false }
+      - { name: "id", label: "Identificador intern (opcional)", widget: "string", required: false, i18n: "duplicate" }
+
+  # --------------------------------------------------------------------------
+  # 3. REPRESENTACIÓ (EL TEXT, LA BANDA SONORA I EL VESTUARI)
+  # --------------------------------------------------------------------------
+  - name: "representacio"
+    label: "Representació"
+    label_singular: "Bloc de Representació"
+    icon: "theater_comedy"
+    description: "Blocs de la pàgina El text, la banda sonora i el vestuari."
+    folder: "content/representacio"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    i18n: true
+    thumbnail: "imatge"
+    summary: "{{ordre}} · {{titol}}"
+    sortable_fields:
+      fields: ["ordre", "titol"]
+      default:
+        field: "ordre"
+        direction: "ascending"
+    fields:
+      - { name: "ordre", label: "Ordre", widget: "number", value_type: "int", min: 1, default: 1, i18n: "duplicate" }
+      - { name: "id", label: "Identificador / àncora", widget: "string", i18n: "duplicate", hint: "Ex: text, banda-sonora, vestuari" }
+      - { name: "etiqueta", label: "Subtítol superior (opcional)", widget: "string", required: false, i18n: true }
+      - { name: "titol", label: "Títol de la subsecció", widget: "string", i18n: true }
+      - { name: "imatge", label: "Fotografia (opcional)", widget: "image", media_folder: "/img/representacio", public_folder: "/img/representacio", required: false, i18n: "duplicate" }
+      - { name: "body", label: "Text del bloc", widget: "markdown", i18n: true }
+      - { name: "cita", label: "Cita destacada (opcional)", widget: "text", required: false, i18n: true }
+      - { name: "autorCita", label: "Autor o referència de la cita (opcional)", widget: "string", required: false, i18n: true }
+      - { name: "spotifyUrl", label: "Enllaç a Spotify (botó, opcional)", widget: "string", required: false, i18n: "duplicate", hint: "Ex: https://open.spotify.com/album/..." }
+      - { name: "youtubeUrl", label: "Enllaç a YouTube (botó, opcional)", widget: "string", required: false, i18n: "duplicate", hint: "Ex: https://www.youtube.com/playlist?list=..." }
+      - { name: "audioUrl", label: "Reproductor incrustat (Spotify/YouTube/MP3, opcional)", widget: "string", required: false, i18n: "duplicate" }
+
+  # --------------------------------------------------------------------------
+  # 4. GALERIA DE FOTOGRAFIES
   # --------------------------------------------------------------------------
   - name: "galeria"
-    label: "Galeria"
+    label: "Fotografies"
+    label_singular: "Fotografia"
     icon: "photo_library"
-    files:
-      - name: "fotografies"
-        label: "Fotografies"
-        file: "data/galeria.yaml"
-        description: "Les fotos s'optimitzen automàticament a WebP i s'ordenen per any més recent."
-        fields:
-          - name: "items"
-            label: "Fotografies"
-            label_singular: "Fotografia"
-            widget: "list"
-            collapsed: true
-            minimize_collapsed: true
-            summary: "{{fields.any}} · {{fields.album}} · {{fields.titol}}"
-            fields:
-              - { name: "imatge", label: "Imatge", widget: "image", media_folder: "/img/galeria", public_folder: "img/galeria" }
-              - { name: "album", label: "Etiqueta / Escena (opcional)", widget: "string", required: false, hint: "Exemple: Entrada a Jerusalem, Davallament, Verònica, Fotos de grup" }
-              - { name: "any", label: "Any (opcional)", widget: "string", required: false, hint: "Exemple: 2026, 2025, 2023" }
-              - { name: "titol", label: "Títol de la fotografia (opcional)", widget: "string", required: false }
-              - { name: "descripcio", label: "Peu de foto (opcional)", widget: "text", required: false }
-              - { name: "credit", label: "Autoria / Crèdit (opcional)", widget: "string", required: false }
-              - { name: "lloc", label: "Lloc (opcional)", widget: "string", required: false }
-              - { name: "id", label: "Identificador (opcional, sense espais)", widget: "string", required: false }
-
-      - name: "multimedia"
-        label: "Multimèdia (Vídeos YouTube)"
-        file: "data/multimedia.yaml"
-        description: "Vídeos de YouTube de la pàgina Multimèdia amb filtres per etiqueta i per any."
-        fields:
-          - name: "items"
-            label: "Vídeos"
-            label_singular: "Vídeo"
-            widget: "list"
-            collapsed: true
-            minimize_collapsed: true
-            summary: "{{fields.any}} · {{fields.etiqueta}} · {{fields.titol}}"
-            fields:
-              - { name: "titol", label: "Títol del vídeo", widget: "string" }
-              - { name: "youtubeUrl", label: "Enllaç de YouTube", widget: "string", hint: "Enganxa qualsevol URL de YouTube (ex: https://www.youtube.com/watch?v=...)" }
-              - { name: "etiqueta", label: "Etiqueta (opcional)", widget: "string", required: false, hint: "Exemple: Retransmissió completa, Tràiler, Entrevista, Banda sonora" }
-              - { name: "any", label: "Any (opcional)", widget: "string", required: false }
-              - { name: "font", label: "Canal o font (opcional)", widget: "string", required: false }
-              - { name: "descripcio", label: "Descripció (opcional)", widget: "text", required: false }
-              - { name: "id", label: "Identificador (opcional, sense espais)", widget: "string", required: false }
+    description: "Fotografies de la Galeria. S'optimitzen automàticament a WebP i s'ordenen per any."
+    folder: "content/galeria"
+    create: true
+    extension: "yaml"
+    format: "yaml"
+    slug: "{{any}}-{{album}}-{{slug}}"
+    i18n: true
+    thumbnail: "imatge"
+    summary: "{{any}} · {{album}} {{titol}}"
+    sortable_fields:
+      fields: ["any", "album", "credit", "ordre"]
+      default:
+        field: "any"
+        direction: "descending"
+    view_groups:
+      - label: "Per any"
+        field: "any"
+      - label: "Per escena / àlbum"
+        field: "album"
+    fields:
+      - { name: "imatge", label: "Imatge", widget: "image", media_folder: "/img/galeria", public_folder: "/img/galeria", i18n: "duplicate" }
+      - { name: "album", label: "Etiqueta / Escena (opcional)", widget: "string", required: false, i18n: "duplicate", hint: "Ex: Entrada a Jerusalem, Davallament, Verònica, Foto de grup" }
+      - { name: "any", label: "Any (opcional)", widget: "string", required: false, i18n: "duplicate", hint: "Ex: 2026, 2025, 2024" }
+      - { name: "titol", label: "Títol de la fotografia (opcional)", widget: "string", required: false, i18n: true }
+      - { name: "descripcio", label: "Peu de foto (opcional)", widget: "text", required: false, i18n: true }
+      - { name: "credit", label: "Autoria / Crèdit (opcional)", widget: "string", required: false, i18n: "duplicate" }
+      - { name: "lloc", label: "Lloc (opcional)", widget: "string", required: false, i18n: true }
+      - { name: "ordre", label: "Ordre dins l'any (opcional)", widget: "number", value_type: "int", required: false, default: 100, i18n: "duplicate" }
+      - { name: "id", label: "Identificador intern (opcional)", widget: "string", required: false, i18n: "duplicate" }
 
   # --------------------------------------------------------------------------
-  # 7. APARENÇA I ESTIL
+  # 5. MULTIMÈDIA (VÍDEOS YOUTUBE)
+  # --------------------------------------------------------------------------
+  - name: "multimedia"
+    label: "Vídeos (Multimèdia)"
+    label_singular: "Vídeo"
+    icon: "smart_display"
+    description: "Vídeos de YouTube de la pàgina Multimèdia amb filtres per etiqueta i any."
+    folder: "content/multimedia"
+    create: true
+    extension: "yaml"
+    format: "yaml"
+    slug: "{{any}}-{{slug}}"
+    i18n: true
+    summary: "{{any}} · {{etiqueta}} · {{titol}}"
+    sortable_fields:
+      fields: ["any", "titol", "etiqueta"]
+      default:
+        field: "any"
+        direction: "descending"
+    view_groups:
+      - label: "Per etiqueta"
+        field: "etiqueta"
+      - label: "Per any"
+        field: "any"
+    fields:
+      - { name: "titol", label: "Títol del vídeo", widget: "string", i18n: true }
+      - { name: "youtubeUrl", label: "Enllaç de YouTube", widget: "string", i18n: "duplicate", hint: "Enganxa qualsevol URL de YouTube (ex: https://www.youtube.com/watch?v=...)" }
+      - { name: "etiqueta", label: "Etiqueta (opcional)", widget: "string", required: false, i18n: true, hint: "Ex: Retransmissió, Entre bambolines, Altres" }
+      - { name: "any", label: "Any (opcional)", widget: "string", required: false, i18n: "duplicate" }
+      - { name: "font", label: "Canal o font (opcional)", widget: "string", required: false, i18n: "duplicate", hint: "Ex: IB3 Televisió, FelanitxTV" }
+      - { name: "descripcio", label: "Descripció (opcional)", widget: "text", required: false, i18n: true }
+      - { name: "ordre", label: "Ordre (opcional)", widget: "number", value_type: "int", required: false, default: 100, i18n: "duplicate" }
+      - { name: "id", label: "Identificador intern (opcional)", widget: "string", required: false, i18n: "duplicate" }
+
+  # --------------------------------------------------------------------------
+  # 6. HISTÒRIA / CRONOLOGIA
+  # --------------------------------------------------------------------------
+  - name: "cronologia"
+    label: "Cronologia (Història)"
+    label_singular: "Fita històrica"
+    icon: "history_edu"
+    description: "Fites històriques mostrades a «Del 1975 a l'actualitat» dins la pàgina Història."
+    folder: "content/cronologia"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{ordre}}-{{any}}"
+    i18n: true
+    summary: "{{ordre}} · {{any}} — {{titol}}"
+    sortable_fields:
+      fields: ["ordre", "any", "titol"]
+      default:
+        field: "ordre"
+        direction: "ascending"
+    fields:
+      - { name: "ordre", label: "Ordre cronològic", widget: "number", value_type: "int", min: 1, default: 1, i18n: "duplicate" }
+      - { name: "any", label: "Any o període", widget: "string", i18n: true, hint: "Ex: 1975, Primers anys (1975–1986), 2026" }
+      - { name: "titol", label: "Títol de la fita", widget: "string", i18n: true }
+      - { name: "body", label: "Descripció", widget: "markdown", i18n: true }
+
+  # --------------------------------------------------------------------------
+  # 7. JUNTA DIRECTIVA
+  # --------------------------------------------------------------------------
+  - name: "junta"
+    label: "Junta Directiva"
+    label_singular: "Membre"
+    icon: "groups"
+    description: "Membres de la Junta Directiva mostrats a la pàgina Entitat."
+    folder: "content/junta"
+    create: true
+    extension: "yaml"
+    format: "yaml"
+    slug: "{{ordre}}-{{slug}}"
+    i18n: true
+    summary: "{{ordre}} · {{carrec}} — {{nom}}"
+    sortable_fields:
+      fields: ["ordre", "carrec", "nom"]
+      default:
+        field: "ordre"
+        direction: "ascending"
+    fields:
+      - { name: "ordre", label: "Ordre", widget: "number", value_type: "int", min: 1, default: 1, i18n: "duplicate" }
+      - { name: "carrec", label: "Càrrec", widget: "string", i18n: true }
+      - { name: "nom", label: "Nom i llinatges", widget: "string", i18n: "duplicate" }
+      - { name: "area", label: "Àrea o tasca (opcional)", widget: "text", required: false, i18n: true }
+      - { name: "id", label: "Identificador intern (opcional)", widget: "string", required: false, i18n: "duplicate" }
+
+  # --------------------------------------------------------------------------
+  # 8. CARRUSEL PRINCIPAL (HERO D'INICI)
+  # --------------------------------------------------------------------------
+  - name: "hero"
+    label: "Carrusel d'Inici"
+    label_singular: "Diapositiva"
+    icon: "view_carousel"
+    description: "Fotografies i textos del carrusel gran de la pàgina d'inici."
+    folder: "content/hero"
+    create: true
+    extension: "yaml"
+    format: "yaml"
+    slug: "{{ordre}}-{{slug}}"
+    i18n: true
+    thumbnail: "imatge"
+    summary: "{{ordre}} · {{titol}} — {{etiqueta}}"
+    sortable_fields:
+      fields: ["ordre", "titol"]
+      default:
+        field: "ordre"
+        direction: "ascending"
+    fields:
+      - { name: "ordre", label: "Ordre", widget: "number", value_type: "int", min: 1, default: 1, i18n: "duplicate" }
+      - { name: "imatge", label: "Fotografia", widget: "image", media_folder: "/img/hero", public_folder: "/img/hero", i18n: "duplicate" }
+      - { name: "etiqueta", label: "Etiqueta superior (opcional)", widget: "string", required: false, i18n: true }
+      - { name: "titol", label: "Títol gran (opcional)", widget: "string", required: false, i18n: true }
+      - { name: "subtitol", label: "Subtítol descriptiu (opcional)", widget: "text", required: false, i18n: true }
+
+  # --------------------------------------------------------------------------
+  # 9. APARENÇA I ESTIL
   # --------------------------------------------------------------------------
   - name: "aparenca"
-    label: "Aparença"
+    label: "Aparença i Estil"
     icon: "palette"
+    editor:
+      preview: false
     files:
       - name: "estil"
         label: "Colors i tipografies"

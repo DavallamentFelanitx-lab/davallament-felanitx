@@ -1,0 +1,986 @@
+{
+  "hero": [
+    {
+      "id": "01-hero1",
+      "ordre": 1,
+      "imatge": "img/hero/hero1.jpg",
+      "etiqueta": "Divendres Sant · Escalinata i replà de la parròquia de Sant Miquel",
+      "titol": "El Davallament de Felanitx",
+      "subtitol": ""
+    },
+    {
+      "id": "02-hero1-1",
+      "ordre": 2,
+      "imatge": "img/hero/hero1-1.jpg",
+      "etiqueta": "Divendres Sant · Escalinata i replà de la parròquia de Sant Miquel",
+      "titol": "El Davallament de Felanitx",
+      "subtitol": ""
+    },
+    {
+      "id": "03-sopar1",
+      "ordre": 3,
+      "imatge": "img/hero/sopar1.jpg",
+      "etiqueta": "Divendres Sant · Escalinata i replà de la parròquia de Sant Miquel",
+      "titol": "El Davallament de Felanitx",
+      "subtitol": ""
+    },
+    {
+      "id": "04-hero3",
+      "ordre": 4,
+      "imatge": "img/hero/hero3.jpg",
+      "etiqueta": "Divendres Sant · Escalinata i replà de la parròquia de Sant Miquel",
+      "titol": "El Davallament de Felanitx",
+      "subtitol": ""
+    },
+    {
+      "id": "05-caifas1",
+      "ordre": 5,
+      "imatge": "img/hero/caifàs1.jpeg",
+      "etiqueta": "Divendres Sant · Escalinata i replà de la parròquia de Sant Miquel",
+      "titol": "El Davallament de Felanitx",
+      "subtitol": ""
+    },
+    {
+      "id": "06-hero-crucifixio",
+      "ordre": 6,
+      "imatge": "img/hero/hero-crucifixio.webp",
+      "etiqueta": "Divendres Sant · Escalinata i replà de la parròquia de Sant Miquel",
+      "titol": "El Davallament de Felanitx",
+      "subtitol": ""
+    }
+  ],
+  "cronologia": [
+    {
+      "id": "01-1975",
+      "ordre": 1,
+      "any": "1975",
+      "titol": "El primer Davallament al replà de la Parròquia de Sant Miquel",
+      "text": "Impulsat per la Creuada de l'Amor Diví, el 28 de març de 1975 el Davallament es va representar per primera vegada al replà de la parròquia. Fins llavors s'havia representat a l'interior del temple.",
+      "bodyHtml": "<p>Impulsat per la Creuada de l&#x27;Amor Diví, el 28 de març de 1975 el Davallament es va representar per primera vegada al replà de la parròquia. Fins llavors s&#x27;havia representat a l&#x27;interior del temple.</p>"
+    },
+    {
+      "id": "02-primers-anys-19751986",
+      "ordre": 2,
+      "any": "Primers anys (1975–1986)",
+      "titol": "Els inicis: cant sacre, Evangeli i sermó",
+      "text": "Durant els primers anys, el Davallament es realitzava amb certa senzillesa. L'acte s'obria amb el cant de diverses peces sacres interpretades per la Coral de Felanitx; tot seguit es llegia l'Evangeli, i a continuació un reconegut orador pronunciava un sermó, que es convertia en part important de la funció.",
+      "bodyHtml": "<p>Durant els primers anys, el Davallament es realitzava amb certa senzillesa. L&#x27;acte s&#x27;obria amb el cant de diverses peces sacres interpretades per la Coral de Felanitx; tot seguit es llegia l&#x27;Evangeli, i a continuació un reconegut orador pronunciava un sermó, que es convertia en part important de la funció.</p>"
+    },
+    {
+      "id": "03-a-partir-de-1987",
+      "ordre": 3,
+      "any": "A partir de 1987",
+      "titol": "De cerimònia a espectacle a l'escalinata",
+      "text": "A partir de l’any 1987 –i de forma progressiva– s’incorporen personatges, s’afegeixen escenes de la Passió abans del davallament –que es representen a l’escalinata–, s’introdueix música sacra enregistrada –que és reproduïda per un potent equip de so– i es dota la celebració d’un complet equip de llum, incorporacions que suposen convertir la cerimònia en un espectacle.",
+      "bodyHtml": "<p>A partir de l’any 1987 –i de forma progressiva– s’incorporen personatges, s’afegeixen escenes de la Passió abans del davallament –que es representen a l’escalinata–, s’introdueix música sacra enregistrada –que és reproduïda per un potent equip de so– i es dota la celebració d’un complet equip de llum, incorporacions que suposen convertir la cerimònia en un espectacle.</p>"
+    },
+    {
+      "id": "04-1991",
+      "ordre": 4,
+      "any": "1991",
+      "titol": "Gent de Bulla i els textos del pare Antoni Oliver C.R.",
+      "text": "L'any 1991, la representació dels personatges, a través de quadres estàtics, s'encarrega al grup de teatre felanitxer Gent de Bulla, i el teatí pare Antoni Oliver C.R. escriu uns textos específicament per al Davallament de Felanitx, que es llegeixen cada any, a fi d'acompanyar, amb la música, les diferents escenes.",
+      "bodyHtml": "<p>L&#x27;any 1991, la representació dels personatges, a través de quadres estàtics, s&#x27;encarrega al grup de teatre felanitxer Gent de Bulla, i el teatí pare Antoni Oliver C.R. escriu uns textos específicament per al Davallament de Felanitx, que es llegeixen cada any, a fi d&#x27;acompanyar, amb la música, les diferents escenes.</p>"
+    },
+    {
+      "id": "05-2000",
+      "ordre": 5,
+      "any": "2000",
+      "titol": "Renovació escènica, voluntariat i Jesús interpretat per una persona",
+      "text": "L'any 2000 es produeixen canvis importants. L'organització es concentra en la Confraria del Sant Crist de la Bona Mort; la direcció escènica s'encarrega a Josep Lluís Fernández, i el grup d'actors passen a ser persones voluntàries de Felanitx que, a la llarga, també portaran l'organització de facto de l'acte. Una de les novetats més destacables d'aquell any és que la figura de Jesús passa a ser interpretada per una persona i s'elimina, així, la talla amb què s'havia escenificat el Davallament fins aleshores. Des del 2000, les diverses seqüències cobren més dinamisme –desapareixen quasi totes les estàtiques–, se n'afegeixen de noves, s'incorporen altres personatges, s'utilitzen nous materials i es construeixen escenaris.",
+      "bodyHtml": "<p>L&#x27;any 2000 es produeixen canvis importants. L&#x27;organització es concentra en la Confraria del Sant Crist de la Bona Mort; la direcció escènica s&#x27;encarrega a Josep Lluís Fernández, i el grup d&#x27;actors passen a ser persones voluntàries de Felanitx que, a la llarga, també portaran l&#x27;organització de facto de l&#x27;acte. Una de les novetats més destacables d&#x27;aquell any és que la figura de Jesús passa a ser interpretada per una persona i s&#x27;elimina, així, la talla amb què s&#x27;havia escenificat el Davallament fins aleshores. Des del 2000, les diverses seqüències cobren més dinamisme –desapareixen quasi totes les estàtiques–, se n&#x27;afegeixen de noves, s&#x27;incorporen altres personatges, s&#x27;utilitzen nous materials i es construeixen escenaris.</p>"
+    },
+    {
+      "id": "06-20082019",
+      "ordre": 6,
+      "any": "2008–2019",
+      "titol": "Direcció de Jaume Caldentey i etapa de consolidació",
+      "text": "L'any 2008 el Davallament és dirigit per Jaume Caldentey. A partir de l'any 2009, Josep Lluís Fernàndez torna a encarregar-se de la direcció escènica fins a l'any 2019, darrera edició celebrada abans de la pandèmia.",
+      "bodyHtml": "<p>L&#x27;any 2008 el Davallament és dirigit per Jaume Caldentey. A partir de l&#x27;any 2009, Josep Lluís Fernàndez torna a encarregar-se de la direcció escènica fins a l&#x27;any 2019, darrera edició celebrada abans de la pandèmia.</p>"
+    },
+    {
+      "id": "07-2023",
+      "ordre": 7,
+      "any": "2023",
+      "titol": "Renovació tècnica i direcció de Marta Obrador",
+      "text": "L'edició de 2023, dirigida per la felanitxera Marta Obrador, incorpora novetats importants en la posada en escena: es renoven materials i escenaris i s'introdueixen innovadors efectes sonors i luminotècnics.",
+      "bodyHtml": "<p>L&#x27;edició de 2023, dirigida per la felanitxera Marta Obrador, incorpora novetats importants en la posada en escena: es renoven materials i escenaris i s&#x27;introdueixen innovadors efectes sonors i luminotècnics.</p>"
+    },
+    {
+      "id": "08-2024",
+      "ordre": 8,
+      "any": "2024",
+      "titol": "Direcció de Joan Toni Sunyer",
+      "text": "L'any 2024 assumeix la direcció escènica l'actor i director Joan Toni Sunyer, introduint diversos detalls i canvis en l’escenificació i el muntatge de les escenes representades.",
+      "bodyHtml": "<p>L&#x27;any 2024 assumeix la direcció escènica l&#x27;actor i director Joan Toni Sunyer, introduint diversos detalls i canvis en l’escenificació i el muntatge de les escenes representades.</p>"
+    },
+    {
+      "id": "09-2025",
+      "ordre": 9,
+      "any": "2025",
+      "titol": "50è Aniversari: sis escenaris i nova banda sonora",
+      "text": "Felanitx celebra el 50è aniversari del Davallament a l'exterior amb una edició històrica codirigida per Marta Obrador i Joan Toni Sunyer. L'espectacle s'expandeix de manera excepcional per sis escenaris diferents a la Plaça de sa Font de Santa Margalida, estrena la banda sonora original de Joan Martorell, compta amb un cartell commemoratiu de Miquel Barceló i es retransmet en directe a IB3 Televisió. Per primera vegada, el Davallament s'enllaça amb la processó del Divendres Sant i s'incorpora el pas vivent de Jesús jacent.",
+      "bodyHtml": "<p>Felanitx celebra el 50è aniversari del Davallament a l&#x27;exterior amb una edició històrica codirigida per Marta Obrador i Joan Toni Sunyer. L&#x27;espectacle s&#x27;expandeix de manera excepcional per sis escenaris diferents a la Plaça de sa Font de Santa Margalida, estrena la banda sonora original de Joan Martorell, compta amb un cartell commemoratiu de Miquel Barceló i es retransmet en directe a IB3 Televisió. Per primera vegada, el Davallament s&#x27;enllaça amb la processó del Divendres Sant i s&#x27;incorpora el pas vivent de Jesús jacent.</p>"
+    },
+    {
+      "id": "10-2026",
+      "ordre": 10,
+      "any": "2026",
+      "titol": "51a edició i retorn a l'escalinata tradicional",
+      "text": "L'any 2026 el Davallament torna a ser dirigit per Joan Toni Sunyer, retornant tot el protagonisme a la façana i l'escalinata de Sant Miquel, consolidant la banda sonora de Joan Martorell i batent un rècord de participació amb 160 actors i actrius d'entre 3 i gairebé 80 anys.",
+      "bodyHtml": "<p>L&#x27;any 2026 el Davallament torna a ser dirigit per Joan Toni Sunyer, retornant tot el protagonisme a la façana i l&#x27;escalinata de Sant Miquel, consolidant la banda sonora de Joan Martorell i batent un rècord de participació amb 160 actors i actrius d&#x27;entre 3 i gairebé 80 anys.</p>"
+    }
+  ],
+  "representacio": [
+    {
+      "id": "text",
+      "ordre": 1,
+      "etiqueta": "",
+      "titol": "El text",
+      "imatge": "img/representacio/textDavallament.jpg",
+      "paragrefs": [
+        "El text del Davallament de Felanitx combina la tradició dels textos evangèlics i litúrgics de la Setmana Santa mallorquina amb l'aportació literària creada expressament per a la nostra representació.",
+        "L'any 1991, el teatí pare Antoni Oliver C.R. va escriure uns textos específics per al Davallament de Felanitx que, narrats per Maria Mascaró i Miquel Gelabert, acompanyen cada quadre dramàtic i donen coherència, ritme i solemnitat a tota l'escenificació."
+      ],
+      "bodyHtml": "<p>El text del Davallament de Felanitx combina la tradició dels textos evangèlics i litúrgics de la Setmana Santa mallorquina amb l&#x27;aportació literària creada expressament per a la nostra representació.</p>\n<p>L&#x27;any 1991, el teatí pare Antoni Oliver C.R. va escriure uns textos específics per al Davallament de Felanitx que, narrats per Maria Mascaró i Miquel Gelabert, acompanyen cada quadre dramàtic i donen coherència, ritme i solemnitat a tota l&#x27;escenificació.</p>",
+      "cita": "",
+      "autorCita": "",
+      "spotifyUrl": "",
+      "youtubeUrl": "",
+      "audioUrl": ""
+    },
+    {
+      "id": "banda-sonora",
+      "ordre": 2,
+      "etiqueta": "",
+      "titol": "La banda sonora",
+      "imatge": "img/representacio/bandaSonora.jpg",
+      "paragrefs": [
+        "Amb motiu del 50è aniversari, el Davallament va estrenar una banda sonora original composta expressament per a l'ocasió pel músic i compositor porrerenc Joan Martorell i enregistrada per la Budapest Symphony Orchestra.",
+        "La banda sonora del Davallament acompanya cada escena amb una música creada a mida per potenciar la força dramàtica de l'obra.",
+        "L'obra compta amb la participació destacada de dues artistes felanitxeres estretament vinculades a l'acte: la veu de Mar Grimalt i el violí solista de Roser Julià."
+      ],
+      "bodyHtml": "<p>Amb motiu del 50è aniversari, el Davallament va estrenar una banda sonora original composta expressament per a l&#x27;ocasió pel músic i compositor porrerenc Joan Martorell i enregistrada per la Budapest Symphony Orchestra.</p>\n<p>La banda sonora del Davallament acompanya cada escena amb una música creada a mida per potenciar la força dramàtica de l&#x27;obra.</p>\n<p>L&#x27;obra compta amb la participació destacada de dues artistes felanitxeres estretament vinculades a l&#x27;acte: la veu de Mar Grimalt i el violí solista de Roser Julià.</p>",
+      "cita": "",
+      "autorCita": "",
+      "spotifyUrl": "https://open.spotify.com/album/3yO5HMCSckVIZf1rTO9Nlo",
+      "youtubeUrl": "https://www.youtube.com/playlist?list=OLAK5uy_k9lZe3m1sb0Z--rrACGVllag6XFrORrWs",
+      "audioUrl": ""
+    },
+    {
+      "id": "vestuari",
+      "ordre": 3,
+      "etiqueta": "",
+      "titol": "Vestuari",
+      "imatge": "",
+      "paragrefs": [
+        "El vestuari del Davallament de Felanitx reprodueix amb cura i sensibilitat històrica la indumentària dels personatges de la Passió, des de les túniques del poble i dels apòstols fins a les vestidures dels sacerdots, Pilat i els armats.",
+        "Elaborat i conservat de manera altruista per voluntaris i voluntàries del poble, cada peça contribueix a donar autenticitat, coherència visual i solemnitat a tota la representació."
+      ],
+      "bodyHtml": "<p>El vestuari del Davallament de Felanitx reprodueix amb cura i sensibilitat històrica la indumentària dels personatges de la Passió, des de les túniques del poble i dels apòstols fins a les vestidures dels sacerdots, Pilat i els armats.</p>\n<p>Elaborat i conservat de manera altruista per voluntaris i voluntàries del poble, cada peça contribueix a donar autenticitat, coherència visual i solemnitat a tota la representació.</p>",
+      "cita": "",
+      "autorCita": "",
+      "spotifyUrl": "",
+      "youtubeUrl": "",
+      "audioUrl": ""
+    }
+  ],
+  "escenes": [
+    {
+      "id": "entrada-jerusalem",
+      "ordre": 1,
+      "numero": "I",
+      "titol": "Entrada a Jerusalem",
+      "lloc": "",
+      "imatge": "img/representacio/EntradaJerusalem.jpg",
+      "imatge2": "img/representacio/Entrada2025.jpg",
+      "imatge3": "",
+      "descripcio": "",
+      "bodyHtml": "",
+      "atmosfera": "",
+      "audioUrl": "https://open.spotify.com/track/2jOfP83jP6ry26ZsUCThqA",
+      "albumGaleria": "",
+      "personatges": [
+        "Jesús",
+        "Apòstols",
+        "Poble"
+      ]
+    },
+    {
+      "id": "sant-sopar",
+      "ordre": 2,
+      "numero": "II",
+      "titol": "El Darrer Sopar",
+      "lloc": "",
+      "imatge": "img/representacio/5.jpeg",
+      "imatge2": "img/representacio/Sopar.jpg",
+      "imatge3": "img/representacio/pasted-image-1795863581179.webp",
+      "descripcio": "",
+      "bodyHtml": "",
+      "atmosfera": "",
+      "audioUrl": "https://open.spotify.com/track/2wQKylUSz0doTU1FzrUQkq",
+      "albumGaleria": "",
+      "personatges": [
+        "Jesús",
+        "Apòstols",
+        "Judes Iscariot"
+      ]
+    },
+    {
+      "id": "VendaJudes",
+      "ordre": 3,
+      "numero": "III",
+      "titol": "Venda de Judes",
+      "lloc": "",
+      "imatge": "img/representacio/pasted-image-1795775333409.webp",
+      "imatge2": "img/representacio/Judes.jpg",
+      "imatge3": "",
+      "descripcio": "",
+      "bodyHtml": "",
+      "atmosfera": "",
+      "audioUrl": "https://open.spotify.com/track/48u0f5srQ11hMomuHgSGtN?si=8d95260961dd4c8f",
+      "albumGaleria": "",
+      "personatges": [
+        "Jesús",
+        "Judes Iscariot",
+        "Sanedrins"
+      ]
+    },
+    {
+      "id": "caifas-pilat",
+      "ordre": 4,
+      "numero": "IV",
+      "titol": "Captura a l'hort de Getsemaní",
+      "lloc": "",
+      "imatge": "img/representacio/CaifàsJesús2026.jpg",
+      "imatge2": "",
+      "imatge3": "",
+      "descripcio": "",
+      "bodyHtml": "",
+      "atmosfera": "",
+      "audioUrl": "https://open.spotify.com/track/0CHxSzmBIfKXRKH0judgXn",
+      "albumGaleria": "",
+      "personatges": [
+        "Jesús",
+        "Caifàs"
+      ]
+    },
+    {
+      "id": "jesus-davant-caifas",
+      "ordre": 5,
+      "numero": "V",
+      "titol": "Jesús davant Caifàs",
+      "lloc": "",
+      "imatge": "img/representacio/CaifàsJesús2026.jpg",
+      "imatge2": "",
+      "imatge3": "",
+      "descripcio": "",
+      "bodyHtml": "",
+      "atmosfera": "",
+      "audioUrl": "https://open.spotify.com/track/0CHxSzmBIfKXRKH0judgXn",
+      "albumGaleria": "",
+      "personatges": [
+        "Jesús",
+        "Caifàs"
+      ]
+    },
+    {
+      "id": "flagelacio",
+      "ordre": 6,
+      "numero": "VI",
+      "titol": "Flagel·lació",
+      "lloc": "",
+      "imatge": "img/representacio/Flagel·lació.jpg",
+      "imatge2": "",
+      "imatge3": "",
+      "descripcio": "",
+      "bodyHtml": "",
+      "atmosfera": "",
+      "audioUrl": "https://open.spotify.com/track/38wyE2b906GRdYz0oxesMm?si=a4d6c9e9066846d7",
+      "albumGaleria": "",
+      "personatges": [
+        "Jesús",
+        "Flagel·ladors"
+      ]
+    },
+    {
+      "id": "ponçPilat",
+      "ordre": 7,
+      "numero": "VII",
+      "titol": "Jesús davant Ponç Pilat",
+      "lloc": "",
+      "imatge": "img/representacio/JesúsPilat.jpg",
+      "imatge2": "img/representacio/pasted-image-1795788382774.webp",
+      "imatge3": "",
+      "descripcio": "",
+      "bodyHtml": "",
+      "atmosfera": "",
+      "audioUrl": "https://open.spotify.com/track/7DwQpOdnntDTRnoZyHH2b5?si=8ea0f6fe0c014fe7",
+      "albumGaleria": "",
+      "personatges": [
+        "Jesús",
+        "Ponç Pilat",
+        "Poble"
+      ]
+    },
+    {
+      "id": "crucifixioLladres",
+      "ordre": 8,
+      "numero": "VIII",
+      "titol": "Crucifixió dels lladres",
+      "lloc": "",
+      "imatge": "img/representacio/Lladre1.jpg",
+      "imatge2": "",
+      "imatge3": "",
+      "descripcio": "",
+      "bodyHtml": "",
+      "atmosfera": "",
+      "audioUrl": "https://open.spotify.com/track/0JcJrXfGj5hOqFOdGWFkye?si=9ad8df0f810845ca",
+      "albumGaleria": "",
+      "personatges": [
+        "Lladres",
+        "Romans"
+      ]
+    },
+    {
+      "id": "trobadaMaria",
+      "ordre": 9,
+      "numero": "IX",
+      "titol": "Trobada amb Maria",
+      "lloc": "",
+      "imatge": "img/representacio/trobadaMaria.jpg",
+      "imatge2": "",
+      "imatge3": "",
+      "descripcio": "",
+      "bodyHtml": "",
+      "atmosfera": "",
+      "audioUrl": "https://open.spotify.com/track/56iwhyNflNA5Ei8rXKdgKv?si=9886d04eb53c4f3d",
+      "albumGaleria": "",
+      "personatges": [
+        "Jesús",
+        "Mare de Déu",
+        "Romans"
+      ]
+    },
+    {
+      "id": "veronica",
+      "ordre": 10,
+      "numero": "X",
+      "titol": "Verònica",
+      "lloc": "",
+      "imatge": "img/representacio/veronicaMocador.jpg",
+      "imatge2": "",
+      "imatge3": "",
+      "descripcio": "",
+      "bodyHtml": "",
+      "atmosfera": "",
+      "audioUrl": "https://open.spotify.com/track/3r1BjmuHUj4zfyLRTIdcuH?si=2644b52a7a8a4d1d",
+      "albumGaleria": "",
+      "personatges": [
+        "Jesús",
+        "Verònica",
+        "Poble"
+      ]
+    },
+    {
+      "id": "crucifixio",
+      "ordre": 11,
+      "numero": "XI",
+      "titol": "Crucifixió de Jesús",
+      "lloc": "",
+      "imatge": "img/representacio/crucifixioJesus.jpg",
+      "imatge2": "",
+      "imatge3": "",
+      "descripcio": "",
+      "bodyHtml": "",
+      "atmosfera": "",
+      "audioUrl": "https://open.spotify.com/track/3r1BjmuHUj4zfyLRTIdcuH?si=01e66c34155940d7",
+      "albumGaleria": "",
+      "personatges": [
+        "Jesús",
+        "Enterradors",
+        "Romans"
+      ]
+    },
+    {
+      "id": "davallament",
+      "ordre": 12,
+      "numero": "XII",
+      "titol": "Davallament",
+      "lloc": "",
+      "imatge": "img/representacio/Davallament.jpg",
+      "imatge2": "img/representacio/jesusMort.jpg",
+      "imatge3": "",
+      "descripcio": "",
+      "bodyHtml": "",
+      "atmosfera": "",
+      "audioUrl": "https://open.spotify.com/track/5GHbAlNrD0o7KnZHgrd08H?si=a36f83b5c1464452",
+      "albumGaleria": "",
+      "personatges": [
+        "Jesús",
+        "Enterradors",
+        "Mare de Déu",
+        "Sant Joan"
+      ]
+    }
+  ],
+  "junta": [
+    {
+      "id": "presidencia",
+      "ordre": 1,
+      "carrec": "President",
+      "nom": "President",
+      "area": ""
+    },
+    {
+      "id": "vicepresidencia",
+      "ordre": 2,
+      "carrec": "Vicepresidenta",
+      "nom": "Vicepresidenta",
+      "area": ""
+    },
+    {
+      "id": "secretaria",
+      "ordre": 3,
+      "carrec": "Secretària",
+      "nom": "Secretària",
+      "area": ""
+    },
+    {
+      "id": "tresoreria",
+      "ordre": 4,
+      "carrec": "Tresorer",
+      "nom": "Tresorer",
+      "area": ""
+    },
+    {
+      "id": "vocalia-escenografia",
+      "ordre": 5,
+      "carrec": "Vocal",
+      "nom": "Vocal",
+      "area": ""
+    }
+  ],
+  "noticies": [
+    {
+      "id": "edicio-2026-escalinata",
+      "titol": "El Davallament de Felanitx torna a emocionar els fidels en la seva 51a edició",
+      "categoria": "",
+      "data": "3 d'abril de 2026",
+      "dataIso": "2026-04-03",
+      "destacada": false,
+      "imatge": "img/noticies/davallament-2026-ultimahora.jpg",
+      "cartell": "",
+      "imatge3": "",
+      "font": "Ultima Hora · Gori Vicens",
+      "fontUrl": "https://www.ultimahora.es/noticias/local/2026/04/03/2602649/davallament-felanitx-vuelve-emocionar-fieles.html",
+      "resum": "Enguany s'ha celebrat la 51a edició de la representació al majestuós escenari davant l'església parroquial de Sant Miquel, amb rècord de 160 actors d'entre 3 i gairebé 80 anys.",
+      "etiquetes": [],
+      "cos": [
+        "Després de l'especial Davallament de l'any passat per commemorar el 50è aniversari amb diversos escenaris diferents, enguany la representació ha tornat al seu marc habitual, l'escenari incomparable que formen l'escalinata i el replà de l'església parroquial de Sant Miquel de Felanitx. La passió i l'emotivitat de l'escenificació, que ens traslladen a les darreres hores de vida i a la crucifixió de Jesús, varen tornar a sorprendre els centenars d'espectadors que varen seguir l'acte.",
+        "La representació relata alguns dels passatges més representatius de la passió de Jesús: l'Entrada Triomfal a Jerusalem, el Sant Sopar, Jesús davant Caifàs, l'«Ecce Homo», la flagel·lació i la seva presentació davant Pilat, i culmina amb la crucifixió i l'acte propi del Davallament sobre el replà parroquial. El paper de Jesús enguany va ser encarnat per Bernat Monserrat i el de la Mare de Déu per Marta Obrador.",
+        "Cal destacar que enguany s'ha tornat a batre un rècord de participació amb 160 actors, tots amateurs i veïns de Felanitx d'entre 3 i gairebé 80 anys, que es varen ficar de ple en el seu paper sota la direcció de l'actor manacorí Joan Toni Sunyer. L'escenografia, juntament amb els efectes de llum i so preparats per a l'ocasió, atorguen a l'acte una aura especial.",
+        "La música també hi juga un paper fonamental. La banda sonora composta i orquestrada pel músic porrerenc Joan Martorell l'any passat dona una nova dimensió sonora a cadascuna de les escenes. Aquest Divendres Sant la música i l'escenografia varen estar acompanyades per la narració de Maria Mascaró i de l'actor Miquel Gelabert, que varen oferir una sentida lectura dels textos tradicionals escrits expressament per al Davallament.",
+        "Tot i que la representació en aquest emplaçament es fa des de fa 51 anys, anteriorment es celebrava a l'interior de l'església i la seva història es remunta a l'Edat Mitjana. Un cop finalitzat el Davallament, va tenir lloc la tradicional Processó de l'Enterrament, que va concloure al convent de Sant Agustí."
+      ],
+      "bodyHtml": "<p>Després de l&#x27;especial Davallament de l&#x27;any passat per commemorar el 50è aniversari amb diversos escenaris diferents, enguany la representació ha tornat al seu marc habitual, l&#x27;escenari incomparable que formen l&#x27;escalinata i el replà de l&#x27;església parroquial de Sant Miquel de Felanitx. La passió i l&#x27;emotivitat de l&#x27;escenificació, que ens traslladen a les darreres hores de vida i a la crucifixió de Jesús, varen tornar a sorprendre els centenars d&#x27;espectadors que varen seguir l&#x27;acte.</p>\n<p>La representació relata alguns dels passatges més representatius de la passió de Jesús: l&#x27;Entrada Triomfal a Jerusalem, el Sant Sopar, Jesús davant Caifàs, l&#x27;«Ecce Homo», la flagel·lació i la seva presentació davant Pilat, i culmina amb la crucifixió i l&#x27;acte propi del Davallament sobre el replà parroquial. El paper de Jesús enguany va ser encarnat per Bernat Monserrat i el de la Mare de Déu per Marta Obrador.</p>\n<p>Cal destacar que enguany s&#x27;ha tornat a batre un rècord de participació amb 160 actors, tots amateurs i veïns de Felanitx d&#x27;entre 3 i gairebé 80 anys, que es varen ficar de ple en el seu paper sota la direcció de l&#x27;actor manacorí Joan Toni Sunyer. L&#x27;escenografia, juntament amb els efectes de llum i so preparats per a l&#x27;ocasió, atorguen a l&#x27;acte una aura especial.</p>\n<p>La música també hi juga un paper fonamental. La banda sonora composta i orquestrada pel músic porrerenc Joan Martorell l&#x27;any passat dona una nova dimensió sonora a cadascuna de les escenes. Aquest Divendres Sant la música i l&#x27;escenografia varen estar acompanyades per la narració de Maria Mascaró i de l&#x27;actor Miquel Gelabert, que varen oferir una sentida lectura dels textos tradicionals escrits expressament per al Davallament.</p>\n<p>Tot i que la representació en aquest emplaçament es fa des de fa 51 anys, anteriorment es celebrava a l&#x27;interior de l&#x27;església i la seva història es remunta a l&#x27;Edat Mitjana. Un cop finalitzat el Davallament, va tenir lloc la tradicional Processó de l&#x27;Enterrament, que va concloure al convent de Sant Agustí.</p>",
+      "lectura": ""
+    },
+    {
+      "id": "presentacio-cartell-2026",
+      "titol": "Presentació del cartell del Davallament de Felanitx 2026",
+      "categoria": "",
+      "data": "19 de febrer de 2026",
+      "dataIso": "2026-02-19",
+      "destacada": true,
+      "imatge": "img/noticies/presentacio-cartell-2026.jpg",
+      "cartell": "img/noticies/cartell-2026.jpg",
+      "imatge3": "",
+      "font": "Viu Felanitx · Ajuntament de Felanitx",
+      "fontUrl": "https://viufelanitx.com/art/17924/ahir-vespre-es-va-presentar-el-cartell-que-anuncia-el-davallament-de-felanitx-2026",
+      "resum": "Es presenta el cartell que anuncia el Davallament de Felanitx 2026, amb fotografia de Sofia Binimelis Arias i disseny gràfic de Miquel Àngel Roig Maimó.",
+      "etiquetes": [],
+      "cos": [
+        "El vespre del 18 de febrer de 2026 es va presentar oficialment el cartell que anuncia el Davallament de Felanitx 2026, obra fotogràfica de l'artista Sofia Binimelis Arias, que ha sabut captar amb sensibilitat i força expressiva l'essència d'aquesta representació tan arrelada al nostre poble.",
+        "El disseny gràfic del cartell ha anat a càrrec de Miquel Àngel Roig Maimó.",
+        "Després de la celebració del cinquantenari, el Davallament de 2026 vol donar continuïtat a aquesta fita, tot posant un èmfasi especial en la banda sonora creada expressament per a l'ocasió, així com en la consolidació dels nous elements incorporats en els darrers anys.",
+        "El Davallament de Felanitx se celebra el Divendres Sant, dia 3 d'abril de 2026, a les 21:00 h, al replà de l'església parroquial de Sant Miquel, amb la direcció artística de Joan Toni Sunyer.",
+        "Des de l'organització s'ha volgut expressar un agraïment especial a l'Ajuntament de Felanitx, al Centre Cultural, a la Fundació Barceló i a la Parròquia de Sant Miquel per la seva col·laboració i suport constant, que fan possible que aquesta tradició es mantingui viva any rere any."
+      ],
+      "bodyHtml": "<p>El vespre del 18 de febrer de 2026 es va presentar oficialment el cartell que anuncia el Davallament de Felanitx 2026, obra fotogràfica de l&#x27;artista Sofia Binimelis Arias, que ha sabut captar amb sensibilitat i força expressiva l&#x27;essència d&#x27;aquesta representació tan arrelada al nostre poble.</p>\n<p>El disseny gràfic del cartell ha anat a càrrec de Miquel Àngel Roig Maimó.</p>\n<p>Després de la celebració del cinquantenari, el Davallament de 2026 vol donar continuïtat a aquesta fita, tot posant un èmfasi especial en la banda sonora creada expressament per a l&#x27;ocasió, així com en la consolidació dels nous elements incorporats en els darrers anys.</p>\n<p>El Davallament de Felanitx se celebra el Divendres Sant, dia 3 d&#x27;abril de 2026, a les 21:00 h, al replà de l&#x27;església parroquial de Sant Miquel, amb la direcció artística de Joan Toni Sunyer.</p>\n<p>Des de l&#x27;organització s&#x27;ha volgut expressar un agraïment especial a l&#x27;Ajuntament de Felanitx, al Centre Cultural, a la Fundació Barceló i a la Parròquia de Sant Miquel per la seva col·laboració i suport constant, que fan possible que aquesta tradició es mantingui viva any rere any.</p>",
+      "lectura": ""
+    },
+    {
+      "id": "Davallament2025-Cronica",
+      "titol": "Felanitx celebra amb emoció el 50è aniversari del Davallament",
+      "categoria": "50è aniversari",
+      "data": "19 d'abril de 2025",
+      "dataIso": "2025-04-19",
+      "destacada": false,
+      "imatge": "img/noticies/pasted-image-1795731135012.webp",
+      "cartell": "",
+      "imatge3": "",
+      "font": "Canal4",
+      "fontUrl": "https://canal4diario.com/destacada/2025/04/19/felanitx-celebra-con-emocion-el-50-aniversario-del-davallament/",
+      "resum": "Felanitx va viure ahir a la nit un Divendres Sant carregat d'emoció i solemnitat amb motiu del 50è aniversari del Davallament , una de les representacions més emblemàtiques de la Setmana Santa mallorquina.",
+      "etiquetes": [],
+      "cos": [
+        "Felanitx va viure ahir a la nit un Divendres Sant carregat d'emoció i solemnitat amb motiu del 50è aniversari del Davallament, una de les representacions més emblemàtiques de la Setmana Santa mallorquina. L'escenificació, que recrea els últims moments de la vida de Jesús, va reunir més de 160 actors aficionats, tots veïns del municipi, en una edició especialment simbòlica.",
+        "L'habitual escalinata i el replà de l' església parroquial de Sant Miquel es van ampliar excepcionalment per a aquesta efemèride, incorporant per primera vegada tota la plaça de sa Font de Santa Margalida com a part de l'escenari. Un marc imponent que es va omplir de veïns i visitants, que van seguir en absolut silenci i amb gran respecte cadascuna de les escenes.",
+        "La cuidada posada en escena, reforçada per efectes especials de llum i so, i el lliurament dels participants, van aportar una aura especial i commovedora a una nit que ja és història a Felanitx. La fidelitat amb què es representa any rere any aquest acte religiós va tornar a emocionar el públic assistent.",
+        "L'esdeveniment va comptar amb la presència de les principals autoritats de les Illes Balears: la presidenta del Govern, Marga Prohens, i el president del Consell de Mallorca, Llorenç Galmés, que no es van voler perdre aquesta cita tan especial per al municipi."
+      ],
+      "bodyHtml": "<p>Felanitx va viure ahir a la nit un Divendres Sant carregat d&#x27;emoció i solemnitat amb motiu del 50è aniversari del Davallament, una de les representacions més emblemàtiques de la Setmana Santa mallorquina. L&#x27;escenificació, que recrea els últims moments de la vida de Jesús, va reunir més de 160 actors aficionats, tots veïns del municipi, en una edició especialment simbòlica.</p>\n<p>L&#x27;habitual escalinata i el replà de l&#x27; església parroquial de Sant Miquel es van ampliar excepcionalment per a aquesta efemèride, incorporant per primera vegada tota la plaça de sa Font de Santa Margalida com a part de l&#x27;escenari. Un marc imponent que es va omplir de veïns i visitants, que van seguir en absolut silenci i amb gran respecte cadascuna de les escenes.</p>\n<p>La cuidada posada en escena, reforçada per efectes especials de llum i so, i el lliurament dels participants, van aportar una aura especial i commovedora a una nit que ja és història a Felanitx. La fidelitat amb què es representa any rere any aquest acte religiós va tornar a emocionar el públic assistent.</p>\n<p>L&#x27;esdeveniment va comptar amb la presència de les principals autoritats de les Illes Balears: la presidenta del Govern, Marga Prohens, i el president del Consell de Mallorca, Llorenç Galmés, que no es van voler perdre aquesta cita tan especial per al municipi.</p>",
+      "lectura": ""
+    },
+    {
+      "id": "cartell2025",
+      "titol": "El Davallament de Felanitx celebra 50 anys amb novetats i un cartell de Miquel Barceló",
+      "categoria": "",
+      "data": "5 de març de 2025",
+      "dataIso": "2025-03-05",
+      "destacada": false,
+      "imatge": "img/noticies/cartells.jpg",
+      "cartell": "img/noticies/pasted-image-1795693218335.webp",
+      "imatge3": "img/noticies/pasted-image-1795698535690.webp",
+      "font": "Foravila.net",
+      "fontUrl": "https://www.foravila.net/cultura/el-davallament-de-felanitx-celebra-50-anys-amb-novetats-i-un-cartell-de-miquel-barcelo/",
+      "resum": "La propera Setmana Santa, la representació del Davallament de Felanitx celebrarà mig segle d’història amb una edició plena de novetats i una participació rècord de més de 200 persones. L’esdeveniment tindrà lloc el Divendres Sant, 18 d’abril, a les 21:00 h a la plaça de la Font de Santa Margalida.",
+      "etiquetes": [],
+      "cos": [
+        "La propera Setmana Santa, la representació del Davallament de Felanitx celebrarà mig segle d’història amb una edició plena de novetats i una participació rècord de més de 200 persones. L’esdeveniment tindrà lloc el Divendres Sant, 18 d’abril, a les 21:00 h a la plaça de la Font de Santa Margalida.",
+        "Per commemorar aquesta edició especial, el cartell ha estat dissenyat per l’artista felanitxer Miquel Barceló, un reconeixement a la importància del Davallament dins la cultura del municipi. Cartell i novetat han estat avui presentats als peus de la Parròquia de Sant Miquel.",
+        "El guió d’enguany és obra de la felanitxera Marta Obrador, qui també assumeix la direcció juntament amb Joan Toni Sunyer. Obrador ha explicat que aquesta edició incorpora sis escenaris repartits per tota la plaça, permetent una interacció més propera amb el públic. A més, la representació prescindirà d’un únic actor per al paper de Jesús, fet que donarà major dinamisme i fluïdesa a l’obra.",
+        "D’altra banda, el compositor Joan Martorell ha creat una banda sonora exclusiva per a aquesta edició, basada en instruments antics per aportar una atmosfera més autèntica. Martorell destaca la responsabilitat que suposa posar música a un dels esdeveniments més rellevants del municipi.",
+        "Una de les grans novetats d’aquest any és la integració del Davallament amb la processó de l’Enterrament. La Banda de Música de Felanitx i les confraries locals hi tindran un paper destacat, acompanyant un pas vivent de Jesús jacent portat a pes fins al Convent de Sant Agustí.",
+        "Llorenç Vadell, representant de l’organització, ha destacat l’esforç col·lectiu que fa possible el Davallament, amb el suport de l’Ajuntament de Felanitx, el Centre Cultural, la Fundació Barceló i la Parròquia de Sant Miquel. Per la seva banda, la batlessa, Catalina Soler, ha subratllat la importància de l’esdeveniment per al municipi, anunciant una aportació de 50.000 euros del pressupost municipal, a més de la col·laboració de la brigada i la Policia Local.",
+        "Els actes commemoratius comencen el 14 de març amb ‘El Fruit de la Vinya i un vi novell’, un maridatge i glossat sobre el text de P. Antoni Oliver i Monserrat a les portasses de l’hospici. El 29 de març, la Fundació Barceló acollirà la taula rodona ‘El Davallament de Felanitx: una nova perspectiva’, amb la participació d’experts en cultura i religiositat popular. Ja dins la Setmana Santa, el 14 d’abril es celebrarà el concert de música sacra ‘Un camí a les fosques’ a la capella del Roser, a càrrec de Cercle Cromàtic."
+      ],
+      "bodyHtml": "<p>La propera Setmana Santa, la representació del Davallament de Felanitx celebrarà mig segle d’història amb una edició plena de novetats i una participació rècord de més de 200 persones. L’esdeveniment tindrà lloc el Divendres Sant, 18 d’abril, a les 21:00 h a la plaça de la Font de Santa Margalida.</p>\n<p>Per commemorar aquesta edició especial, el cartell ha estat dissenyat per l’artista felanitxer Miquel Barceló, un reconeixement a la importància del Davallament dins la cultura del municipi. Cartell i novetat han estat avui presentats als peus de la Parròquia de Sant Miquel.</p>\n<p>El guió d’enguany és obra de la felanitxera Marta Obrador, qui també assumeix la direcció juntament amb Joan Toni Sunyer. Obrador ha explicat que aquesta edició incorpora sis escenaris repartits per tota la plaça, permetent una interacció més propera amb el públic. A més, la representació prescindirà d’un únic actor per al paper de Jesús, fet que donarà major dinamisme i fluïdesa a l’obra.</p>\n<p>D’altra banda, el compositor Joan Martorell ha creat una banda sonora exclusiva per a aquesta edició, basada en instruments antics per aportar una atmosfera més autèntica. Martorell destaca la responsabilitat que suposa posar música a un dels esdeveniments més rellevants del municipi.</p>\n<p>Una de les grans novetats d’aquest any és la integració del Davallament amb la processó de l’Enterrament. La Banda de Música de Felanitx i les confraries locals hi tindran un paper destacat, acompanyant un pas vivent de Jesús jacent portat a pes fins al Convent de Sant Agustí.</p>\n<p>Llorenç Vadell, representant de l’organització, ha destacat l’esforç col·lectiu que fa possible el Davallament, amb el suport de l’Ajuntament de Felanitx, el Centre Cultural, la Fundació Barceló i la Parròquia de Sant Miquel. Per la seva banda, la batlessa, Catalina Soler, ha subratllat la importància de l’esdeveniment per al municipi, anunciant una aportació de 50.000 euros del pressupost municipal, a més de la col·laboració de la brigada i la Policia Local.</p>\n<p>Els actes commemoratius comencen el 14 de març amb ‘El Fruit de la Vinya i un vi novell’, un maridatge i glossat sobre el text de P. Antoni Oliver i Monserrat a les portasses de l’hospici. El 29 de març, la Fundació Barceló acollirà la taula rodona ‘El Davallament de Felanitx: una nova perspectiva’, amb la participació d’experts en cultura i religiositat popular. Ja dins la Setmana Santa, el 14 d’abril es celebrarà el concert de música sacra ‘Un camí a les fosques’ a la capella del Roser, a càrrec de Cercle Cromàtic.</p>",
+      "lectura": ""
+    },
+    {
+      "id": "davallament2024-cronica",
+      "titol": "L'emoció i el sentiment del Davallament a Felanitx va tornar a ser espectacular",
+      "categoria": "",
+      "data": "30 de març de 2024",
+      "dataIso": "2024-03-30",
+      "destacada": false,
+      "imatge": "img/noticies/pasted-image-1795690760088.webp",
+      "cartell": "img/noticies/pasted-image-1795690770517.webp",
+      "imatge3": "",
+      "font": "Viufelanitx",
+      "fontUrl": "https://viufelanitx.com/art/17101/lemocio-i-el-sentiment-del-davallament-a-felanitx-va-tornar-a-ser-espectacular?fbclid=IwAR2uOQ2W4OxvyPhlEJqyM5QXBBdYqmnQmaXcWWIFD0MnIpDOLJ2V9LMYqEs_aem_AVVwC1CGlybjwDfGl3LvAxP2ojfSJMMPTQ0NfSfUbRWpvDoNZo6e5E5u6zVOLKXt0dVIYyESjmBCbQf5ldRybiLS",
+      "resum": "Moltíssim públic es va congregar enfront de les escalinates de l'església per a veure una vegada més la magnífica reconstrucció dels últims dies de la passió de Jesús.",
+      "etiquetes": [],
+      "cos": [
+        "Unes 150 persones van participar en el muntatge que va rebre els aplaudiments del públic en finalitzar el mateix.",
+        "L'espectacularitat del Davallament de Felanitx atreu cada any a més públic, notant-se ja la presència de molts estrangers que passen aquests dies a Mallorca i no volen perdre's la representació."
+      ],
+      "bodyHtml": "<p>Unes 150 persones van participar en el muntatge que va rebre els aplaudiments del públic en finalitzar el mateix.</p>\n<p>L&#x27;espectacularitat del Davallament de Felanitx atreu cada any a més públic, notant-se ja la presència de molts estrangers que passen aquests dies a Mallorca i no volen perdre&#x27;s la representació.</p>",
+      "lectura": ""
+    },
+    {
+      "id": "davallament2024",
+      "titol": "El Davallament de Felanitx més viu que mai!",
+      "categoria": "",
+      "data": "26 de març de 2024",
+      "dataIso": "2024-03-26",
+      "destacada": false,
+      "imatge": "img/noticies/pasted-image-1795688827272.webp",
+      "cartell": "",
+      "imatge3": "",
+      "font": "Viufelanitx",
+      "fontUrl": "https://viufelanitx.com/art/17096/el-davallament-de-felanitx-mes-viu-que-mai",
+      "resum": "Divendres Sant, a les 21.00h, a l’escalinata i replà de l’Església Parroquial, tornarà a celebrar-se el Davallament de Felanitx.\nI ho farà més viu que mai. Enguany es batran rècords de participació, essent més de 150 els actors que cuidaran de representar diferents passos de la Passió i Mort de Jesucrist.",
+      "etiquetes": [],
+      "cos": [
+        "Divendres Sant, a les 21.00h, a l’escalinata i replà de l’Església Parroquial, tornarà a celebrar-se el Davallament de Felanitx.",
+        "I ho farà més viu que mai. Enguany es batran rècords de participació, essent més de 150 els actors que cuidaran de representar diferents passos de la Passió i Mort de Jesucrist, tot acompanyat per uns efectes sonors i luminotècnics que atorgaran major espectacularitat a l’acte.",
+        "En aquesta edició s’introduiran diversos detalls i canvis en l’escenificació i muntatge de les escenes que es representaran: Entrada Triomfal a Jerusalem, El Darrer Sopar, Traïció de Judes i captura a l’hort de Getsemaní, Jesús davant Caifàs, ‘Ecce homo’ (Jesús davant Pilat i flagel·lació), Trobada amb Maria, Camí del Calvari, Primera Caiguda i la Verònica, Crucifixió, Davallament i Pietat.",
+        "També es recuperarà un element antic restaurat que forma part de la història del Davallament: la inscripció INRI que es col·loca a la part més alta de la creu. La restauració ha estat duta a terme -acuradament, per l’estat en què es trobava- per Sebastià Rigo.",
+        "El cartell que anuncia el Davallament ha estat obra de la ceramista Maria Ramis.",
+        "Una altra novetat serà el canvi de direcció escènica, enguany a càrrec de Joan Toni Sunyer. Nascut a Manacor l'any 1988, ha cursat estudis d'art dramàtic, especialitat interpretació textual, a l'Institut del teatre i a l'ESADIB.",
+        "Actor i director de nombroses produccions i espectacles i amb diverses companyies, ha guanyat diversos premis a nivell autonòmic i estatal."
+      ],
+      "bodyHtml": "<p>Divendres Sant, a les 21.00h, a l’escalinata i replà de l’Església Parroquial, tornarà a celebrar-se el Davallament de Felanitx.</p>\n<p>I ho farà més viu que mai. Enguany es batran rècords de participació, essent més de 150 els actors que cuidaran de representar diferents passos de la Passió i Mort de Jesucrist, tot acompanyat per uns efectes sonors i luminotècnics que atorgaran major espectacularitat a l’acte.</p>\n<p>En aquesta edició s’introduiran diversos detalls i canvis en l’escenificació i muntatge de les escenes que es representaran: Entrada Triomfal a Jerusalem, El Darrer Sopar, Traïció de Judes i captura a l’hort de Getsemaní, Jesús davant Caifàs, ‘Ecce homo’ (Jesús davant Pilat i flagel·lació), Trobada amb Maria, Camí del Calvari, Primera Caiguda i la Verònica, Crucifixió, Davallament i Pietat.</p>\n<p>També es recuperarà un element antic restaurat que forma part de la història del Davallament: la inscripció INRI que es col·loca a la part més alta de la creu. La restauració ha estat duta a terme -acuradament, per l’estat en què es trobava- per Sebastià Rigo.</p>\n<p>El cartell que anuncia el Davallament ha estat obra de la ceramista Maria Ramis.</p>\n<p>Una altra novetat serà el canvi de direcció escènica, enguany a càrrec de Joan Toni Sunyer. Nascut a Manacor l&#x27;any 1988, ha cursat estudis d&#x27;art dramàtic, especialitat interpretació textual, a l&#x27;Institut del teatre i a l&#x27;ESADIB.</p>\n<p>Actor i director de nombroses produccions i espectacles i amb diverses companyies, ha guanyat diversos premis a nivell autonòmic i estatal.</p>",
+      "lectura": ""
+    },
+    {
+      "id": "Davallament2023",
+      "titol": "El Davallament de Felanitx se renova",
+      "categoria": "",
+      "data": "3 d'abril de 2023",
+      "dataIso": "2023-04-03",
+      "destacada": false,
+      "imatge": "img/noticies/pasted-image-1795730097542.webp",
+      "cartell": "",
+      "imatge3": "",
+      "font": "Viufelanitx",
+      "fontUrl": "https://viufelanitx.com/art/16676/el-davallament-de-felanitx-se-renova",
+      "resum": "Divendres Sant, a les 21.00h, a l’escalinata i replà de l’Església Parroquial, tornarà a celebrar-se -després de tres anys sense fer-se- El Davallament de Felanitx.",
+      "etiquetes": [],
+      "cos": [
+        "Divendres Sant, a les 21.00h, a l’escalinata i replà de l’Església Parroquial, tornarà a celebrar-se -després de tres anys sense fer-se- El Davallament de Felanitx.",
+        "I ho farà amb canvis significatius. El més destacat, el canvi de direcció escènica, que enguany serà a càrrec de la felanitxera Marta Obrador Barceló.",
+        "Nascuda a Felanitx l’any 1985, es formà com a actriu a l’Escola d’Actors Acción- Escena a Madrid. Ha actuat en diverses obres de teatre, en cinema ha treballat en curtmetratges i ha protagonitzat espots publicitaris a la televisió a nivell nacional i internacional. També ha dirigit diverses obres de micro-teatre. A Felanitx va fundar S’Aula de Teatre on, des del 2015, ha creat nombrosos espectacles amb el seu alumnat. Actualment compagina el treball d’actriu amb el de professora.",
+        "Enguany hi haurà novetats importants en la posada en escena dels diferents Passos de la Passió que es representaran, en un acte en què el protagonista continua essent el poble de Felanitx, ja que El Davallament segueix el propòsit dels darrers anys de ser una entitat oberta al poble i a totes les persones que hi vulguin participar.",
+        "Les fites principals de la història del Davallament han estat:",
+        "El 28 de març de 1975 es va celebrar per primera vegada al replà de l’Església Parroquial. Fins llavors s’havia representat a l’interior del temple.",
+        "Organitzat per la Creuada de l’Amor Diví, i gràcies al suport i l’entusiasme d’Antoni Grimalt Obrador i Lluís Bou Monserrat, el Davallament se celebrà davant l’emblemàtica portalada de la Parròquia.",
+        "Durant els primers anys, el Davallament es realitzava amb certa senzillesa.",
+        "L’acte s’obria amb el cant de diverses peces sacres interpretades per la Coral de Felanitx; tot seguit es llegia l’Evangeli, i a continuació un reconegut orador pronunciava un sermó, que es convertia en part important de la funció.",
+        "A partir de l’any 1987 -i de forma progressiva- s’incorporen personatges, s’afegeixen escenes de la Passió abans del davallament -que es representen a l’escalinata-, s’introdueix música sacra enregistrada –que és reproduïda per un potent equip de so– i es dota la celebració d’un complet equip de llum, incorporacions que suposen convertir la cerimònia en un espectacle.",
+        "L’any 1991, la representació dels personatges, a través de quadres estàtics, s’encarrega al grup de teatre Gent de Bulla, i el teatí Pare Antoni Oliver C.R. escriu uns textos específicament per al Davallament de Felanitx, que es llegeixen cada any, a fi d’acompanyar, amb la música, les diferents escenes.",
+        "L’any 2000 es produeixen canvis importants. L’organització es concentra en la Confraria del Sant Crist de la Bona Mort, la direcció escènica s’encarrega a Josep Lluís Fernández, i el grup d’actors passen a ser persones voluntàries de Felanitx, que -a la llarga- també portaran l’organització de facto de l’acte. Una de les novetats més destacables d’aquell any és que la figura de Jesús passa a ser interpretada per una persona i s’elimina, així, la talla amb què s’havia escenificat el davallament fins aleshores. Des del 2000, les diverses seqüències cobren més dinamisme –desapareixen quasi totes les estàtiques–, se n’afegeixen de noves, s’incorporen altres personatges, s’utilitzen nous materials i es construeixen escenaris.",
+        "L’any 2008 el Davallament és dirigit per Jaume Caldentey. A partir de l’any 2009, Josep Lluís Fernàndez torna a encarregar-se de la direcció escènica fins l’any 2019, darrera edició celebrada abans de la pandèmia.",
+        "A més de les novetats en la posada en escena, en aquest 2023 s’han renovat materials i escenaris i s’introduiran innovadors efectes sonors i luminotècnics.",
+        "Enguany es compleixen 46 anys de la seva representació a l’escalinata i replà de l’Església i El Davallament comença una nova etapa, amb canvis que persegueixen la mateixa intenció que els anteriors: donar continuïtat a un dels actes cabdals de la Setmana Santa felanitxera i dels més reconeguts de Mallorca."
+      ],
+      "bodyHtml": "<p>Divendres Sant, a les 21.00h, a l’escalinata i replà de l’Església Parroquial, tornarà a celebrar-se -després de tres anys sense fer-se- El Davallament de Felanitx.</p>\n<p>I ho farà amb canvis significatius. El més destacat, el canvi de direcció escènica, que enguany serà a càrrec de la felanitxera Marta Obrador Barceló.</p>\n<p>Nascuda a Felanitx l’any 1985, es formà com a actriu a l’Escola d’Actors Acción- Escena a Madrid. Ha actuat en diverses obres de teatre, en cinema ha treballat en curtmetratges i ha protagonitzat espots publicitaris a la televisió a nivell nacional i internacional. També ha dirigit diverses obres de micro-teatre. A Felanitx va fundar S’Aula de Teatre on, des del 2015, ha creat nombrosos espectacles amb el seu alumnat. Actualment compagina el treball d’actriu amb el de professora.</p>\n<p>Enguany hi haurà novetats importants en la posada en escena dels diferents Passos de la Passió que es representaran, en un acte en què el protagonista continua essent el poble de Felanitx, ja que El Davallament segueix el propòsit dels darrers anys de ser una entitat oberta al poble i a totes les persones que hi vulguin participar.</p>\n<p>Les fites principals de la història del Davallament han estat:</p>\n<p>El 28 de març de 1975 es va celebrar per primera vegada al replà de l’Església Parroquial. Fins llavors s’havia representat a l’interior del temple.</p>\n<p>Organitzat per la Creuada de l’Amor Diví, i gràcies al suport i l’entusiasme d’Antoni Grimalt Obrador i Lluís Bou Monserrat, el Davallament se celebrà davant l’emblemàtica portalada de la Parròquia.</p>\n<p>Durant els primers anys, el Davallament es realitzava amb certa senzillesa.</p>\n<p>L’acte s’obria amb el cant de diverses peces sacres interpretades per la Coral de Felanitx; tot seguit es llegia l’Evangeli, i a continuació un reconegut orador pronunciava un sermó, que es convertia en part important de la funció.</p>\n<p>A partir de l’any 1987 -i de forma progressiva- s’incorporen personatges, s’afegeixen escenes de la Passió abans del davallament -que es representen a l’escalinata-, s’introdueix música sacra enregistrada –que és reproduïda per un potent equip de so– i es dota la celebració d’un complet equip de llum, incorporacions que suposen convertir la cerimònia en un espectacle.</p>\n<p>L’any 1991, la representació dels personatges, a través de quadres estàtics, s’encarrega al grup de teatre Gent de Bulla, i el teatí Pare Antoni Oliver C.R. escriu uns textos específicament per al Davallament de Felanitx, que es llegeixen cada any, a fi d’acompanyar, amb la música, les diferents escenes.</p>\n<p>L’any 2000 es produeixen canvis importants. L’organització es concentra en la Confraria del Sant Crist de la Bona Mort, la direcció escènica s’encarrega a Josep Lluís Fernández, i el grup d’actors passen a ser persones voluntàries de Felanitx, que -a la llarga- també portaran l’organització de facto de l’acte. Una de les novetats més destacables d’aquell any és que la figura de Jesús passa a ser interpretada per una persona i s’elimina, així, la talla amb què s’havia escenificat el davallament fins aleshores. Des del 2000, les diverses seqüències cobren més dinamisme –desapareixen quasi totes les estàtiques–, se n’afegeixen de noves, s’incorporen altres personatges, s’utilitzen nous materials i es construeixen escenaris.</p>\n<p>L’any 2008 el Davallament és dirigit per Jaume Caldentey. A partir de l’any 2009, Josep Lluís Fernàndez torna a encarregar-se de la direcció escènica fins l’any 2019, darrera edició celebrada abans de la pandèmia.</p>\n<p>A més de les novetats en la posada en escena, en aquest 2023 s’han renovat materials i escenaris i s’introduiran innovadors efectes sonors i luminotècnics.</p>\n<p>Enguany es compleixen 46 anys de la seva representació a l’escalinata i replà de l’Església i El Davallament comença una nova etapa, amb canvis que persegueixen la mateixa intenció que els anteriors: donar continuïtat a un dels actes cabdals de la Setmana Santa felanitxera i dels més reconeguts de Mallorca.</p>",
+      "lectura": ""
+    }
+  ],
+  "galeria": [
+    {
+      "id": "grup2026",
+      "ordre": 18,
+      "imatge": "img/galeria/whatsapp-image-2026-12-03-at-14.23.27.webp",
+      "album": "Foto de grup",
+      "any": "2026",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Fotografia Sierra",
+      "lloc": ""
+    },
+    {
+      "id": "2025-entrada-a-jerusalem-04",
+      "ordre": 4,
+      "imatge": "img/galeria/Entrada2025.jpg",
+      "album": "Entrada a Jerusalem",
+      "any": "2025",
+      "titol": "",
+      "descripcio": "",
+      "credit": "",
+      "lloc": ""
+    },
+    {
+      "id": "sopar2024",
+      "ordre": 5,
+      "imatge": "img/galeria/pasted-image-1795863650931.webp",
+      "album": "Darrer Sopar",
+      "any": "2024",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Gabriel Aparicio",
+      "lloc": ""
+    },
+    {
+      "id": "2024-darrer-sopar-06",
+      "ordre": 6,
+      "imatge": "img/galeria/pasted-image-1795863801291.webp",
+      "album": "Darrer Sopar",
+      "any": "2024",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Gabriel Aparicio",
+      "lloc": ""
+    },
+    {
+      "id": "2024-darrer-sopar-07",
+      "ordre": 7,
+      "imatge": "img/galeria/pasted-image-1795863845582.webp",
+      "album": "Darrer Sopar",
+      "any": "2024",
+      "titol": "",
+      "descripcio": "",
+      "credit": "",
+      "lloc": ""
+    },
+    {
+      "id": "2024-captura-a-l-hort-de-getsemani-08",
+      "ordre": 8,
+      "imatge": "img/galeria/pasted-image-1795863927657.webp",
+      "album": "Captura a l'hort de Getsemaní",
+      "any": "2024",
+      "titol": "",
+      "descripcio": "",
+      "credit": "",
+      "lloc": ""
+    },
+    {
+      "id": "2024-jesus-davant-caifas-09",
+      "ordre": 9,
+      "imatge": "img/galeria/Davallament 2024-5 (1).webp",
+      "album": "Jesús davant Caifàs",
+      "any": "2024",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Gabriel Aparicio",
+      "lloc": ""
+    },
+    {
+      "id": "2024-flagellacio-10",
+      "ordre": 10,
+      "imatge": "img/galeria/pasted-image-1795865216321.webp",
+      "album": "Flagel·lació",
+      "any": "2024",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Gabriel Aparicio",
+      "lloc": ""
+    },
+    {
+      "id": "2024-flagellacio-11",
+      "ordre": 11,
+      "imatge": "img/galeria/pasted-image-1795865322482.webp",
+      "album": "Flagel·lació",
+      "any": "2024",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Gabriel Aparicio",
+      "lloc": ""
+    },
+    {
+      "id": "2024-flagellacio-12",
+      "ordre": 12,
+      "imatge": "img/galeria/pasted-image-1795865410022.webp",
+      "album": "Flagel·lació",
+      "any": "2024",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Gabriel Aparicio",
+      "lloc": ""
+    },
+    {
+      "id": "2024-jesus-davant-pilat-13",
+      "ordre": 13,
+      "imatge": "img/galeria/pasted-image-1795865486296.webp",
+      "album": "Jesús davant Pilat",
+      "any": "2024",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Gabriel Aparicio",
+      "lloc": ""
+    },
+    {
+      "id": "2024-trobada-amb-maria-14",
+      "ordre": 14,
+      "imatge": "img/galeria/pasted-image-1795865531389.webp",
+      "album": "Trobada amb Maria",
+      "any": "2024",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Gabriel Aparicio",
+      "lloc": ""
+    },
+    {
+      "id": "2024-crucifixio-dels-lladres-15",
+      "ordre": 15,
+      "imatge": "img/galeria/pasted-image-1795865581455.webp",
+      "album": "Crucifixió dels lladres",
+      "any": "2024",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Gabriel Aparicio",
+      "lloc": ""
+    },
+    {
+      "id": "2024-via-crucis-16",
+      "ordre": 16,
+      "imatge": "img/galeria/pasted-image-1795865646269.webp",
+      "album": "Via Crucis",
+      "any": "2024",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Gabriel Aparicio",
+      "lloc": ""
+    },
+    {
+      "id": "2024-veronica-17",
+      "ordre": 17,
+      "imatge": "img/galeria/pasted-image-1795865708088.webp",
+      "album": "Verònica",
+      "any": "2024",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Gabriel Aparicio",
+      "lloc": ""
+    },
+    {
+      "id": "davallament-creu",
+      "ordre": 1,
+      "imatge": "img/hero/hero1.jpg",
+      "album": "Davallament",
+      "any": "2023",
+      "titol": "",
+      "descripcio": "",
+      "credit": "",
+      "lloc": ""
+    },
+    {
+      "id": "cami-calvari-veronica",
+      "ordre": 2,
+      "imatge": "img/hero/hero4.jpg",
+      "album": "Verònica",
+      "any": "2023",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Associació El Davallament de Felanitx",
+      "lloc": ""
+    },
+    {
+      "id": "palauPilat",
+      "ordre": 3,
+      "imatge": "img/uploads/palauPilat.jpg",
+      "album": "Jesús davant Pilat",
+      "any": "2023",
+      "titol": "",
+      "descripcio": "",
+      "credit": "Associació El Davallament de Felanitx",
+      "lloc": "Escalinata de Sant Miquel"
+    }
+  ],
+  "multimedia": [
+    {
+      "id": "davallament2026",
+      "ordre": 10,
+      "titol": "El Davallament i l'Enterrament 2026",
+      "youtubeUrl": "https://www.youtube.com/watch?v=rTAfiCXTkx4",
+      "etiqueta": "Retransmissió",
+      "any": "2026",
+      "font": "FelanitxTV",
+      "descripcio": ""
+    },
+    {
+      "id": "cartell2026",
+      "ordre": 11,
+      "titol": "Presentat el cartell del Davallament 2026",
+      "youtubeUrl": "https://www.youtube.com/watch?v=xKkgTkX1QIg",
+      "etiqueta": "Altres",
+      "any": "2026",
+      "font": "FelanitxTV",
+      "descripcio": ""
+    },
+    {
+      "id": "davallament-2025-ib3",
+      "ordre": 1,
+      "titol": "El Davallament de Felanitx 2025 — 50è Aniversari",
+      "youtubeUrl": "https://www.youtube.com/watch?v=paEAKhoOjV4",
+      "etiqueta": "Retransmissió",
+      "any": "2025",
+      "font": "IB3 Televisió",
+      "descripcio": ""
+    },
+    {
+      "id": "bambolines",
+      "ordre": 4,
+      "titol": "El Davallament de Felanitx entre bambolines",
+      "youtubeUrl": "https://www.youtube.com/watch?v=nDQjWWLNa8M",
+      "etiqueta": "Entre bambolines",
+      "any": "2025",
+      "font": "FelanitxTV",
+      "descripcio": ""
+    },
+    {
+      "id": "bandaSonoraMakingOf",
+      "ordre": 12,
+      "titol": "Making of banda sonora original El Davallament de Felanitx",
+      "youtubeUrl": "https://www.youtube.com/watch?v=j9S7G4x4mvg&list=RDj9S7G4x4mvg",
+      "etiqueta": "Entre bambolines",
+      "any": "2025",
+      "font": "Joan Martorell",
+      "descripcio": ""
+    },
+    {
+      "id": "assajos2024",
+      "ordre": 2,
+      "titol": "Assaig del Davallament. Parlam amb els que han fet de Jesús",
+      "youtubeUrl": "https://www.youtube.com/watch?v=c0k5xqtk5UQ",
+      "etiqueta": "Entre bambolines",
+      "any": "2024",
+      "font": "FelanitxTV",
+      "descripcio": ""
+    },
+    {
+      "id": "davallament2024",
+      "ordre": 8,
+      "titol": "El Davallament de Felanitx 2024",
+      "youtubeUrl": "https://www.youtube.com/watch?v=tIhgz4FKmGM&t",
+      "etiqueta": "Retransmissió",
+      "any": "2024",
+      "font": "FelanitxTV",
+      "descripcio": ""
+    },
+    {
+      "id": "assajos2023",
+      "ordre": 3,
+      "titol": "Torna el Davallament. Assistim a un assaig",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9NKn-s2xJ8E",
+      "etiqueta": "Entre bambolines",
+      "any": "2023",
+      "font": "FelanitxTV",
+      "descripcio": ""
+    },
+    {
+      "id": "davallament2023",
+      "ordre": 9,
+      "titol": "El Davallament de Felanitx 2023",
+      "youtubeUrl": "https://www.youtube.com/watch?v=1reXSN1F8xY",
+      "etiqueta": "Retransmissió",
+      "any": "2023",
+      "font": "FelanitxTV",
+      "descripcio": ""
+    },
+    {
+      "id": "davallament19752019",
+      "ordre": 5,
+      "titol": "El Davallament a Felanitx (1975-2019)",
+      "youtubeUrl": "https://www.youtube.com/watch?v=cMpYrSs99ws",
+      "etiqueta": "Retransmissió",
+      "any": "2021",
+      "font": "FelanitxTV",
+      "descripcio": ""
+    },
+    {
+      "id": "davallament2019",
+      "ordre": 7,
+      "titol": "El Davallament de Felanitx 2019",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ZDjGmSXFDtU&t",
+      "etiqueta": "Retransmissió",
+      "any": "2019",
+      "font": "FelanitxTV",
+      "descripcio": ""
+    },
+    {
+      "id": "davallament2016",
+      "ordre": 6,
+      "titol": "El Davallament de Felanitx 2016",
+      "youtubeUrl": "https://www.youtube.com/watch?v=PNqxzCn-Zgg",
+      "etiqueta": "Retransmissió",
+      "any": "2016",
+      "font": "FelanitxTV",
+      "descripcio": ""
+    },
+    {
+      "id": "davallament2013",
+      "ordre": 13,
+      "titol": "El Davallament de Felanitx 2013",
+      "youtubeUrl": "https://www.youtube.com/watch?v=l_72JrVdZgo&t",
+      "etiqueta": "Retransmissió",
+      "any": "2013",
+      "font": "Bernat O. Ricart",
+      "descripcio": ""
+    }
+  ],
+  "estil": {
+    "colorPrimari": "#6F4024",
+    "colorPrimariFosc": "#532F19",
+    "colorSecundari": "#D9C099",
+    "colorCrema": "#F3EBDD",
+    "colorText": "#2A1F18",
+    "fontTitols": "Cormorant Garamond",
+    "fontText": "Source Sans 3",
+    "midaBase": "16px"
+  }
+}

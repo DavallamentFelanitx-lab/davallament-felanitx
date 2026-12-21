@@ -2770,6 +2770,53 @@ h1, h2, h3, h4 {
   font-size: 1.02rem;
 }
 
+.article-body h3,
+.article-body h4 {
+  color: var(--primary);
+  margin: 1.3rem 0 0.5rem;
+}
+
+.article-body ul,
+.article-body ol {
+  margin: 0.4rem 0 1rem 1.35rem;
+  color: var(--text-muted);
+}
+
+.article-body li {
+  margin-bottom: 0.35rem;
+}
+
+.article-body a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.article-body a:hover {
+  color: var(--primary-dark);
+}
+
+.article-body img {
+  max-width: 100%;
+  border-radius: 6px;
+  margin: 1rem 0;
+}
+
+.article-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.4rem 0;
+}
+
+.timeline-body p:last-child,
+.scene-desc p:last-child {
+  margin-bottom: 0;
+}
+
+.scene-desc {
+  margin-bottom: 14px;
+}
+
 .article-gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

@@ -141,6 +141,7 @@
     const manualMap = (I18N && I18N[lang] && I18N[lang].data && I18N[lang].data.news) || {};
     const cache = loadAutoTransCache();
     const pending = DATA.news.filter((n) => {
+      if (n._i18n && n._i18n[lang]) return false;
       if (manualMap[n.id]) return false;
       const cacheKey = `${lang}:${n.id}:${hashNewsContent(n)}`;
       return !cache[cacheKey] && !inFlightTranslations.has(cacheKey);
@@ -294,10 +295,21 @@
     return String(h);
   }
 
+  function applyCmsLocale(item, lang, mapFn) {
+    if (!lang || lang === "ca" || !item || !item._i18n || !item._i18n[lang]) return null;
+    return mapFn(item._i18n[lang], item);
+  }
+
   function getLocalizedHeroSlides() {
     const autoCache = currentLang !== "ca" ? loadAutoTransCache() : null;
     const d = dict().data && dict().data.heroSlides;
     return DATA.heroSlides.map((slide, i) => {
+      const cmsLoc = applyCmsLocale(slide, currentLang, (loc) => ({
+        kicker: loc.etiqueta || slide.kicker,
+        title: loc.titol || slide.title,
+        subtitle: loc.subtitol !== undefined ? loc.subtitol : slide.subtitle
+      }));
+      if (cmsLoc) return { ...slide, ...cmsLoc };
       if (autoCache) {
         const key = `hero:${currentLang}:${hashHeroSlide(slide)}`;
         if (autoCache[key]) return { ...slide, ...autoCache[key] };
@@ -311,6 +323,7 @@
     if (!lang || lang === "ca" || currentPage !== "inici" || !Array.isArray(DATA.heroSlides)) return;
     const cache = loadAutoTransCache();
     const pending = DATA.heroSlides.filter((s) => {
+      if (s._i18n && s._i18n[lang]) return false;
       const key = `hero:${lang}:${hashHeroSlide(s)}`;
       return !cache[key] && !inFlightTranslations.has(key);
     });
@@ -344,7 +357,18 @@
 
   function getLocalizedScenes() {
     const map = dict().data && dict().data.scenes;
-    return DATA.scenes.map((s) => (map && map[s.id] ? { ...s, ...map[s.id] } : s));
+    return DATA.scenes.map((s) => {
+      const cmsLoc = applyCmsLocale(s, currentLang, (loc) => ({
+        title: loc.titol || s.title,
+        location: loc.lloc || s.location,
+        fullDesc: loc.descripcio || s.fullDesc,
+        bodyHtml: loc.bodyHtml !== undefined ? loc.bodyHtml : s.bodyHtml,
+        atmosphere: loc.atmosfera || s.atmosphere,
+        characters: Array.isArray(loc.personatges) && loc.personatges.length ? loc.personatges : s.characters
+      }));
+      if (cmsLoc) return { ...s, ...cmsLoc };
+      return map && map[s.id] ? { ...s, ...map[s.id], bodyHtml: "" } : s;
+    });
   }
 
   function hashRepSection(s) {
@@ -359,9 +383,18 @@
   function getLocalizedRepSections() {
     const autoCache = currentLang !== "ca" ? loadAutoTransCache() : null;
     return (DATA.repSections || []).map((s) => {
+      const cmsLoc = applyCmsLocale(s, currentLang, (loc) => ({
+        eyebrow: loc.etiqueta !== undefined ? loc.etiqueta : s.eyebrow,
+        title: loc.titol || s.title,
+        paragraphs: Array.isArray(loc.paragrefs) && loc.paragrefs.length ? loc.paragrefs : s.paragraphs,
+        bodyHtml: loc.bodyHtml || "",
+        quote: loc.cita !== undefined ? loc.cita : s.quote,
+        quoteCite: loc.autorCita !== undefined ? loc.autorCita : s.quoteCite
+      }));
+      if (cmsLoc) return { ...s, ...cmsLoc };
       if (autoCache) {
         const key = `rep:${currentLang}:${s.id}:${hashRepSection(s)}`;
-        if (autoCache[key]) return { ...s, ...autoCache[key] };
+        if (autoCache[key]) return { ...s, ...autoCache[key], bodyHtml: "" };
       }
       return s;
     });
@@ -371,6 +404,7 @@
     if (!lang || lang === "ca" || currentPage !== "representacio" || !Array.isArray(DATA.repSections)) return;
     const cache = loadAutoTransCache();
     const pending = DATA.repSections.filter((s) => {
+      if (s._i18n && s._i18n[lang]) return false;
       const key = `rep:${lang}:${s.id}:${hashRepSection(s)}`;
       return !cache[key] && !inFlightTranslations.has(key);
     });
@@ -406,7 +440,16 @@
 
   function getLocalizedTimeline() {
     const list = dict().data && dict().data.timeline;
-    return DATA.timeline.map((item, i) => (list && list[i] ? { ...item, ...list[i] } : item));
+    return DATA.timeline.map((item, i) => {
+      const cmsLoc = applyCmsLocale(item, currentLang, (loc) => ({
+        year: loc.any || item.year,
+        title: loc.titol || item.title,
+        text: loc.text || item.text,
+        bodyHtml: loc.bodyHtml || ""
+      }));
+      if (cmsLoc) return { ...item, ...cmsLoc };
+      return list && list[i] ? { ...item, ...list[i], bodyHtml: "" } : item;
+    });
   }
 
   function getLocalizedProtagonists() {
@@ -459,10 +502,22 @@
     return DATA.news
       .map((n) => {
         const baseTs = getNewsTimestamp(n);
-        let override = map && map[n.id] ? map[n.id] : null;
+        const cmsLoc = applyCmsLocale(n, currentLang, (loc) => ({
+          title: loc.titol || n.title,
+          category: loc.categoria !== undefined ? loc.categoria : n.category,
+          date: loc.data || n.date,
+          excerpt: loc.resum || n.excerpt,
+          tags: Array.isArray(loc.etiquetes) && loc.etiquetes.length ? loc.etiquetes : n.tags,
+          body: Array.isArray(loc.cos) && loc.cos.length ? loc.cos : n.body,
+          bodyHtml: loc.bodyHtml || ""
+        }));
+        let override = cmsLoc;
+        if (!override && map && map[n.id]) {
+          override = { ...map[n.id], bodyHtml: "" };
+        }
         if (!override && autoCache) {
           const key = `${currentLang}:${n.id}:${hashNewsContent(n)}`;
-          if (autoCache[key]) override = autoCache[key];
+          if (autoCache[key]) override = { ...autoCache[key], bodyHtml: "" };
         }
         const merged = override ? { ...n, ...override } : { ...n };
         merged._ts = baseTs || getNewsTimestamp(merged);
@@ -474,6 +529,11 @@
   function getLocalizedBoard() {
     const map = dict().data && dict().data.board;
     return (DATA.board || []).map((m) => {
+      const cmsLoc = applyCmsLocale(m, currentLang, (loc) => ({
+        role: loc.carrec || m.role,
+        area: loc.area !== undefined ? loc.area : m.area
+      }));
+      if (cmsLoc) return { ...m, ...cmsLoc };
       if (m._fromYaml) return m;
       return map && map[m.id] ? { ...m, ...map[m.id] } : m;
     });
@@ -499,6 +559,12 @@
   function getLocalizedGallery() {
     const map = dict().data && dict().data.gallery;
     return DATA.gallery.map((g) => {
+      const cmsLoc = applyCmsLocale(g, currentLang, (loc) => ({
+        title: loc.titol || g.title,
+        caption: loc.descripcio || g.caption,
+        location: loc.lloc || g.location
+      }));
+      if (cmsLoc) return { ...g, ...cmsLoc };
       if (g._fromYaml) return g;
       return map && map[g.id] ? { ...g, ...map[g.id] } : g;
     });
@@ -506,7 +572,15 @@
 
   function getLocalizedVideos() {
     const map = dict().data && dict().data.videos;
-    return (DATA.videos || []).map((v) => (map && map[v.id] ? { ...v, ...map[v.id] } : v));
+    return (DATA.videos || []).map((v) => {
+      const cmsLoc = applyCmsLocale(v, currentLang, (loc) => ({
+        title: loc.titol || v.title,
+        tag: loc.etiqueta || v.tag,
+        description: loc.descripcio || v.description
+      }));
+      if (cmsLoc) return { ...v, ...cmsLoc };
+      return map && map[v.id] ? { ...v, ...map[v.id] } : v;
+    });
   }
 
   function extractYouTubeId(input) {
@@ -848,7 +922,7 @@
         </div>
         <h2>${escapeHtml(item.title)}</h2>
         <div class="article-body">
-          ${item.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+          ${item.bodyHtml ? item.bodyHtml : item.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
         </div>
         ${extraPhotosHtml}
         ${
@@ -1276,7 +1350,7 @@
           <article class="timeline-item">
             <span class="timeline-year">${escapeHtml(item.year)}</span>
             <h3>${escapeHtml(item.title)}</h3>
-            <p>${escapeHtml(item.text)}</p>
+            ${item.bodyHtml ? `<div class="article-body timeline-body">${item.bodyHtml}</div>` : `<p>${escapeHtml(item.text)}</p>`}
           </article>`
         )
         .join("");
@@ -1371,7 +1445,7 @@
         <div class="scene-detail-body">
           ${s.location ? `<span class="eyebrow">${escapeHtml(s.location)}</span>` : ""}
           ${s.title ? `<h3>${escapeHtml(s.title)}</h3>` : ""}
-          ${s.fullDesc ? `<p style="color:var(--text-muted);margin-bottom:14px">${escapeHtml(s.fullDesc)}</p>` : ""}
+          ${s.bodyHtml ? `<div class="article-body scene-desc">${s.bodyHtml}</div>` : (s.fullDesc ? `<p style="color:var(--text-muted);margin-bottom:14px">${escapeHtml(s.fullDesc)}</p>` : "")}
           ${s.atmosphere ? `<p style="font-size:0.94rem;color:var(--primary)"><strong>${escapeHtml(ui.atmosphereLabel)}</strong> ${escapeHtml(s.atmosphere)}</p>` : ""}
           ${
             chars.length
@@ -1496,10 +1570,12 @@
   function renderSingleRepSection(s, idx) {
     const ui = dict().ui;
     const isCream = idx % 2 === 1;
-    const paragraphsHtml = (s.paragraphs || [])
-      .filter(Boolean)
-      .map((p) => `<p>${escapeHtml(p)}</p>`)
-      .join("");
+    const paragraphsHtml = s.bodyHtml
+      ? s.bodyHtml
+      : (s.paragraphs || [])
+          .filter(Boolean)
+          .map((p) => `<p>${escapeHtml(p)}</p>`)
+          .join("");
     const quoteHtml = s.quote
       ? `<blockquote class="quote-box">
           <p>${escapeHtml(s.quote)}</p>
@@ -2610,7 +2686,9 @@
       title: raw.titol || raw.title || "Sense títol",
       excerpt: raw.resum || raw.excerpt || "",
       tags,
-      body
+      body,
+      bodyHtml: raw.bodyHtml || "",
+      _i18n: raw.i18n || null
     };
   }
 
@@ -2620,7 +2698,8 @@
       role: raw.carrec || raw.role || "",
       name: raw.nom || raw.name || "",
       area: raw.area || raw.tasca || "",
-      _fromYaml: true
+      _fromYaml: true,
+      _i18n: raw.i18n || null
     };
   }
 
@@ -2652,7 +2731,8 @@
       credit: raw.credit || "",
       src: normalizeAssetPath(raw.imatge || raw.src, "img/hero/hero1.jpg"),
       caption: raw.descripcio || raw.caption || "",
-      _fromYaml: true
+      _fromYaml: true,
+      _i18n: raw.i18n || null
     };
   }
 
@@ -2660,7 +2740,9 @@
     return {
       year: String(raw.any !== undefined ? raw.any : raw.year || ""),
       title: raw.titol || raw.title || "",
-      text: raw.text || raw.descripcio || ""
+      text: raw.text || raw.descripcio || "",
+      bodyHtml: raw.bodyHtml || "",
+      _i18n: raw.i18n || null
     };
   }
 
@@ -2673,7 +2755,8 @@
       source: raw.font || raw.source || "",
       youtubeUrl: raw.youtubeUrl || raw.url || "",
       youtubeId: raw.youtubeId || "",
-      description: raw.descripcio || raw.description || ""
+      description: raw.descripcio || raw.description || "",
+      _i18n: raw.i18n || null
     };
   }
 
@@ -2694,8 +2777,10 @@
       characters: chars,
       atmosphere: raw.atmosfera || raw.atmosphere || "",
       fullDesc: raw.descripcio || raw.fullDesc || raw.shortDesc || "",
+      bodyHtml: raw.bodyHtml || "",
       audioUrl: raw.audioUrl || "",
-      galleryAlbum: raw.albumGaleria || raw.galleryAlbum || ""
+      galleryAlbum: raw.albumGaleria || raw.galleryAlbum || "",
+      _i18n: raw.i18n || null
     };
   }
 
@@ -2712,11 +2797,13 @@
       title: raw.titol || raw.title || "",
       image: normalizeAssetPath(raw.imatge || raw.image, ""),
       paragraphs,
+      bodyHtml: raw.bodyHtml || "",
       quote: raw.cita || raw.quote || "",
       quoteCite: raw.autorCita || raw.quoteCite || "",
       spotifyUrl: raw.spotifyUrl || "",
       youtubeUrl: raw.youtubeUrl || "",
-      audioUrl: raw.audioUrl || ""
+      audioUrl: raw.audioUrl || "",
+      _i18n: raw.i18n || null
     };
   }
 
@@ -2726,12 +2813,39 @@
       kicker: raw.etiqueta || raw.kicker || "",
       title: raw.titol || raw.title || "",
       subtitle: raw.subtitol || raw.subtitle || "",
-      _fromYaml: true
+      _fromYaml: true,
+      _i18n: raw.i18n || null
     };
   }
 
   async function loadExternalYaml(page) {
-    if (!window.SimpleYAML || window.location.protocol === "file:") return;
+    if (window.location.protocol === "file:") return;
+
+    // 1. Carrega preferent des de data/cms.json (compilat de les col·leccions de Sveltia CMS)
+    try {
+      const res = await fetch("data/cms.json", { cache: "no-store" });
+      if (res.ok) {
+        const cms = await res.json();
+        if (cms && typeof cms === "object") {
+          if (Array.isArray(cms.hero) && cms.hero.length) DATA.heroSlides = cms.hero.map(normalizeHeroSlideItem);
+          if (Array.isArray(cms.representacio) && cms.representacio.length) DATA.repSections = cms.representacio.map(normalizeRepSectionItem);
+          if (Array.isArray(cms.escenes) && cms.escenes.length) DATA.scenes = cms.escenes.map(normalizeSceneItem);
+          if (Array.isArray(cms.cronologia) && cms.cronologia.length) DATA.timeline = cms.cronologia.map(normalizeTimelineItem);
+          if (Array.isArray(cms.noticies) && cms.noticies.length) DATA.news = cms.noticies.map(normalizeNewsItem);
+          if (Array.isArray(cms.junta) && cms.junta.length) DATA.board = cms.junta.map(normalizeBoardItem);
+          if (Array.isArray(cms.galeria) && cms.galeria.length) DATA.gallery = cms.galeria.map(normalizeGalleryItem);
+          if (Array.isArray(cms.multimedia) && cms.multimedia.length) DATA.videos = cms.multimedia.map(normalizeVideoItem);
+          if (cms.estil && Object.keys(cms.estil).length) {
+            applyThemeConfig(cms.estil);
+            try { localStorage.setItem(STORAGE_KEY_THEME, JSON.stringify(cms.estil)); } catch (_) {}
+          }
+          return;
+        }
+      }
+    } catch (_) {}
+
+    // 2. Fallback als fitxers YAML antics si cms.json no estigués disponible
+    if (!window.SimpleYAML) return;
     const tasks = [];
 
     if (page === "inici") {

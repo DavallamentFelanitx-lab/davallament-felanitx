@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Previsualització en directe de Sveltia CMS — El Davallament de Felanitx
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+:root {
+  --dav-primary: #6F4024;
+  --dav-primary-dark: #532F19;
+  --dav-secondary: #D9C099;
+  --dav-cream: #F3EBDD;
+  --dav-cream-soft: #FAF7F2;
+  --dav-text: #2A1F18;
+  --dav-muted: #5C4E44;
+  --dav-border: #E5DCD0;
+}
+
+html, body {
+  background: #ffffff;
+  color: var(--dav-text);
+  font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  margin: 0;
+  padding: 24px 32px 48px;
+  -webkit-font-smoothing: antialiased;
+}
+
+section {
+  margin-bottom: 1.35rem;
+}
+
+/* Etiquetes dels camps dins la previsualització de Sveltia */
+section > h4,
+h4 {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #8A6A4B;
+  margin: 0 0 0.35rem;
+}
+
+/* Títol principal de l'entrada */
+section[data-key-path="titol"] p,
+h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.15rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--dav-primary);
+  margin: 0.2rem 0 0.75rem;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--dav-primary);
+  margin: 1.5rem 0 0.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--dav-secondary);
+}
+
+h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--dav-primary);
+  margin: 1.25rem 0 0.5rem;
+}
+
+p {
+  margin: 0 0 0.9rem;
+  color: var(--dav-text);
+}
+
+strong, b {
+  font-weight: 700;
+  color: #1f1611;
+}
+
+a {
+  color: var(--dav-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--dav-primary-dark);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  max-height: 380px;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--dav-border);
+  box-shadow: 0 6px 20px rgba(42, 31, 24, 0.08);
+  margin: 0.5rem 0 1rem;
+  object-fit: cover;
+}
+
+blockquote {
+  margin: 1.2rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--dav-cream-soft);
+  border-left: 3px solid var(--dav-secondary);
+  border-radius: 0 6px 6px 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.18rem;
+  font-style: italic;
+  color: var(--dav-primary);
+}
+
+ul, ol {
+  padding-left: 1.4rem;
+  margin: 0.5rem 0 1rem;
+}
+
+li {
+  margin-bottom: 0.3rem;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--dav-border);
+  margin: 1.4rem 0;
+}
+
+code {
+  background: var(--dav-cream-soft);
+  border: 1px solid var(--dav-border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.88em;
+}
+
+/* Destacat per al resum */
+section[data-key-path="resum"] p {
+  font-size: 1.04rem;
+  color: var(--dav-muted);
+  background: var(--dav-cream-soft);
+  border-left: 3px solid var(--dav-secondary);
+  padding: 0.75rem 1rem;
+  border-radius: 0 6px 6px 0;
+}
+
+/* Amaga camps tècnics interns de la previsualització visual */
+section[data-key-path="id"],
+section[data-key-path="ordre"] {
+  display: none;
+}
