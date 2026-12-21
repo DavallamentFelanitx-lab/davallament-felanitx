@@ -197,9 +197,7 @@
       href: "representacio.html",
       key: "representacio",
       children: [
-        { href: "representacio.html#text", key: "repText" },
-        { href: "representacio.html#banda-sonora", key: "repBandaSonora" },
-        { href: "representacio.html#vestuari", key: "repVestuari" },
+        { href: "representacio.html", key: "repTextBandaVestuari" },
         { href: "escenes.html", key: "repEscenes" }
       ]
     },
