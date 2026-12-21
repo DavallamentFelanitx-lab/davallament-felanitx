@@ -35,7 +35,10 @@
     if (!cfg || typeof cfg !== "object") return;
     const keys = ["historia", "representacio", "escenes", "entitat", "noticies", "galeria", "multimedia"];
     keys.forEach((k) => {
-      if (cfg[k] !== undefined) sectionVisibility[k] = Boolean(cfg[k]);
+      if (cfg[k] !== undefined && cfg[k] !== null && cfg[k] !== "") {
+        const val = cfg[k];
+        sectionVisibility[k] = val !== false && String(val).trim().toLowerCase() !== "false";
+      }
     });
   }
 
@@ -43,6 +46,17 @@
     try {
       const cached = JSON.parse(localStorage.getItem(STORAGE_KEY_SECTIONS) || "null");
       if (cached) applySectionVisibilityConfig(cached);
+    } catch (_) {}
+  }
+
+  async function loadSectionVisibilityDirect() {
+    if (!window.SimpleYAML || !window.SimpleYAML.fetchYamlObject || window.location.protocol === "file:") return;
+    try {
+      const cfg = await window.SimpleYAML.fetchYamlObject("data/seccions.yaml?t=" + Date.now());
+      if (cfg && Object.keys(cfg).length) {
+        applySectionVisibilityConfig(cfg);
+        try { localStorage.setItem(STORAGE_KEY_SECTIONS, JSON.stringify(sectionVisibility)); } catch (_) {}
+      }
     } catch (_) {}
   }
 
@@ -2968,7 +2982,7 @@
 
     // 1. Carrega preferent des de data/cms.json (compilat de les col·leccions de Sveltia CMS)
     try {
-      const res = await fetch("data/cms.json", { cache: "no-store" });
+      const res = await fetch("data/cms.json?t=" + Date.now(), { cache: "no-store" });
       if (res.ok) {
         const cms = await res.json();
         if (cms && typeof cms === "object") {
@@ -3184,6 +3198,7 @@
     applyStaticTranslations();
     rewriteStaticLinks();
     await loadExternalYaml(currentPage);
+    await loadSectionVisibilityDirect();
     if (!isSectionVisible(currentPage)) {
       window.location.replace(formatHref("index.html"));
       return;
