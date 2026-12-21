@@ -1,17 +1,17 @@
 ---
-id: "edicio-2026-escalinata"
-titol: "El Davallament de Felanitx torna a emocionar els fidels en la seva 51a edició"
-dataIso: "2026-04-03"
-data: "3 d'abril de 2026"
-categoria: ""
-destacada: false
-imatge: "/img/noticies/davallament-2026-ultimahora.jpg"
-cartell: ""
-imatge3: ""
-resum: "Enguany s'ha celebrat la 51a edició de la representació al majestuós escenari davant l'església parroquial de Sant Miquel, amb rècord de 160 actors d'entre 3 i gairebé 80 anys."
-font: "Ultima Hora · Gori Vicens"
-fontUrl: "https://www.ultimahora.es/noticias/local/2026/04/03/2602649/davallament-felanitx-vuelve-emocionar-fieles.html"
+titol: El Davallament de Felanitx torna a emocionar els fidels en la seva 51a edició
+dataIso: 2026-04-03
+data: 3 d'abril de 2026
+categoria: ''
+destacada: true
+imatge: /img/noticies/davallament-2026-ultimahora.jpg
+cartell: ''
+imatge3: ''
+resum: Enguany s'ha celebrat la 51a edició de la representació al majestuós escenari davant l'església parroquial de Sant Miquel, amb rècord de 160 actors d'entre 3 i gairebé 80 anys.
+font: Ultima Hora · Gori Vicens
+fontUrl: https://www.ultimahora.es/noticias/local/2026/04/03/2602649/davallament-felanitx-vuelve-emocionar-fieles.html
 etiquetes: []
+id: edicio-2026-escalinata
 ---
 
 Després de l'especial Davallament de l'any passat per commemorar el 50è aniversari amb diversos escenaris diferents, enguany la representació ha tornat al seu marc habitual, l'escenari incomparable que formen l'escalinata i el replà de l'església parroquial de Sant Miquel de Felanitx. La passió i l'emotivitat de l'escenificació, que ens traslladen a les darreres hores de vida i a la crucifixió de Jesús, varen tornar a sorprendre els centenars d'espectadors que varen seguir l'acte.
