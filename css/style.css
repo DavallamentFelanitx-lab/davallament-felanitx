@@ -2175,8 +2175,13 @@ h1, h2, h3, h4 {
    ========================================================================== */
 .visual-portals {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(var(--portal-cols, 3), 1fr);
   gap: 24px;
+}
+
+.visual-portal[hidden],
+section[hidden] {
+  display: none !important;
 }
 
 .visual-portal {
@@ -3200,7 +3205,7 @@ h1, h2, h3, h4 {
 
 .footer-sitemap {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--footer-cols, 5), minmax(0, 1fr));
   justify-items: center;
   gap: 18px;
   padding-bottom: 1.5rem;

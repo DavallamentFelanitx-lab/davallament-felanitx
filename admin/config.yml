@@ -319,14 +319,27 @@ collections:
       - { name: "subtitol", label: "Subtítol descriptiu (opcional)", widget: "text", required: false, i18n: true }
 
   # --------------------------------------------------------------------------
-  # 9. APARENÇA I ESTIL
+  # 9. CONFIGURACIÓ I APARENÇA
   # --------------------------------------------------------------------------
   - name: "aparenca"
-    label: "Aparença i Estil"
-    icon: "palette"
+    label: "Configuració i Aparença"
+    icon: "tune"
     editor:
       preview: false
     files:
+      - name: "seccions"
+        label: "Visibilitat de seccions"
+        file: "data/seccions.yaml"
+        description: "Activa o oculta seccions senceres del web (menú, footer, targetes de portada i accés directe)."
+        fields:
+          - { name: "historia", label: "Mostrar «Història»", widget: "boolean", default: true }
+          - { name: "representacio", label: "Mostrar «El text, la banda sonora i el vestuari»", widget: "boolean", default: true }
+          - { name: "escenes", label: "Mostrar «Les escenes»", widget: "boolean", default: true }
+          - { name: "entitat", label: "Mostrar «Entitat»", widget: "boolean", default: true }
+          - { name: "noticies", label: "Mostrar «Notícies»", widget: "boolean", default: true }
+          - { name: "galeria", label: "Mostrar «Galeria · Fotografies»", widget: "boolean", default: true }
+          - { name: "multimedia", label: "Mostrar «Galeria · Multimèdia (Vídeos)»", widget: "boolean", default: true }
+
       - name: "estil"
         label: "Colors i tipografies"
         file: "data/estil.yaml"

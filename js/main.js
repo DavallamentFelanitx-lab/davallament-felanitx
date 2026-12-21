@@ -14,6 +14,66 @@
   };
   const STORAGE_KEY_LANG = "davallament_felanitx_lang_v1";
   const STORAGE_KEY_AUTOTRANS = "davallament_autotrans_news_v3";
+  const STORAGE_KEY_THEME = "davallament_theme_v1";
+  const STORAGE_KEY_SECTIONS = "davallament_sections_v1";
+  let sectionVisibility = {
+    historia: true,
+    representacio: true,
+    escenes: true,
+    entitat: true,
+    noticies: true,
+    galeria: true,
+    multimedia: true
+  };
+
+  function isSectionVisible(key) {
+    if (!key || key === "inici") return true;
+    return sectionVisibility[key] !== false;
+  }
+
+  function applySectionVisibilityConfig(cfg) {
+    if (!cfg || typeof cfg !== "object") return;
+    const keys = ["historia", "representacio", "escenes", "entitat", "noticies", "galeria", "multimedia"];
+    keys.forEach((k) => {
+      if (cfg[k] !== undefined) sectionVisibility[k] = Boolean(cfg[k]);
+    });
+  }
+
+  function loadCachedSectionVisibility() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(STORAGE_KEY_SECTIONS) || "null");
+      if (cached) applySectionVisibilityConfig(cached);
+    } catch (_) {}
+  }
+
+  function updateVisiblePageBlocks() {
+    if (currentPage !== "inici") return;
+    const portalGrid = document.querySelector(".visual-portals");
+    if (portalGrid) {
+      let visibleCount = 0;
+      portalGrid.querySelectorAll("[data-section-key]").forEach((card) => {
+        const key = card.dataset.sectionKey;
+        const visible =
+          key === "representacio"
+            ? isSectionVisible("representacio") || isSectionVisible("escenes")
+            : isSectionVisible(key);
+        card.hidden = !visible;
+        if (visible) {
+          visibleCount++;
+          if (key === "representacio" && !isSectionVisible("representacio") && isSectionVisible("escenes")) {
+            card.setAttribute("href", formatHref("escenes.html"));
+          } else if (key === "representacio") {
+            card.setAttribute("href", formatHref("representacio.html"));
+          }
+        }
+      });
+      const portalSection = portalGrid.closest("section");
+      if (portalSection) portalSection.hidden = visibleCount === 0;
+      if (visibleCount > 0) portalGrid.style.setProperty("--portal-cols", String(visibleCount));
+    }
+    const homeNewsSec = document.querySelector('section[data-section-key="noticies"]');
+    if (homeNewsSec) homeNewsSec.hidden = !isSectionVisible("noticies");
+  }
   const NEWS_PER_PAGE = 6;
   const GALLERY_PER_PAGE = 12;
   const VIDEOS_PER_PAGE = 6;
@@ -223,6 +283,33 @@
       ]
     }
   ];
+
+  function getVisibleNavLinks() {
+    return NAV_LINKS.reduce((acc, item) => {
+      if (item.key === "inici") {
+        acc.push(item);
+        return acc;
+      }
+      if (item.key === "representacio") {
+        const children = (item.children || []).filter((sub) =>
+          sub.href.startsWith("escenes") ? isSectionVisible("escenes") : isSectionVisible("representacio")
+        );
+        if (children.length) acc.push({ ...item, children });
+        return acc;
+      }
+      if (item.key === "galeria") {
+        const children = (item.children || []).filter((sub) =>
+          sub.href.startsWith("multimedia") ? isSectionVisible("multimedia") : isSectionVisible("galeria")
+        );
+        if (children.length) acc.push({ ...item, children });
+        return acc;
+      }
+      if (isSectionVisible(item.key)) {
+        acc.push(item);
+      }
+      return acc;
+    }, []);
+  }
 
   let currentPage = "inici";
   let currentLang = "ca";
@@ -652,6 +739,7 @@
 
   function renderLayout() {
     const d = dict();
+    const visibleNavLinks = getVisibleNavLinks();
 
     const headerHost = document.getElementById("site-header-host");
     if (headerHost) {
@@ -681,7 +769,7 @@
             </button>
 
             <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-              ${NAV_LINKS.filter((item) => !item.footerOnly).map((item) => {
+              ${visibleNavLinks.filter((item) => !item.footerOnly).map((item) => {
                 const isActive =
                   item.key === currentPage ||
                   (item.key === "galeria" && currentPage === "multimedia") ||
@@ -821,7 +909,7 @@
 
     const footerHost = document.getElementById("site-footer-host");
     if (footerHost) {
-      const footerCols = NAV_LINKS.filter((item) => item.key !== "inici");
+      const footerCols = visibleNavLinks.filter((item) => item.key !== "inici");
       footerHost.innerHTML = `
         <footer class="site-footer">
           <div class="container">
@@ -851,7 +939,7 @@
               </div>
             </div>
 
-            <nav class="footer-sitemap" aria-label="Mapa del web">
+            <nav class="footer-sitemap" aria-label="Mapa del web" style="--footer-cols:${Math.max(1, footerCols.length)}">
               ${footerCols
                 .map((col) => {
                   const children = Array.isArray(col.children) ? col.children : [];
@@ -1301,9 +1389,9 @@
             <span class="hero-kicker" id="hero-kicker">${escapeHtml(slidesData[0].kicker)}</span>
             <h1 class="hero-slide-title" id="hero-title">${escapeHtml(slidesData[0].title)}</h1>
             <p class="hero-slide-sub" id="hero-sub">${escapeHtml(slidesData[0].subtitle)}</p>
-            <div class="hero-actions">
+            ${isSectionVisible("galeria") ? `<div class="hero-actions">
               <a href="${formatHref("galeria.html")}" class="btn btn--sand">${escapeHtml(ui.viewGallery)}</a>
-            </div>
+            </div>` : ""}
           </div>
         </div>
         <button type="button" class="carousel-btn prev" id="hero-prev" aria-label="Previous">❮</button>
@@ -1512,9 +1600,9 @@
               : ""
           }
           ${sceneAudioHtml}
-          <div class="scene-footer">
+          ${isSectionVisible("galeria") ? `<div class="scene-footer">
             <a href="${formatHref("galeria.html")}${s.galleryAlbum || s.title ? `?album=${encodeURIComponent(s.galleryAlbum || s.title)}` : ""}#fotografies" class="btn btn--outline btn--sm">${escapeHtml(ui.moreInGallery || "Veure més imatges a la Galeria →")}</a>
-          </div>
+          </div>` : ""}
         </div>
       `;
 
@@ -2896,6 +2984,10 @@
             applyThemeConfig(cms.estil);
             try { localStorage.setItem(STORAGE_KEY_THEME, JSON.stringify(cms.estil)); } catch (_) {}
           }
+          if (cms.seccions && typeof cms.seccions === "object") {
+            applySectionVisibilityConfig(cms.seccions);
+            try { localStorage.setItem(STORAGE_KEY_SECTIONS, JSON.stringify(cms.seccions)); } catch (_) {}
+          }
           return;
         }
       }
@@ -3061,7 +3153,6 @@
   }
 
   function loadThemeConfig() {
-    const STORAGE_KEY_THEME = "davallament_theme_v1";
     try {
       const cached = JSON.parse(localStorage.getItem(STORAGE_KEY_THEME) || "null");
       if (cached) applyThemeConfig(cached);
@@ -3086,11 +3177,20 @@
     currentLang = getStoredLang();
 
     loadThemeConfig();
+    loadCachedSectionVisibility();
     cleanCurrentAddressBar();
     renderLayout();
+    updateVisiblePageBlocks();
     applyStaticTranslations();
     rewriteStaticLinks();
     await loadExternalYaml(currentPage);
+    if (!isSectionVisible(currentPage)) {
+      window.location.replace(formatHref("index.html"));
+      return;
+    }
+    renderLayout();
+    updateVisiblePageBlocks();
+    applyStaticTranslations();
     renderCurrentPage(true);
     rewriteStaticLinks();
     ensureAutoTranslatedHero(currentLang);

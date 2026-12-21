@@ -1,0 +1,12 @@
+# ============================================================================
+# VISIBILITAT DE SECCIONS — Associació El Davallament de Felanitx
+# ============================================================================
+# Activa (true) o oculta (false) qualsevol secció del web des de Sveltia CMS (/admin/).
+
+historia: true
+representacio: true
+escenes: true
+entitat: true
+noticies: true
+galeria: true
+multimedia: true

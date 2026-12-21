@@ -468,7 +468,7 @@
       "categoria": "",
       "data": "3 d'abril de 2026",
       "dataIso": "2026-04-03",
-      "destacada": false,
+      "destacada": true,
       "imatge": "img/noticies/davallament-2026-ultimahora.jpg",
       "cartell": "",
       "imatge3": "",
@@ -982,5 +982,14 @@
     "fontTitols": "Cormorant Garamond",
     "fontText": "Source Sans 3",
     "midaBase": "16px"
+  },
+  "seccions": {
+    "historia": true,
+    "representacio": true,
+    "escenes": true,
+    "entitat": true,
+    "noticies": true,
+    "galeria": true,
+    "multimedia": true
   }
 }

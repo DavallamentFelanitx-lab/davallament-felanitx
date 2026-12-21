@@ -863,6 +863,26 @@ def build_estil() -> dict[str, Any]:
     return parse_yaml_mapping(estil_path.read_text(encoding="utf-8"))
 
 
+def build_seccions() -> dict[str, bool]:
+    defaults = {
+        "historia": True,
+        "representacio": True,
+        "escenes": True,
+        "entitat": True,
+        "noticies": True,
+        "galeria": True,
+        "multimedia": True,
+    }
+    seccions_path = DATA_DIR / "seccions.yaml"
+    if not seccions_path.exists():
+        return defaults
+    parsed = parse_yaml_mapping(seccions_path.read_text(encoding="utf-8"))
+    for k in defaults:
+        if k in parsed:
+            defaults[k] = bool(parsed[k])
+    return defaults
+
+
 def main() -> None:
     bundle = {
         "hero": build_hero(),
@@ -874,6 +894,7 @@ def main() -> None:
         "galeria": build_galeria(),
         "multimedia": build_multimedia(),
         "estil": build_estil(),
+        "seccions": build_seccions(),
     }
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
