@@ -190,6 +190,7 @@
     {
       href: "representacio.html",
       key: "representacio",
+      dropdownOnly: true,
       children: [
         { href: "representacio.html", key: "repTextBandaVestuari" },
         { href: "escenes.html", key: "repEscenes" }
@@ -215,6 +216,7 @@
     {
       href: "galeria.html",
       key: "galeria",
+      dropdownOnly: true,
       children: [
         { href: "galeria.html", key: "galFotos" },
         { href: "multimedia.html", key: "galMultimedia" }
@@ -646,6 +648,7 @@
      Shared Header & Footer (amb el logo oficial img/logo/logo.png)
      ------------------------------------------------------------------------ */
   let scrollListenerBound = false;
+  let dropdownOutsideBound = false;
 
   function renderLayout() {
     const d = dict();
@@ -699,11 +702,16 @@
                       </div>
                     </div>`
                   : "";
+                const topControl = item.dropdownOnly
+                  ? `<button type="button" data-nav-key="${item.key}" class="nav-trigger${isActive ? " active" : ""}" aria-haspopup="true" aria-expanded="false">
+                      ${escapeHtml(d.nav[item.key])}${chevron}
+                    </button>`
+                  : `<a href="${formatHref(item.href)}" data-nav-key="${item.key}" class="${isActive ? "active" : ""}" ${isActive ? 'aria-current="page"' : ""}>
+                      ${escapeHtml(d.nav[item.key])}${chevron}
+                    </a>`;
                 return `
                   <div class="nav-item${hasChildren ? " nav-item--has-sub" : ""}">
-                    <a href="${formatHref(item.href)}" data-nav-key="${item.key}" class="${isActive ? "active" : ""}" ${isActive ? 'aria-current="page"' : ""}>
-                      ${escapeHtml(d.nav[item.key])}${chevron}
-                    </a>
+                    ${topControl}
                     ${subMenu}
                   </div>`;
               }).join("")}
@@ -756,6 +764,52 @@
             nav.classList.remove("open");
             toggle.setAttribute("aria-expanded", "false");
             document.body.classList.remove("menu-open");
+            nav.querySelectorAll(".nav-item.open").forEach((el) => {
+              el.classList.remove("open");
+              const trig = el.querySelector(".nav-trigger");
+              if (trig) trig.setAttribute("aria-expanded", "false");
+            });
+          });
+        });
+        nav.querySelectorAll(".nav-trigger").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const parent = btn.closest(".nav-item");
+            if (!parent) return;
+            const willOpen = !parent.classList.contains("open");
+            nav.querySelectorAll(".nav-item.open").forEach((el) => {
+              el.classList.remove("open");
+              const trig = el.querySelector(".nav-trigger");
+              if (trig) trig.setAttribute("aria-expanded", "false");
+            });
+            if (willOpen) {
+              parent.classList.add("open");
+              btn.setAttribute("aria-expanded", "true");
+            }
+          });
+        });
+      }
+
+      if (!dropdownOutsideBound) {
+        dropdownOutsideBound = true;
+        document.addEventListener("click", (e) => {
+          const curNav = document.getElementById("main-nav");
+          if (!curNav || curNav.contains(e.target)) return;
+          curNav.querySelectorAll(".nav-item.open").forEach((el) => {
+            el.classList.remove("open");
+            const trig = el.querySelector(".nav-trigger");
+            if (trig) trig.setAttribute("aria-expanded", "false");
+          });
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape") return;
+          const curNav = document.getElementById("main-nav");
+          if (!curNav) return;
+          curNav.querySelectorAll(".nav-item.open").forEach((el) => {
+            el.classList.remove("open");
+            const trig = el.querySelector(".nav-trigger");
+            if (trig) trig.setAttribute("aria-expanded", "false");
           });
         });
       }
@@ -801,9 +855,12 @@
               ${footerCols
                 .map((col) => {
                   const children = Array.isArray(col.children) ? col.children : [];
+                  const colHeading = col.dropdownOnly
+                    ? `<span class="footer-col-title footer-col-title--static">${escapeHtml(d.nav[col.key])}</span>`
+                    : `<a href="${formatHref(col.href)}" class="footer-col-title">${escapeHtml(d.nav[col.key])}</a>`;
                   return `
                     <div class="footer-col">
-                      <a href="${formatHref(col.href)}" class="footer-col-title">${escapeHtml(d.nav[col.key])}</a>
+                      ${colHeading}
                       ${children.length ? `<ul class="footer-sublinks">
                         ${children
                           .map(

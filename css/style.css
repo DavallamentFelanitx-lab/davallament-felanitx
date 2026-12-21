@@ -211,7 +211,8 @@ div[id] {
 }
 
 .main-nav > a,
-.nav-item > a {
+.nav-item > a,
+.nav-item > .nav-trigger {
   color: var(--text);
   text-transform: uppercase;
   font-size: 0.9rem;
@@ -222,6 +223,9 @@ div[id] {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
   transition: color 0.25s ease, font-size 0.3s ease;
 }
 
@@ -233,13 +237,15 @@ div[id] {
 }
 
 .nav-item:hover .nav-chevron,
-.nav-item:focus-within .nav-chevron {
+.nav-item:focus-within .nav-chevron,
+.nav-item.open .nav-chevron {
   transform: rotate(180deg);
   opacity: 1;
 }
 
 .main-nav > a::after,
-.nav-item > a::after {
+.nav-item > a::after,
+.nav-item > .nav-trigger::after {
   content: "";
   position: absolute;
   left: 0;
@@ -253,14 +259,20 @@ div[id] {
 .main-nav > a:hover,
 .main-nav > a.active,
 .nav-item > a:hover,
-.nav-item > a.active {
+.nav-item > a.active,
+.nav-item > .nav-trigger:hover,
+.nav-item > .nav-trigger.active,
+.nav-item.open > .nav-trigger {
   color: var(--primary);
 }
 
 .main-nav > a:hover::after,
 .main-nav > a.active::after,
 .nav-item > a:hover::after,
-.nav-item > a.active::after {
+.nav-item > a.active::after,
+.nav-item > .nav-trigger:hover::after,
+.nav-item > .nav-trigger.active::after,
+.nav-item.open > .nav-trigger::after {
   width: 100%;
 }
 
@@ -280,7 +292,8 @@ div[id] {
 }
 
 .nav-item:hover .nav-dropdown,
-.nav-item:focus-within .nav-dropdown {
+.nav-item:focus-within .nav-dropdown,
+.nav-item.open .nav-dropdown {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -339,7 +352,8 @@ div[id] {
 }
 
 .site-header.scrolled .main-nav > a,
-.site-header.scrolled .nav-item > a {
+.site-header.scrolled .nav-item > a,
+.site-header.scrolled .nav-item > .nav-trigger {
   font-size: 0.82rem;
 }
 
@@ -3211,6 +3225,14 @@ h1, h2, h3, h4 {
   color: #ffffff;
 }
 
+.footer-col-title--static {
+  cursor: default;
+}
+
+.footer-col-title--static:hover {
+  color: var(--secondary);
+}
+
 .footer-sublinks {
   list-style: none;
   display: flex;
@@ -3307,7 +3329,8 @@ h1, h2, h3, h4 {
     flex-direction: column;
     align-items: flex-start;
   }
-  .nav-item > a {
+  .nav-item > a,
+  .nav-item > .nav-trigger {
     padding: 6px 0;
   }
   .nav-chevron { display: none; }
