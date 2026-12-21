@@ -25,7 +25,7 @@ i18n:
   locales: [ca, es, en]
   default_locale: ca
   initial_locales: [ca]
-  omit_default_locale_from_filename: true
+  omit_default_locale_from_file_path: true
 
 media_folder: "img/uploads"
 public_folder: "/img/uploads"
