@@ -1260,6 +1260,26 @@ h1, h2, h3, h4 {
   color: var(--text-muted);
 }
 
+/* Espaiat simètric entre la capçalera, la barra de cerca/filtres i el contingut */
+body[data-page="noticies"] .page-banner + .section,
+body[data-page="galeria"] .page-banner + .section,
+body[data-page="multimedia"] .page-banner + .section {
+  padding-top: 3rem;
+}
+
+body[data-page="noticies"] .toolbar,
+body[data-page="galeria"] .toolbar,
+body[data-page="multimedia"] .toolbar {
+  margin-bottom: 12px;
+}
+
+body[data-page="noticies"] .results-bar,
+body[data-page="galeria"] .results-bar,
+body[data-page="multimedia"] .results-bar {
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
 .pagination {
   display: flex;
   flex-wrap: wrap;
