@@ -913,7 +913,7 @@
           <div class="container">
             <div class="footer-top-bar">
               <a href="${formatHref("index.html")}" class="footer-brand" aria-label="${escapeHtml(d.footer.title)}">
-                <img src="img/logo/logo-blanc.png" alt="Logo El Davallament de Felanitx" class="footer-logo">
+                <img src="img/logo/logo-blanc-footer.png?v=93" srcset="img/logo/logo-blanc-footer.png?v=93 2x, img/logo/logo-blanc.png?v=93 3x" width="66" height="92" alt="Logo El Davallament de Felanitx" class="footer-logo">
               </a>
               <div class="footer-social" aria-label="Xarxes socials">
                 <a href="${SOCIAL_LINKS.instagram}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram @davallament_felanitx" title="Instagram · @davallament_felanitx">

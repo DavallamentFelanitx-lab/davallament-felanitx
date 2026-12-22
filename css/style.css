@@ -3182,15 +3182,15 @@ section[hidden] {
 }
 
 .footer-logo {
-  height: 78px;
+  height: 92px;
   width: auto;
   display: block;
-  opacity: 0.96;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  opacity: 1;
+  image-rendering: -webkit-optimize-contrast;
+  transition: transform 0.2s ease;
 }
 
 .footer-brand:hover .footer-logo {
-  opacity: 1;
   transform: scale(1.03);
 }
 
@@ -3434,5 +3434,5 @@ section[hidden] {
   .featured-news-body, .modal-content, .form-card { padding: 24px; }
   .lightbox-stage { padding: 12px 0; }
   .footer-sitemap { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: start; gap: 22px 28px; }
-  .footer-logo { height: 70px; }
+  .footer-logo { height: 82px; }
 }
