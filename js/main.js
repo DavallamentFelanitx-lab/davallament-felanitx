@@ -758,7 +758,7 @@
 
           <div class="main-header">
             <a href="${formatHref("index.html")}" class="brand" aria-label="El Davallament de Felanitx">
-              <img src="img/logo/logo.png?v=77" alt="Logo El Davallament de Felanitx">
+              <img src="img/logo/logo-header.png?v=94" srcset="img/logo/logo-header.png?v=94 2x, img/logo/logo.png?v=94 3x" width="54" height="74" alt="Logo El Davallament de Felanitx">
             </a>
 
             <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
