@@ -270,15 +270,7 @@
         { href: "escenes.html", key: "repEscenes" }
       ]
     },
-    {
-      href: "entitat.html",
-      key: "entitat",
-      children: [
-        { href: "entitat.html#qui-som", key: "entQuiSom" },
-        { href: "entitat.html#junta", key: "entJunta" }
-        // { href: "entitat.html#convocatories", key: "entConvocatories" }
-      ]
-    },
+    { href: "entitat.html", key: "entitat" },
     { href: "noticies.html", key: "noticies" },
     {
       href: "galeria.html",
@@ -916,7 +908,6 @@
 
     const footerHost = document.getElementById("site-footer-host");
     if (footerHost) {
-      const footerCols = visibleNavLinks.filter((item) => item.key !== "inici");
       footerHost.innerHTML = `
         <footer class="site-footer">
           <div class="container">
@@ -945,29 +936,6 @@
                 </a>
               </div>
             </div>
-
-            <nav class="footer-sitemap" aria-label="Mapa del web" style="--footer-cols:${Math.max(1, footerCols.length)}">
-              ${footerCols
-                .map((col) => {
-                  const children = Array.isArray(col.children) ? col.children : [];
-                  const colHeading = col.dropdownOnly
-                    ? `<span class="footer-col-title footer-col-title--static">${escapeHtml(d.nav[col.key])}</span>`
-                    : `<a href="${formatHref(col.href)}" class="footer-col-title">${escapeHtml(d.nav[col.key])}</a>`;
-                  return `
-                    <div class="footer-col">
-                      ${colHeading}
-                      ${children.length ? `<ul class="footer-sublinks">
-                        ${children
-                          .map(
-                            (sub) =>
-                              `<li><a href="${formatHref(sub.href)}">${escapeHtml(sub.label || (d.subnav && d.subnav[sub.key]) || sub.key)}</a></li>`
-                          )
-                          .join("")}
-                      </ul>` : ""}
-                    </div>`;
-                })
-                .join("")}
-            </nav>
 
             <div class="footer-bottom">
               <span>${escapeHtml(d.footer.copy)}</span>

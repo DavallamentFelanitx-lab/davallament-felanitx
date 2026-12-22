@@ -987,7 +987,7 @@
     "historia": true,
     "representacio": true,
     "escenes": true,
-    "entitat": false,
+    "entitat": true,
     "noticies": true,
     "galeria": true,
     "multimedia": true
