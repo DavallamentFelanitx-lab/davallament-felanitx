@@ -1800,12 +1800,12 @@ body[data-page="multimedia"] .results-bar {
 }
 
 .scene-detail-body {
-  padding: 30px 34px;
+  padding: 18px 34px 30px;
 }
 
 .scene-detail-body h3 {
   font-size: 2rem;
-  margin: 4px 0 12px;
+  margin: 0 0 12px;
 }
 
 .tags-row {
