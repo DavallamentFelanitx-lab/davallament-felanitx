@@ -1,17 +1,17 @@
 ---
-id: "presentacio-cartell-2026"
-titol: "Presentació del cartell del Davallament de Felanitx 2026"
-dataIso: "2026-02-19"
-data: "19 de febrer de 2026"
-categoria: ""
-destacada: true
-imatge: "/img/noticies/presentacio-cartell-2026.jpg"
-cartell: "/img/noticies/cartell-2026.jpg"
-imatge3: ""
-resum: "Es presenta el cartell que anuncia el Davallament de Felanitx 2026, amb fotografia de Sofia Binimelis Arias i disseny gràfic de Miquel Àngel Roig Maimó."
-font: "Viu Felanitx · Ajuntament de Felanitx"
-fontUrl: "https://viufelanitx.com/art/17924/ahir-vespre-es-va-presentar-el-cartell-que-anuncia-el-davallament-de-felanitx-2026"
+titol: Presentació del cartell del Davallament de Felanitx 2026
+dataIso: 2026-02-19
+data: 19 de febrer de 2026
+categoria: ''
+destacada: false
+imatge: /img/noticies/presentacio-cartell-2026.jpg
+cartell: /img/noticies/cartell-2026.jpg
+imatge3: ''
+resum: Es presenta el cartell que anuncia el Davallament de Felanitx 2026, amb fotografia de Sofia Binimelis Arias i disseny gràfic de Miquel Àngel Roig Maimó.
+font: Viu Felanitx · Ajuntament de Felanitx
+fontUrl: https://viufelanitx.com/art/17924/ahir-vespre-es-va-presentar-el-cartell-que-anuncia-el-davallament-de-felanitx-2026
 etiquetes: []
+id: presentacio-cartell-2026
 ---
 
 El vespre del 18 de febrer de 2026 es va presentar oficialment el cartell que anuncia el Davallament de Felanitx 2026, obra fotogràfica de l'artista Sofia Binimelis Arias, que ha sabut captar amb sensibilitat i força expressiva l'essència d'aquesta representació tan arrelada al nostre poble.
