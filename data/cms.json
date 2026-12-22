@@ -9,14 +9,6 @@
       "subtitol": ""
     },
     {
-      "id": "02-hero1-1",
-      "ordre": 2,
-      "imatge": "img/hero/hero1-1.jpg",
-      "etiqueta": "Divendres Sant · Escalinata i replà de la parròquia de Sant Miquel",
-      "titol": "El Davallament de Felanitx",
-      "subtitol": ""
-    },
-    {
       "id": "03-sopar1",
       "ordre": 3,
       "imatge": "img/hero/sopar1.jpg",
@@ -973,6 +965,45 @@
       "descripcio": ""
     }
   ],
+  "pagines": {
+    "historia": {
+      "id": "historia",
+      "titol": "Història del Davallament",
+      "imatge": "img/historia/historia.jpg",
+      "paragrefs": [
+        "Les representacions de la passió formen part de la tradició mallorquina durant la Setmana Santa. A Felanitx, durant dècades la cerimònia va tenir lloc dins la Parròquia de Sant Miquel, fins que el 1975 la Creuada de l'Amor Diví impulsà el trasllat de la representació al replà de la parròquia.",
+        "Amb els anys i la implicació de molts de voluntaris, el Davallament s'ha convertit en una cita ineludible de la Setmana Santa mallorquina."
+      ],
+      "bodyHtml": "<p>Les representacions de la passió formen part de la tradició mallorquina durant la Setmana Santa. A Felanitx, durant dècades la cerimònia va tenir lloc dins la Parròquia de Sant Miquel, fins que el 1975 la Creuada de l&#x27;Amor Diví impulsà el trasllat de la representació al replà de la parròquia.</p>\n<p>Amb els anys i la implicació de molts de voluntaris, el Davallament s&#x27;ha convertit en una cita ineludible de la Setmana Santa mallorquina.</p>",
+      "cita": "«El Davallament és una representació feta pel poble de Felanitx on tots els que en formam part ens sentim molt orgullosos.»",
+      "autorCita": "— Llorenç Vadell, president de l'Associació El Davallament de Felanitx",
+      "titolCronologia": "Del 1975 a l'actualitat",
+      "i18n": {
+        "es": {
+          "titol": "Historia del Davallament",
+          "paragrefs": [
+            "Las representaciones de la Pasión forman parte de la tradición mallorquina durante la Semana Santa. En Felanitx, durante décadas la ceremonia tuvo lugar dentro de la Parroquia de Sant Miquel, hasta que en 1975 la Creuada de l'Amor Diví impulsó el traslado de la representación al rellano de la parroquia.",
+            "Con los años y la implicación de muchos voluntarios, el Davallament se ha convertido en una cita ineludible de la Semana Santa mallorquina."
+          ],
+          "bodyHtml": "<p>Las representaciones de la Pasión forman parte de la tradición mallorquina durante la Semana Santa. En Felanitx, durante décadas la ceremonia tuvo lugar dentro de la Parroquia de Sant Miquel, hasta que en 1975 la Creuada de l&#x27;Amor Diví impulsó el traslado de la representación al rellano de la parroquia.</p>\n<p>Con los años y la implicación de muchos voluntarios, el Davallament se ha convertido en una cita ineludible de la Semana Santa mallorquina.</p>",
+          "cita": "«El Davallament es una representación hecha por el pueblo de Felanitx de la que todos los que formamos parte nos sentimos muy orgullosos.»",
+          "autorCita": "— Llorenç Vadell, presidente de la Associació El Davallament de Felanitx",
+          "titolCronologia": "De 1975 a la actualidad"
+        },
+        "en": {
+          "titol": "History of El Davallament",
+          "paragrefs": [
+            "Passion plays are part of Mallorca's Holy Week tradition. In Felanitx, the ceremony took place for decades inside Sant Miquel Parish Church until 1975, when the Creuada de l'Amor Diví moved the performance onto the parish landing.",
+            "Over the years, thanks to the dedication of many volunteers, El Davallament has become an unmissable event of Mallorca's Holy Week."
+          ],
+          "bodyHtml": "<p>Passion plays are part of Mallorca&#x27;s Holy Week tradition. In Felanitx, the ceremony took place for decades inside Sant Miquel Parish Church until 1975, when the Creuada de l&#x27;Amor Diví moved the performance onto the parish landing.</p>\n<p>Over the years, thanks to the dedication of many volunteers, El Davallament has become an unmissable event of Mallorca&#x27;s Holy Week.</p>",
+          "cita": "“El Davallament is a performance created by the people of Felanitx, and all of us who take part in it feel deeply proud.”",
+          "autorCita": "— Llorenç Vadell, President of Associació El Davallament de Felanitx",
+          "titolCronologia": "From 1975 to the Present"
+        }
+      }
+    }
+  },
   "estil": {
     "colorPrimari": "#6F4024",
     "colorPrimariFosc": "#532F19",

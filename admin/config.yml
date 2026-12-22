@@ -319,7 +319,31 @@ collections:
       - { name: "subtitol", label: "Subtítol descriptiu (opcional)", widget: "text", required: false, i18n: true }
 
   # --------------------------------------------------------------------------
-  # 9. CONFIGURACIÓ I APARENÇA
+  # 9. PÀGINES (TEXTOS INTRODUCTORIS I CITES)
+  # --------------------------------------------------------------------------
+  - name: "pagines"
+    label: "Pàgines"
+    label_singular: "Pàgina"
+    icon: "description"
+    description: "Textos introductoris, cites i imatges de capçalera de les pàgines principals (com Història)."
+    folder: "content/pagines"
+    create: false
+    delete: false
+    extension: "md"
+    format: "frontmatter"
+    i18n: true
+    thumbnail: "imatge"
+    summary: "{{titol}}"
+    fields:
+      - { name: "titol", label: "Títol de la capçalera", widget: "string", i18n: true }
+      - { name: "imatge", label: "Fotografia de capçalera (banner)", widget: "image", media_folder: "/img/historia", public_folder: "/img/historia", required: false, i18n: "duplicate" }
+      - { name: "body", label: "Text introductori", widget: "markdown", i18n: true, hint: "Pots editar els paràgrafs amb negretes, cursives, enllaços o llistes." }
+      - { name: "cita", label: "Cita destacada (opcional)", widget: "text", required: false, i18n: true, hint: "Si es deixa buit, el requadre de la cita s'amaga automàticament." }
+      - { name: "autorCita", label: "Autor o referència de la cita (opcional)", widget: "string", required: false, i18n: true }
+      - { name: "titolCronologia", label: "Títol de la secció de cronologia", widget: "string", required: false, i18n: true }
+
+  # --------------------------------------------------------------------------
+  # 10. CONFIGURACIÓ I APARENÇA
   # --------------------------------------------------------------------------
   - name: "aparenca"
     label: "Configuració i Aparença"

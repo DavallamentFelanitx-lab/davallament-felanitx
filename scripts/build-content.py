@@ -856,6 +856,42 @@ def build_multimedia() -> list[dict[str, Any]]:
     return out
 
 
+def build_pagines() -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for entry in load_collection_entries("pagines"):
+        d = entry["_data"]
+        slug = entry["_slug"]
+        body = entry["_body"]
+        paragraphs = markdown_to_paragraphs(body)
+        item = {
+            "id": slug,
+            "titol": as_str(d.get("titol")),
+            "imatge": normalize_asset_path(d.get("imatge")),
+            "paragrefs": paragraphs,
+            "bodyHtml": markdown_to_html(body),
+            "cita": as_str(d.get("cita")),
+            "autorCita": as_str(d.get("autorCita")),
+            "titolCronologia": as_str(d.get("titolCronologia")),
+        }
+        i18n = {}
+        for loc, (ld, lb) in entry["_locales"].items():
+            lparas = markdown_to_paragraphs(lb)
+            loc_obj = {
+                "titol": as_str(ld.get("titol")),
+                "paragrefs": lparas,
+                "bodyHtml": markdown_to_html(lb),
+                "cita": as_str(ld.get("cita")),
+                "autorCita": as_str(ld.get("autorCita")),
+                "titolCronologia": as_str(ld.get("titolCronologia")),
+            }
+            if any(v for v in loc_obj.values()):
+                i18n[loc] = loc_obj
+        if i18n:
+            item["i18n"] = i18n
+        out[slug] = item
+    return out
+
+
 def build_estil() -> dict[str, Any]:
     estil_path = DATA_DIR / "estil.yaml"
     if not estil_path.exists():
@@ -893,6 +929,7 @@ def main() -> None:
         "noticies": build_noticies(),
         "galeria": build_galeria(),
         "multimedia": build_multimedia(),
+        "pagines": build_pagines(),
         "estil": build_estil(),
         "seccions": build_seccions(),
     }

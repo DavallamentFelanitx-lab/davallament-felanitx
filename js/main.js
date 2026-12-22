@@ -1461,7 +1461,54 @@
   /* ------------------------------------------------------------------------
      PAGE: HISTÒRIA (historia.html)
      ------------------------------------------------------------------------ */
+  function getLocalizedPage(slug) {
+    const pages = DATA.pages;
+    if (!pages || !pages[slug]) return null;
+    const base = pages[slug];
+    if (currentLang !== "ca" && base.i18n && base.i18n[currentLang]) {
+      const loc = base.i18n[currentLang];
+      return {
+        ...base,
+        titol: loc.titol || base.titol,
+        paragrefs: Array.isArray(loc.paragrefs) && loc.paragrefs.length ? loc.paragrefs : base.paragrefs,
+        bodyHtml: loc.bodyHtml || base.bodyHtml,
+        cita: loc.cita !== undefined ? loc.cita : base.cita,
+        autorCita: loc.autorCita !== undefined ? loc.autorCita : base.autorCita,
+        titolCronologia: loc.titolCronologia || base.titolCronologia
+      };
+    }
+    return base;
+  }
+
   function initHistoriaPage() {
+    const pageData = getLocalizedPage("historia");
+    if (pageData) {
+      const titleEl = document.getElementById("historia-banner-title");
+      if (titleEl && pageData.titol) titleEl.textContent = pageData.titol;
+
+      const imgEl = document.getElementById("historia-banner-img");
+      if (imgEl && pageData.imatge) imgEl.src = normalizeAssetPath(pageData.imatge, "img/historia/historia.jpg");
+
+      const tlTitleEl = document.getElementById("historia-tl-title");
+      if (tlTitleEl && pageData.titolCronologia) tlTitleEl.textContent = pageData.titolCronologia;
+
+      const introHost = document.getElementById("historia-intro-host");
+      if (introHost) {
+        const bodyHtml = pageData.bodyHtml
+          ? `<div class="article-body">${pageData.bodyHtml}</div>`
+          : (pageData.paragrefs || [])
+              .map((p) => `<p style="color:var(--text-muted);font-size:1.06rem;margin-bottom:16px">${escapeHtml(p)}</p>`)
+              .join("");
+        const quoteHtml = pageData.cita
+          ? `<blockquote class="quote-box">
+              <p>${escapeHtml(pageData.cita)}</p>
+              ${pageData.autorCita ? `<cite>${escapeHtml(pageData.autorCita)}</cite>` : ""}
+            </blockquote>`
+          : "";
+        introHost.innerHTML = bodyHtml + quoteHtml;
+      }
+    }
+
     const timelineEl = document.getElementById("timeline-list");
     if (timelineEl) {
       timelineEl.innerHTML = getLocalizedTimeline()
@@ -2970,6 +3017,7 @@
           if (Array.isArray(cms.junta) && cms.junta.length) DATA.board = cms.junta.map(normalizeBoardItem);
           if (Array.isArray(cms.galeria) && cms.galeria.length) DATA.gallery = cms.galeria.map(normalizeGalleryItem);
           if (Array.isArray(cms.multimedia) && cms.multimedia.length) DATA.videos = cms.multimedia.map(normalizeVideoItem);
+          if (cms.pagines && typeof cms.pagines === "object") DATA.pages = cms.pagines;
           if (cms.estil && Object.keys(cms.estil).length) {
             applyThemeConfig(cms.estil);
             try { localStorage.setItem(STORAGE_KEY_THEME, JSON.stringify(cms.estil)); } catch (_) {}
