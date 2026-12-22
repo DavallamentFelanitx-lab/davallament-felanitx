@@ -279,14 +279,7 @@
         // { href: "entitat.html#convocatories", key: "entConvocatories" }
       ]
     },
-    {
-      href: "noticies.html",
-      key: "noticies",
-      children: [
-        { href: "noticies.html#destacada", key: "notDestacada" },
-        { href: "noticies.html#llistat", key: "notTotes" }
-      ]
-    },
+    { href: "noticies.html", key: "noticies" },
     {
       href: "galeria.html",
       key: "galeria",
@@ -1827,9 +1820,15 @@
     let query = searchInput ? searchInput.value : "";
     let pageNum = 1;
 
-    const lead = newsList[0];
-    if (featuredHost && lead) {
-      featuredHost.innerHTML = `
+    function renderFeatured(featuredItems) {
+      if (!featuredHost) return;
+      if (!featuredItems.length || pageNum !== 1) {
+        featuredHost.innerHTML = "";
+        return;
+      }
+      featuredHost.innerHTML = featuredItems
+        .map(
+          (lead) => `
         <article class="featured-news featured-news--clickable" data-open-news="${escapeHtml(lead.id)}">
           <div class="featured-news-media">
             <img src="${escapeHtml(lead.image)}" alt="${escapeHtml(lead.title)}">
@@ -1845,9 +1844,12 @@
               <button type="button" class="btn">${escapeHtml(ui.readFullArticle)}</button>
             </div>
           </div>
-        </article>
-      `;
-      featuredHost.querySelector("[data-open-news]").addEventListener("click", () => openNewsArticle(lead.id));
+        </article>`
+        )
+        .join("");
+      featuredHost.querySelectorAll("[data-open-news]").forEach((card) => {
+        card.addEventListener("click", () => openNewsArticle(card.dataset.openNews));
+      });
     }
 
     function renderPagination(totalItems) {
@@ -1899,12 +1901,16 @@
         return terms.every((term) => haystack.includes(term));
       });
 
-      const totalPages = Math.max(1, Math.ceil(filtered.length / NEWS_PER_PAGE));
+      const featuredItems = filtered.filter((n) => n.featured);
+      const regularItems = filtered.filter((n) => !n.featured);
+
+      const totalPages = Math.max(1, Math.ceil(regularItems.length / NEWS_PER_PAGE));
       if (pageNum > totalPages) pageNum = totalPages;
 
       countHost.textContent = ui.newsCount(filtered.length, newsList.length);
 
       if (!filtered.length) {
+        renderFeatured([]);
         gridHost.innerHTML = `
           <div class="empty-state" style="grid-column:1 / -1">
             <p style="margin-bottom:12px">${escapeHtml(ui.noNewsFound)}</p>
@@ -1920,8 +1926,10 @@
         return;
       }
 
+      renderFeatured(featuredItems);
+
       const startIdx = (pageNum - 1) * NEWS_PER_PAGE;
-      const pageItems = filtered.slice(startIdx, startIdx + NEWS_PER_PAGE);
+      const pageItems = regularItems.slice(startIdx, startIdx + NEWS_PER_PAGE);
 
       gridHost.innerHTML = pageItems
         .map(
@@ -1946,7 +1954,7 @@
         card.addEventListener("click", () => openNewsArticle(card.dataset.openNews));
       });
 
-      renderPagination(filtered.length);
+      renderPagination(regularItems.length);
     }
 
     if (searchInput) {
