@@ -38,8 +38,8 @@ window.I18N = {
       conFormulari: "Formulari de contacte"
     },
     footer: {
-      title: "Associació El Davallament de Felanitx",
-      copy: "© 2026 Tots els drets reservats | Associació El Davallament de Felanitx"
+      title: "El Davallament de Felanitx",
+      copy: "© 2026 Tots els drets reservats | El Davallament de Felanitx"
     },
     pageTitles: {
       inici: "El Davallament de Felanitx — Associació El Davallament",
@@ -294,8 +294,8 @@ window.I18N = {
       conFormulari: "Formulario de contacto"
     },
     footer: {
-      title: "Associació El Davallament de Felanitx",
-      copy: "© 2026 Todos los derechos reservados | Associació El Davallament de Felanitx"
+      title: "El Davallament de Felanitx",
+      copy: "© 2026 Todos los derechos reservados | El Davallament de Felanitx"
     },
     pageTitles: {
       inici: "El Davallament de Felanitx — Associació El Davallament",
@@ -667,8 +667,8 @@ window.I18N = {
       conFormulari: "Contact Form"
     },
     footer: {
-      title: "Associació El Davallament de Felanitx",
-      copy: "© 2026 All rights reserved | Associació El Davallament de Felanitx"
+      title: "El Davallament de Felanitx",
+      copy: "© 2026 All rights reserved | El Davallament de Felanitx"
     },
     pageTitles: {
       inici: "El Davallament de Felanitx — Official Heritage Portal",
@@ -1037,8 +1037,8 @@ window.I18N = {
       conFormulari: "Kontaktformular"
     },
     footer: {
-      title: "Associació El Davallament de Felanitx",
-      copy: "© Associació El Davallament de Felanitx 2026"
+      title: "El Davallament de Felanitx",
+      copy: "© 2026 Alle Rechte vorbehalten | El Davallament de Felanitx"
     },
     pageTitles: {
       inici: "El Davallament de Felanitx — Offizielles Kulturportal",
