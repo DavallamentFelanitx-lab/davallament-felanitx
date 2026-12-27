@@ -6,7 +6,7 @@
 historia: true
 representacio: true
 escenes: true
-entitat: true
+entitat: false
 noticies: true
 galeria: true
 multimedia: true
